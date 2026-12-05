@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/index.js" },
+    { "source": "/login", "destination": "/auth.html" },
+    { "source": "/signup", "destination": "/auth.html" },
+    { "source": "/forgot-password", "destination": "/auth.html" },
+    { "source": "/marketplace", "destination": "/marketplace.html" }
+  ]
+}
