@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>FABLE · Plan it. Book it. Throw it.</title>
+  <meta name="description" content="Every great story starts with a moment. From scattered ideas to one beautiful story — FABLE brings together Egypt’s finest event professionals in one place.">
+  <link rel="icon" type="image/png" href="/img/fable-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+  <!-- Editorial Navbar -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-logo" href="#scene-beginning" aria-label="FABLE Home">
+        <img src="/img/fable-logo.png" alt="FABLE">
+      </a>
+
+      <nav aria-label="Story Chapters">
+        <ul class="nav-links">
+          <li><a href="#scene-beginning" data-i18n="navStory">The Story</a></li>
+          <li><a href="#scene-pieces" data-i18n="navPieces">Services</a></li>
+          <li><a href="#scene-connection" data-i18n="navConnection">How It Works</a></li>
+          <li><a href="#scene-stories" data-i18n="navStories">Stories</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Switch language">العربية</button>
+        <a class="btn btn-ghost btn-sm nav-auth-desktop" href="/login" data-i18n="navLogin">Log In</a>
+        <a class="btn btn-primary btn-sm nav-auth-desktop" href="/signup" data-i18n="navGetStarted">Get Started</a>
+        <button id="nav-burger" class="nav-burger" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div id="story-progress" class="story-progress" aria-hidden="true"></div>
+
+    <div id="mobile-menu" class="mobile-menu">
+      <nav aria-label="Mobile Navigation">
+        <a href="#scene-beginning" data-i18n="navStory">The Story</a>
+        <a href="#scene-pieces" data-i18n="navPieces">Services</a>
+        <a href="#scene-connection" data-i18n="navConnection">How It Works</a>
+        <a href="#scene-stories" data-i18n="navStories">Stories</a>
+        <div class="mobile-cta-group">
+          <a class="btn btn-secondary" href="/login" data-i18n="navLogin">Log In</a>
+          <a class="btn btn-primary" href="/signup" data-i18n="navGetStarted">Get Started</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ================================================================
+         SCENE 01 — THE BEGINNING (Cinematic Expanding Stage)
+         ================================================================ -->
+    <section id="scene-beginning" class="scene scene-beginning">
+      <div class="container beginning-top">
+        <h1 class="hero-headline" data-i18n-html="s1TitleHtml">
+          Every great story starts with a <span class="editorial-accent">moment.</span>
+        </h1>
+        <p class="hero-sub" data-i18n="s1Sub">
+          From scattered ideas to one beautiful story — FABLE brings together Egypt’s creative event professionals so your celebration feels effortless.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="/signup" data-i18n="s1Primary">Start Your Story</a>
+          <a class="btn btn-secondary btn-lg" href="#scene-pieces" data-i18n="s1Secondary">Explore How It Works</a>
+        </div>
+      </div>
+
+      <div class="hero-cinema-wrap">
+        <div class="hero-cinema-stage" id="hero-cinema-stage">
+          <img src="/img/wedding.jpg" alt="A couple celebrating their wedding moment" id="hero-cinema-img">
+          <div class="hero-cinema-scrim" aria-hidden="true"></div>
+          <div class="hero-cinema-strip">
+            <div class="hero-cinema-chips">
+              <span class="cinema-chip cinema-chip-coral" data-i18n="p1Tag">Venues</span>
+              <span class="cinema-chip" data-i18n="p4Tag">Photography</span>
+              <span class="cinema-chip" data-i18n="p3Tag">Decoration</span>
+              <span class="cinema-chip" data-i18n="p2Tag">Beauty &amp; Makeup</span>
+              <span class="cinema-chip" data-i18n="p5Tag">Catering</span>
+              <span class="cinema-chip" data-i18n="p6Tag">DJs &amp; Entertainment</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SCENE 02 — THE PIECES (Kinetic Dual-Track Filmstrip)
+         ================================================================ -->
+    <section id="scene-pieces" class="scene scene-pieces">
+      <div class="container">
+        <div class="pieces-header">
+          <h2 class="scene-title" data-i18n-html="s2TitleHtml">
+            Every detail has a <span class="editorial-accent">part</span> to play.
+          </h2>
+          <p class="scene-lead" data-i18n="s2Lead">
+            An unforgettable celebration is woven from many distinct crafts — from the light in the room to the music that fills it.
+          </p>
+        </div>
+      </div>
+
+      <div class="pieces-marquee">
+        <div class="pieces-track" id="pieces-track-1">
+          <article class="piece-slide piece-slide-wide">
+            <div class="piece-frame">
+              <img src="/img/venue-1.jpg" alt="Curated event venue">
+              <span class="piece-overlay-tag piece-overlay-lavender" data-i18n="p1Tag">Venues</span>
+            </div>
+            <p class="piece-caption" data-i18n="p1Cap">Spaces with atmosphere, capacity, and character.</p>
+          </article>
+
+          <article class="piece-slide">
+            <div class="piece-frame">
+              <img src="/img/makeup-2.jpg" alt="Bridal and event makeup artistry">
+              <span class="piece-overlay-tag piece-overlay-coral" data-i18n="p2Tag">Beauty &amp; Makeup</span>
+            </div>
+            <p class="piece-caption" data-i18n="p2Cap">Artists who shape timeless, camera-ready confidence.</p>
+          </article>
+
+          <article class="piece-slide piece-slide-wide">
+            <div class="piece-frame">
+              <img src="/img/decor-2.jpg" alt="Florals and event styling">
+              <span class="piece-overlay-tag piece-overlay-lavender" data-i18n="p3Tag">Decoration</span>
+            </div>
+            <p class="piece-caption" data-i18n="p3Cap">Florals, tablescapes, and lighting styled for your story.</p>
+          </article>
+
+          <article class="piece-slide">
+            <div class="piece-frame">
+              <img src="/img/photo-2.jpg" alt="Editorial event photography">
+              <span class="piece-overlay-tag piece-overlay-coral" data-i18n="p4Tag">Photography</span>
+            </div>
+            <p class="piece-caption" data-i18n="p4Cap">Candid frames that outlive the evening.</p>
+          </article>
+        </div>
+
+        <div class="pieces-track" id="pieces-track-2">
+          <article class="piece-slide">
+            <div class="piece-frame">
+              <img src="/img/catering-1.jpg" alt="Artisanal event catering">
+              <span class="piece-overlay-tag piece-overlay-lavender" data-i18n="p5Tag">Catering</span>
+            </div>
+            <p class="piece-caption" data-i18n="p5Cap">Hospitality crafted around your guests.</p>
+          </article>
+
+          <article class="piece-slide piece-slide-wide">
+            <div class="piece-frame">
+              <img src="/img/dj-1.jpg" alt="DJs and live entertainment">
+              <span class="piece-overlay-tag piece-overlay-coral" data-i18n="p6Tag">DJs &amp; Entertainment</span>
+            </div>
+            <p class="piece-caption" data-i18n="p6Cap">Rhythm and sound that carry the night.</p>
+          </article>
+
+          <article class="piece-slide">
+            <div class="piece-frame">
+              <img src="/img/video-1.jpg" alt="Cinematic event videography">
+              <span class="piece-overlay-tag piece-overlay-lavender" data-i18n="p7Tag">Videography</span>
+            </div>
+            <p class="piece-caption" data-i18n="p7Cap">Cinematic films you will revisit for years.</p>
+          </article>
+
+          <article class="piece-slide piece-slide-wide">
+            <div class="piece-frame">
+              <img src="/img/cakes-1.jpg" alt="Custom celebration cakes">
+              <span class="piece-overlay-tag piece-overlay-coral" data-i18n="p8Tag">Cakes &amp; Desserts</span>
+            </div>
+            <p class="piece-caption" data-i18n="p8Cap">Artisanal tiered cakes crafted to match your theme.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SCENE 03 — THE CONNECTION
+         ================================================================ -->
+    <section id="scene-connection" class="scene">
+      <div class="container">
+        <div class="connection-intro">
+          <h2 class="scene-title" data-i18n-html="s3TitleHtml">
+            All the right people. <span class="editorial-accent">One place.</span>
+          </h2>
+          <p class="scene-lead" data-i18n="s3Lead">
+            Instead of juggling scattered messages and guesswork, FABLE aligns independent creatives around your date, guest count, and governorate.
+          </p>
+        </div>
+
+        <div class="connection-stage" id="connection-stage">
+          <svg class="connection-lines" viewBox="0 0 1000 460" preserveAspectRatio="none" aria-hidden="true">
+            <path class="conn-thread" d="M 220 110 C 350 110, 390 210, 500 230" fill="none" stroke="#3B3486" stroke-width="1.6" stroke-opacity="0.45"/>
+            <path class="conn-thread" d="M 220 350 C 350 350, 390 250, 500 230" fill="none" stroke="#3B3486" stroke-width="1.6" stroke-opacity="0.45"/>
+            <path class="conn-thread" d="M 780 110 C 650 110, 610 210, 500 230" fill="none" stroke="#3B3486" stroke-width="1.6" stroke-opacity="0.45"/>
+            <path class="conn-thread" d="M 780 350 C 650 350, 610 250, 500 230" fill="none" stroke="#3B3486" stroke-width="1.6" stroke-opacity="0.45"/>
+            <circle cx="500" cy="230" r="6" fill="#F2705F"/>
+          </svg>
+
+          <div class="conn-node conn-node-tl">
+            <img src="/img/photo-3.jpg" alt="Photography">
+            <div>
+              <div class="conn-node-title" data-i18n="cn1Title">Photography &amp; Film</div>
+              <div class="conn-node-sub" data-i18n="cn1Sub">Verified availability</div>
+            </div>
+            <span class="conn-dot" aria-hidden="true"></span>
+          </div>
+
+          <div class="conn-center">
+            <span class="conn-center-tag" data-i18n="connTag">Unified by FABLE</span>
+            <h3 data-i18n="connCenterTitle">One date. One plan. Zero chaos.</h3>
+            <p data-i18n="connCenterSub">Compare portfolios, transparent packages, and real reviews side by side.</p>
+          </div>
+
+          <div class="conn-node conn-node-tr">
+            <img src="/img/decor-3.jpg" alt="Decoration">
+            <div>
+              <div class="conn-node-title" data-i18n="cn2Title">Decor &amp; Venues</div>
+              <div class="conn-node-sub" data-i18n="cn2Sub">Capacity matched</div>
+            </div>
+            <span class="conn-dot" aria-hidden="true"></span>
+          </div>
+
+          <div class="conn-node conn-node-bl">
+            <img src="/img/makeup-3.jpg" alt="Beauty">
+            <div>
+              <div class="conn-node-title" data-i18n="cn3Title">Makeup &amp; Hair</div>
+              <div class="conn-node-sub" data-i18n="cn3Sub">Curated stylists</div>
+            </div>
+            <span class="conn-dot" aria-hidden="true"></span>
+          </div>
+
+          <div class="conn-node conn-node-br">
+            <img src="/img/catering-2.jpg" alt="Catering and Music">
+            <div>
+              <div class="conn-node-title" data-i18n="cn4Title">Catering &amp; Music</div>
+              <div class="conn-node-sub" data-i18n="cn4Sub">Transparent pricing</div>
+            </div>
+            <span class="conn-dot" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SCENE 04 — THE EXPERIENCE
+         ================================================================ -->
+    <section id="scene-experience" class="scene scene-mist">
+      <div class="container experience-wrap">
+        <div class="experience-visual" id="experience-visual">
+          <img src="/img/engagement.jpg" alt="A complete, joyful celebration brought together">
+          <div class="experience-inset">
+            <img src="/img/venue-3.jpg" alt="Evening celebration venue">
+          </div>
+        </div>
+
+        <div class="experience-copy">
+          <h2 class="scene-title" data-i18n-html="s4TitleHtml">
+            You imagine it. <span class="editorial-accent">We bring it together.</span>
+          </h2>
+          <p class="scene-lead" data-i18n="s4Lead">
+            When every creative professional is aligned in one place, planning stops feeling like logistics and starts feeling like anticipation.
+          </p>
+
+          <div class="experience-metrics" aria-label="Real platform metrics">
+            <div class="exp-stat">
+              <strong id="metric-providers">—</strong>
+              <span data-i18n="mProviders">Verified providers across Egypt</span>
+            </div>
+            <div class="exp-stat">
+              <strong id="metric-services">—</strong>
+              <span data-i18n="mServices">Creative service categories</span>
+            </div>
+            <div class="exp-stat">
+              <strong id="metric-reviews">—</strong>
+              <span data-i18n="mReviews">Genuine customer reviews</span>
+            </div>
+            <div class="exp-stat">
+              <strong><span id="metric-rating">—</span> <span class="gold-star" aria-hidden="true">★</span></strong>
+              <span data-i18n="mRating">Average provider rating</span>
+            </div>
+          </div>
+
+          <a class="btn btn-primary" href="/marketplace" data-i18n="s4Cta">Enter the Marketplace</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SCENE 05 — REAL STORIES, REAL PEOPLE
+         ================================================================ -->
+    <section id="scene-stories" class="scene scene-mist" style="padding-top:0">
+      <div class="container">
+        <h2 class="scene-title" data-i18n-html="s5TitleHtml">
+          Made memorable by the <span class="editorial-accent">people</span> behind it.
+        </h2>
+        <p class="scene-lead" data-i18n="s5Lead">
+          Real ratings, genuine reviews, and top-rated professionals currently featured on FABLE.
+        </p>
+
+        <div class="stories-grid">
+          <div id="featured-creators-list" class="creators-editorial" aria-live="polite">
+            <!-- Populated from real /api/v1/catalog providers -->
+          </div>
+          <div id="real-quotes-list" class="quotes-editorial" aria-live="polite">
+            <!-- Populated from real /api/v1/catalog reviews -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SCENE 06 — THE FINAL REVEAL
+         ================================================================ -->
+    <section id="scene-final" class="scene scene-final">
+      <div class="container final-box">
+        <h2 class="scene-title" data-i18n-html="s6TitleHtml">
+          Your next story <span class="editorial-accent">starts here.</span>
+        </h2>
+        <p class="scene-lead" data-i18n="s6Lead">
+          Discover trusted photographers, venues, stylists, and planners — and bring your celebration to life in one place.
+        </p>
+        <div class="final-actions">
+          <a class="btn btn-primary btn-lg" href="/signup" data-i18n="s6Primary">Get Started</a>
+          <a class="btn btn-secondary btn-lg" href="/marketplace" data-i18n="s6Secondary">Browse Marketplace</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Refined Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="/img/fable-logo.png" alt="FABLE">
+          <p data-i18n="footerTagline">FABLE is where all the pieces of a memorable story come together.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footerNav">Story</h4>
+          <ul>
+            <li><a href="#scene-beginning" data-i18n="navStory">The Story</a></li>
+            <li><a href="#scene-pieces" data-i18n="navPieces">Services</a></li>
+            <li><a href="#scene-connection" data-i18n="navConnection">How It Works</a></li>
+            <li><a href="#scene-stories" data-i18n="navStories">Stories</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footerAccount">Platform</h4>
+          <ul>
+            <li><a href="/signup" data-i18n="navGetStarted">Get Started</a></li>
+            <li><a href="/login" data-i18n="navLogin">Log In</a></li>
+            <li><a href="/marketplace" data-i18n="s6Secondary">Browse Marketplace</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footerConnect">Connect</h4>
+          <a id="footer-wa-link" class="footer-wa" href="https://wa.me/201000000000" target="_blank" rel="noopener">
+            <span data-i18n="footerWa">Chat on WhatsApp</span>
+          </a>
+          <div class="social-row" aria-label="Social media">
+            <a class="social-btn" href="https://instagram.com/fable.eg" target="_blank" rel="noopener" aria-label="Instagram @fable.eg">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a class="social-btn" href="https://facebook.com/fable.eg" target="_blank" rel="noopener" aria-label="Facebook fable.eg">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8V11H8v3h2.5v7z"/></svg>
+            </a>
+            <a class="social-btn" href="https://x.com/fable_eg" target="_blank" rel="noopener" aria-label="X @fable_eg">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 4l16 16M20 4L4 20"/></svg>
+            </a>
+            <a class="social-btn" href="https://www.tiktok.com/@fable.eg" target="_blank" rel="noopener" aria-label="TikTok @fable.eg">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8.5" cy="17.5" r="3.5"/><path d="M12 17.5V5l7-1.5V14"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span data-i18n="footerCopy">© 2026 FABLE · Plan it. Book it. Throw it.</span>
+        <div class="footer-legal">
+          <a href="#terms" data-legal="terms" data-i18n="footerTerms">Terms of Service</a>
+          <a href="#privacy" data-legal="privacy" data-i18n="footerPrivacy">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightweight Legal Info Modal -->
+  <div id="legal-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="legal-modal-title">
+    <div class="modal-card">
+      <button id="legal-modal-close" class="modal-close" type="button" aria-label="Close">✕</button>
+      <h3 id="legal-modal-title"></h3>
+      <div id="legal-modal-body"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+  <script src="/landing.js" defer></script>
+</body>
+</html>
