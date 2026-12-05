@@ -1,0 +1,488 @@
+<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FABLE Marketplace · Plan it. Book it. Throw it.</title>
+<link rel="icon" type="image/png" href="/img/fable-logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Instrument+Serif:ital@1&display=swap">
+<style>
+:root{--bg:#FFFFFF;--fg:#1E1B3A;--mu:#5C577A;--cd:#FFFFFF;--bx:#F4F1FB;--ln:#E3DDF6;--pu:#3B3486;--li:#E8B14A;--or:#F2705F;--pk:#C9BDF2;--gd:#E8B14A;--bad:#D6453D;--ok:#1B7F3A;--sh:0 12px 30px rgba(30,27,58,.10);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="dark"]{--bg:#1E1B3A;--fg:#F4F1FB;--mu:#C9BDF2;--cd:#28244D;--bx:#231F44;--ln:#3C366B;--bad:#FF8A7A;--ok:#7BE08F;--sh:0 12px 30px rgba(0,0,0,.35);color-scheme:dark}
+*,:before,:after{box-sizing:inherit}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 15px/1.55 'Outfit',system-ui,sans-serif}
+html[lang="ar"] body{font-family:'IBM Plex Sans Arabic','Outfit',system-ui,sans-serif}
+h1,h2,h3,.lg{font-family:'Outfit',sans-serif;font-weight:700;letter-spacing:-.035em}.lg{display:flex;align-items:center;gap:9px}
+.logo{width:34px;height:34px;flex:none}
+.logo-img{height:42px;width:auto;display:block;mix-blend-mode:multiply}
+:root[data-theme="dark"] .logo-img{background:#FFFFFF;padding:5px 12px;border-radius:12px;mix-blend-mode:normal}
+.star{color:var(--gd)}
+html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] h3,html[lang="ar"] .lg{font-family:'IBM Plex Sans Arabic','Outfit',sans-serif;letter-spacing:0}
+.w{max-width:1160px;margin:0 auto;padding:0 clamp(16px,4vw,36px) 56px}a{color:inherit}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:18px 0;margin-bottom:8px;border-bottom:1px solid var(--ln);position:relative}
+.lg{display:flex;align-items:center;gap:9px;font-size:24px;font-weight:800;text-decoration:none}
+.lg i{width:30px;height:30px;border-radius:50%;background:var(--or);color:#fff;display:grid;place-items:center;font-size:14px;font-style:normal}
+.top nav.mp-nav{display:flex;align-items:center;gap:2px;flex-wrap:wrap}
+.top nav.mp-nav a{padding:7px 12px;border-radius:99px;font-size:14px;font-weight:500;text-decoration:none;color:var(--mu);transition:background .15s,color .15s}
+.top nav.mp-nav a:hover{background:var(--bx);color:var(--fg)}
+.top nav.mp-nav a.active{background:var(--bx);color:var(--pu);font-weight:700}
+.top nav.mp-nav a[hidden],.menu a[hidden],.mp-plan-pill[hidden]{display:none}
+.mp-utils{display:flex;align-items:center;gap:8px;flex:none}
+.mp-plan-pill{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:99px;background:var(--pu);color:#FFFFFF;font-size:13.5px;font-weight:700;text-decoration:none;white-space:nowrap}
+.mp-plan-pill:hover{background:#2E286E}
+.mp-banner{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:12px 18px;margin:10px 0 16px;border-radius:18px;background:#FAF9F7;border:1px solid var(--ln);font-size:14px}
+.mp-banner[hidden]{display:none}
+.mp-banner-acts{display:flex;gap:8px;flex-wrap:wrap}
+.mp-hero{padding:26px 28px;border-radius:24px;background:#FAF9F7;border:1px solid var(--ln);margin:10px 0 18px;display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap}
+.mp-hero h1{margin:0;font-size:clamp(26px,4vw,38px);line-height:1.08}
+.mp-hero p{margin:8px 0 0;color:var(--mu);max-width:560px}
+.prof-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:16px}
+.prof-stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.bk-group{background:var(--cd);border:1px solid var(--ln);border-radius:22px;padding:18px;margin-bottom:14px}
+.bk-group-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid var(--ln);margin-bottom:8px}
+@media(min-width:981px){.ham{display:none}}
+@media(max-width:980px){.mp-nav,.mp-utils{display:none}}
+ol.st{display:flex;gap:6px;list-style:none;margin:10px 0 18px;padding:0;flex-wrap:wrap}
+ol.st li{padding:5px 14px;background:var(--bx);border:1px solid var(--ln);border-radius:99px;font-size:13px;color:var(--mu)}
+ol.st li.on{background:var(--pu);border-color:var(--pu);color:#FFFFFF;font-weight:700}ol.st li.dn{background:var(--pk);border-color:var(--pk);color:var(--fg);font-weight:600}
+h1{font-size:clamp(28px,4.6vw,44px);line-height:1.02;margin:10px 0 6px}h2{font-size:clamp(22px,3.2vw,30px);line-height:1.08;margin:38px 0 14px}h3{font-size:18px;line-height:1.2;margin:0}
+.big{font-size:clamp(50px,8.2vw,104px);line-height:.92;letter-spacing:-.05em;font-weight:800;margin:0 0 18px;display:block}.big span,.big em{display:block}.big em{font:italic 400 1em 'Instrument Serif',serif;letter-spacing:0;color:var(--pu)}
+.ld{font-size:17px;color:var(--mu);max-width:440px;margin:0}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;padding:12px 0 24px}
+.art{position:relative;height:min(360px,70vw)}.art>div{position:absolute;overflow:hidden;border:6px solid var(--cd);box-shadow:0 12px 30px rgba(30,27,58,.16);background-size:cover;background-position:center}.art .pic:after{display:none}.cap{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.94);color:#1E1B3A;font-size:12px;font-weight:700;padding:4px 12px;border-radius:99px}
+.a1{left:0;top:0;width:55%;height:100%;background:var(--pu);border-radius:999px 999px 28px 28px}
+.a1:after{content:"";position:absolute;left:22%;top:14%;width:56%;aspect-ratio:1;border-radius:50%;background:#fff}
+.a2{right:0;top:0;width:38%;height:42%;background:var(--or);border-radius:24px 24px 100% 24px}
+.a3{right:2%;bottom:0;width:42%;height:48%;background:var(--pk);border-radius:999px 999px 60px 60px}
+.bn{background:linear-gradient(135deg,var(--pu) 0%,#292363 100%);color:#FFFFFF;border-radius:28px;padding:clamp(24px,4vw,40px);margin:24px 0 18px;box-shadow:0 16px 36px rgba(59,52,134,.18)}
+.bn h1{font-size:clamp(31px,5.5vw,56px);margin:0;color:#FFFFFF}.bn p{margin:8px auto 0;max-width:560px;font-size:16px;color:var(--bx);opacity:.92}
+.g{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.c{border-radius:24px;padding:15px;display:flex;flex-direction:column;gap:8px;background:var(--cd);border:1px solid var(--ln);box-shadow:0 4px 16px rgba(30,27,58,.05);color:inherit;text-decoration:none;transition:transform .2s,box-shadow .2s,border-color .2s}
+.c b{color:var(--pu)}
+a.c:hover,.c:hover{border-color:var(--pk);box-shadow:0 12px 28px rgba(59,52,134,.11)}
+a.c:hover{transform:translateY(-3px)}
+.ev{background:var(--cd);color:var(--fg)}.ev .mu{color:var(--mu);opacity:1}.ev .ph{background-color:var(--bx);color:#1E1B3A}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:99px;font-size:11.5px;font-weight:700;line-height:1.2}
+.badge.cor{background:var(--or);color:#1E1B3A}
+.badge.lav{background:var(--pk);color:#1E1B3A}
+.badge.ind{background:var(--pu);color:#FFFFFF}
+.badge.gld{background:var(--gd);color:#1E1B3A}
+.ph{background-color:var(--c,var(--pu));background-image:radial-gradient(circle at 82% 28%,rgba(255,255,255,.45) 0 16%,transparent 17%);border-radius:18px;display:grid;place-items:center;color:#1E1B3A;font:700 42px 'Outfit',sans-serif;height:112px}
+.ph[style*="--pu"]{color:#fff}
+.mu{color:var(--mu);font-size:13px}.bad{color:var(--bad);font-size:13px;font-weight:700}.ok{color:var(--ok);font-size:13px;font-weight:700}
+.lay{display:grid;grid-template-columns:1fr 290px;gap:24px;align-items:start}
+.lay>aside{position:sticky;top:calc(env(safe-area-inset-top,0px) + 14px);border-radius:28px;padding:22px;gap:8px;background:var(--bx);border:1px solid var(--ln)}
+.lay>aside h3{font-size:24px;color:var(--pu)}
+.row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--ln);font-size:13px}
+.bar{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;border-radius:24px;padding:14px 18px;margin:14px 0;background:var(--bx);border:1px solid var(--ln)}
+.bar label{display:flex;flex-direction:column;font-size:12px;font-weight:600;color:var(--fg);gap:4px}
+input,select{font:inherit;min-height:40px;padding:0 14px;border:1px solid var(--ln);border-radius:99px;background:var(--cd);color:var(--fg)}
+input[type=checkbox],input[type=radio]{min-height:0;accent-color:var(--pu)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border:0;border-radius:99px;background:var(--pu);color:#FFFFFF;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;text-align:center}
+.btn:hover{background:#2E286E}
+.btn.o{background:var(--or);color:#1E1B3A}.btn.o:hover{background:#E8604E}.btn.s{background:var(--cd);color:var(--pu);border:1.5px solid var(--pk)}.btn.s:hover{background:var(--bx)}.btn[disabled]{opacity:.4;cursor:not-allowed}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:6px 14px;border:1px solid var(--ln);border-radius:99px;background:var(--bx);color:var(--fg);font:inherit;font-size:13px;font-weight:500;cursor:pointer}
+.chip.off{opacity:.45;text-decoration:line-through}
+.chip.on{background:var(--pu);border-color:var(--pu);color:#fff;font-weight:700}.chip[disabled]{text-decoration:line-through;opacity:.45;cursor:not-allowed}
+.pkg{display:flex;gap:12px;align-items:center;border-radius:22px;padding:13px 18px;margin-bottom:10px;cursor:pointer;background:var(--bx);border:1px solid var(--ln)}
+.pkg:has(input:checked){background:var(--pu);border-color:var(--pu);color:#fff}.pkg:has(input:checked) .mu,.pkg:has(input:checked) b{color:#fff;opacity:.92}.pkg b{margin-left:auto;text-align:right;color:var(--pu)}
+.gal{display:grid;gap:10px;grid-template-columns:repeat(5,1fr)}.gal .ph{height:150px;border-radius:22px}.gal .ph:first-child{grid-column:span 2}
+.tw{overflow-x:auto;border-radius:22px;background:var(--cd);border:1px solid var(--ln)}table{border-collapse:collapse;width:100%;min-width:480px}td,th{border-bottom:1px solid var(--ln);padding:12px;text-align:left;vertical-align:top}tr:last-child td,tr:last-child th{border-bottom:0}th{font-weight:600;color:var(--pu);background:var(--bx)}
+.how{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin:0;padding:0;list-style:none}
+.how li{border-radius:20px;background:var(--bx);border:1px solid var(--ln);padding:16px}
+.sec-sub{color:var(--mu);max-width:560px;margin:-6px 0 16px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0 8px}
+.stat{background:var(--bx);border:1px solid var(--ln);border-radius:22px;padding:16px;text-align:center}
+.stat b{display:block;font-size:28px;font-family:'Outfit',sans-serif;color:var(--pu)}
+.stat span{color:var(--mu);font-size:13px}
+.how li p{color:var(--mu);font-size:13px;margin:6px 0 0}
+.how li b{font-size:16px;color:var(--fg)}
+.qs{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.qs .ph{height:96px}
+.rev-marquee{overflow:hidden;padding:4px 0 10px;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.rev-track{display:flex;gap:14px;width:max-content;animation:scrollX 38s linear infinite}
+.rev-marquee:hover .rev-track{animation-play-state:paused}
+@keyframes scrollX{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.rev-track blockquote{margin:0;background:var(--bx);border:1px solid var(--ln);border-radius:22px;padding:18px;width:320px;flex:none}
+.rev-track blockquote p{margin:0 0 10px;font-size:15px}
+.rev-track blockquote footer{color:var(--mu);font-size:13px}
+details.faq{background:var(--bx);border:1px solid var(--ln);border-radius:18px;padding:14px 18px;margin-bottom:10px}
+details.faq[open]{border-color:var(--pk);background:var(--cd)}
+details.faq summary{font-weight:700;cursor:pointer;color:var(--fg)}
+details.faq p{color:var(--mu);margin:8px 0 2px}
+.cta{text-align:center}
+.cta .btn{margin-top:16px;background:var(--or);color:#1E1B3A}
+.cta .btn:hover{background:#E8604E}
+@media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+#app>*{animation:fadeUp .45s ease both}
+.art>div{animation:floaty 7s ease-in-out infinite}.art .a2{animation-delay:-2s}.art .a3{animation-delay:-4s}
+.c{position:relative;transition:transform .25s ease,box-shadow .25s ease}
+a.c:hover{transform:translateY(-5px);box-shadow:var(--sh)}
+.c .ph{transition:transform .4s ease}
+.c:hover .ph{transform:scale(1.04)}
+.btn{transition:transform .15s ease,box-shadow .2s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:scale(.97)}
+.chip{transition:background .2s ease,transform .15s ease}
+.chip:hover{transform:translateY(-1px)}
+.fav{position:absolute;top:22px;right:22px;z-index:2;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.94);color:#1E1B3A;font-size:18px;line-height:1;cursor:pointer;box-shadow:0 4px 12px rgba(30,27,58,.18);transition:transform .15s ease}
+.fav:hover{transform:scale(1.12)}
+.fav.on{color:var(--or)}
+.lb{position:fixed;inset:0;background:rgba(30,27,58,.88);display:flex;align-items:center;justify-content:center;gap:14px;z-index:60;animation:fadeUp .25s ease both}
+.lb[hidden]{display:none}
+.lb img{max-width:min(88vw,820px);max-height:78vh;border-radius:22px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.lb .lbnv{width:44px;height:44px;border-radius:50%;border:0;background:#FFFFFF;color:#1E1B3A;font-size:22px;cursor:pointer;flex:none}
+.lb .lbx{position:absolute;top:18px;right:18px}
+.lb .lbc{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);color:#fff;background:rgba(0,0,0,.45);padding:4px 14px;border-radius:99px;font-size:13px}
+.ft{margin-top:44px;padding:22px 24px;border-radius:24px;background:var(--bx);border:1px solid var(--ln);color:var(--mu);font-size:13px}
+:focus-visible{outline:3px solid var(--pu);outline-offset:2px}
+@media(max-width:800px){.lay,.hero{grid-template-columns:1fr}.lay>aside{position:static}.gal{grid-template-columns:repeat(2,1fr)}.gal .ph:first-child{grid-column:span 2}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.mbox{background:var(--cd);border-radius:22px;padding:22px;max-width:430px;width:calc(100% - 40px);margin:auto;position:relative;box-shadow:var(--sh)}
+.mbox h2{margin:0 0 6px}
+.mbox label{display:block;margin:12px 0 0;font-weight:600}
+.mbox input,.mbox textarea,.mbox select{width:100%;margin-top:5px;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:10px 12px;box-sizing:border-box}
+.mbox textarea{resize:vertical}
+.lk{background:none;border:0;color:var(--pu);cursor:pointer;text-decoration:underline;font:inherit;padding:0}
+.ft{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.ftl{display:flex;flex-direction:column;gap:8px}
+.soc{display:flex;align-items:center;gap:8px;color:var(--mu);font-size:13px}
+.soc a{width:34px;height:34px;border-radius:50%;background:var(--bx);border:1px solid var(--ln);display:grid;place-items:center;color:var(--fg)}
+.soc a:hover{background:var(--pu);color:#fff;border-color:var(--pu)}
+.soc svg{width:18px;height:18px}
+.ftr{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.wa-chip{display:inline-flex;align-items:center;gap:7px;background:#25D366;color:#fff;border-radius:999px;padding:8px 14px;font-weight:600;text-decoration:none}
+.wa-chip svg{width:18px;height:18px}
+.waf{position:fixed;right:16px;bottom:16px;width:54px;height:54px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:var(--sh);z-index:50}
+.waf svg{width:27px;height:27px}
+.pop{animation:fadeUp .45s ease both}
+.okline{border:2px solid #2E7D32}
+.chk{display:flex;gap:8px;align-items:center;margin-top:10px}
+.code{font-size:26px;font-weight:800;letter-spacing:4px;background:var(--bx);border:2px dashed var(--pu);border-radius:10px;padding:10px;text-align:center;margin:8px 0}
+.paybox label{display:block;margin:8px 0}
+.paybox input{width:100%;padding:9px;border:1px solid var(--bd);border-radius:9px;margin-top:4px}
+.ham{display:flex;flex-direction:column;gap:5px;padding:12px 10px;background:none;border:0;cursor:pointer}
+.ham span{width:24px;height:2.5px;background:var(--fg);border-radius:2px;display:block}
+.menu{position:absolute;top:calc(100% + 6px);right:0;background:var(--cd);border:1px solid var(--ln);border-radius:14px;box-shadow:var(--sh);padding:8px;min-width:230px;z-index:60;display:flex;flex-direction:column;gap:2px}
+.menu[hidden]{display:none}
+.menu a,.menu button{text-align:start;padding:11px 12px;border-radius:9px;font-size:15px}
+.menu a:hover,.menu button:hover{background:var(--bx)}
+.menu .chip{border:0;background:none;width:100%}
+.menu #userbox{display:flex;flex-direction:column;gap:2px}
+.demo-box{margin-top:14px;padding:12px;border-radius:14px;background:var(--bx);border:1px solid var(--ln)}
+.demo-title{font-size:12px;font-weight:700;color:var(--pu);margin-bottom:8px}
+.demo-list{display:flex;flex-direction:column;gap:6px}
+.demo-btn{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:7px 10px;border-radius:10px;border:1px solid var(--ln);background:var(--cd);color:var(--fg);font:inherit;font-size:12.5px;cursor:pointer;text-align:start;transition:border-color .15s,background .15s}
+.demo-btn:hover{border-color:var(--pk);background:var(--bx)}
+.demo-cred{color:var(--mu);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dash-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;padding:22px 24px;border-radius:24px;background:var(--bx);border:1px solid var(--ln);margin:14px 0 18px}
+.dash-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:14px;margin:0 0 20px}
+.dash-kpi{background:var(--cd);border:1px solid var(--ln);border-radius:22px;padding:18px;box-shadow:0 4px 16px rgba(30,27,58,.05);display:flex;flex-direction:column;gap:4px}
+.dash-kpi b{font-size:24px;line-height:1.15;color:var(--pu);font-family:'Outfit',sans-serif}
+.dash-kpi span{font-size:13px;color:var(--mu)}
+.dash-charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.dash-card{background:var(--cd);border:1px solid var(--ln);border-radius:24px;padding:20px;box-shadow:0 4px 16px rgba(30,27,58,.05)}
+.dash-sec-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.dash-svg-wrap{width:100%;overflow-x:auto}
+.dash-donut-wrap{display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;padding:8px 0}
+.chart-legend{display:flex;flex-direction:column;gap:10px;min-width:150px}
+.chart-leg-row{display:flex;align-items:center;gap:8px;font-size:13.5px}
+.chart-leg-lbl{flex:1}
+.chart-dot{width:12px;height:12px;border-radius:50%;flex:none}
+.svg-bar{transition:opacity .15s ease;cursor:pointer}
+.svg-bar:hover{opacity:.82}
+.dash-tbl-actions{display:flex;gap:6px;flex-wrap:wrap}
+.btn.sm{min-height:34px;padding:0 14px;font-size:12.5px}
+.btn.danger{background:var(--cd);color:var(--bad);border:1.5px solid var(--or)}
+.btn.danger:hover{background:var(--bx)}
+.dash-bottom{display:grid;grid-template-columns:1fr;gap:18px;margin-top:20px}
+.dash-bottom.two-col{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.fb-list{display:flex;flex-direction:column;gap:10px}
+.fb-item{padding:12px 14px;border-radius:16px;background:var(--bx);border:1px solid var(--ln)}
+.fb-item-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.dash-guard{max-width:520px;margin:48px auto;padding:34px 28px;border-radius:24px;background:var(--cd);border:1px solid var(--ln);box-shadow:var(--sh);text-align:center}
+.dash-guard-icon{width:62px;height:62px;margin:0 auto 14px;border-radius:50%;background:var(--bx);border:1px solid var(--ln);color:var(--pu);display:grid;place-items:center}
+.dash-guard h1{font-size:28px;margin:0 0 10px}
+.dash-guard p{margin:0 0 20px;font-size:15px}
+.dash-guard-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+</style></head><body><div class="w">
+<header class="top">
+  <a class="lg" href="/" aria-label="FABLE"><img class="logo-img" src="/img/fable-logo.png" alt="FABLE"></a>
+  <nav class="mp-nav" id="mp-nav" aria-label="Marketplace navigation">
+    <a href="#discover" data-nav="discover">Discover</a>
+    <a href="#services" data-nav="services">All Services</a>
+    <a href="#categories" data-nav="categories">Categories</a>
+    <a href="#fav" data-nav="fav" id="dnav-fav">Favorites</a>
+    <a href="#bookings" data-nav="bookings">My Bookings</a>
+    <a href="#profile" data-nav="profile">Profile</a>
+    <a href="#dashboard" data-nav="dashboard" id="dnav-dash" hidden>Dashboard</a>
+  </nav>
+  <div class="mp-utils">
+    <a href="#plan" class="mp-plan-pill" id="dnav-plan">My event</a>
+    <button class="chip" data-a="lang" id="dlangbtn">عربي</button>
+    <span id="duserbox"></span>
+  </div>
+  <button class="ham" data-a="menu" aria-label="Menu"><span></span><span></span><span></span></button>
+  <nav id="menu" class="menu" hidden>
+    <a href="#discover" data-nav="discover" id="navhome">Discover</a>
+    <a href="#services" data-nav="services" id="navserv">All Services</a>
+    <a href="#categories" data-nav="categories" id="navcat">Categories</a>
+    <a href="#fav" data-nav="fav" id="favlink">♥ Favorites</a>
+    <a href="#bookings" data-nav="bookings" id="navbk">My Bookings</a>
+    <a href="#profile" data-nav="profile" id="navprof">Profile</a>
+    <a href="#plan" data-nav="plan" id="mine">My event</a>
+    <a href="#dashboard" data-nav="dashboard" id="dashlink" hidden>Dashboard</a>
+    <button class="chip" data-a="lang" id="langbtn">عربي</button>
+    <span id="userbox"></span>
+  </nav>
+</header>
+<div id="auth-banner" class="mp-banner" hidden></div>
+<ol class="st" id="st"></ol><main id="app"></main><footer class="ft"><div class="ftl"><span id="ftx">FABLE · Egypt’s event marketplace</span><div class="soc"><span id="socLbl">Follow us</span><span id="soc" style="display:flex;gap:8px"></span></div></div><div class="ftr"><a class="wa-chip" id="wac" target="_blank" rel="noopener"></a><button class="chip" data-a="fb" id="fbbtn">Give feedback</button></div></footer></div>
+<div id="lb" class="lb" hidden><button class="lbnv lbx" data-a="lbx" aria-label="Close">✕</button><button class="lbnv" data-a="lbp" aria-label="Previous">‹</button><img id="lbimg" alt=""><button class="lbnv" data-a="lbn" aria-label="Next">›</button><span class="lbc" id="lbcnt"></span></div>
+<div id="fbm" class="lb" hidden></div><div id="rvm" class="lb" hidden></div>
+<a class="waf" id="waf" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="27" height="27" fill="currentColor"><path d="M6.6 3.8c.4-.4 1.1-.4 1.6.1l1.5 1.5c.4.4.5 1.1.1 1.6l-.7.9c-.3.4-.3.9.1 1.3 1 1.6 2.3 2.9 3.9 3.9.4.4.9.4 1.3.1l.9-.7c.5-.4 1.2-.3 1.6.1l1.5 1.5c.5.5.5 1.2.1 1.6l-1.2 1.2c-.6.6-1.4.8-2.2.5-2.6-.9-5-2.6-6.8-4.4-1.8-1.8-3.5-4.2-4.4-6.8-.3-.8-.1-1.6.5-2.2z"/></svg></a>
+<script>
+const $=s=>document.querySelector(s),f=n=>'EGP '+Math.round(n).toLocaleString('en-US'),
+dy=d=>Math.floor(Date.parse(d)/864e5),iso=n=>new Date(n*864e5).toISOString().slice(0,10),
+fm=d=>new Date(d+'T00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+let EV={},SV={},P=[],GOVS=[];
+const WA_NUM='201000000000'; // TODO: رقم واتساب الحقيقي — بدّل الرقم هنا
+const SOCIAL={instagram:'fable.eg',facebook:'fable.eg',x:'fable_eg',tiktok:'fable.eg'};
+const WA_ICON='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 3.8c.4-.4 1.1-.4 1.6.1l1.5 1.5c.4.4.5 1.1.1 1.6l-.7.9c-.3.4-.3.9.1 1.3 1 1.6 2.3 2.9 3.9 3.9.4.4.9.4 1.3.1l.9-.7c.5-.4 1.2-.3 1.6.1l1.5 1.5c.5.5.5 1.2.1 1.6l-1.2 1.2c-.6.6-1.4.8-2.2.5-2.6-.9-5-2.6-6.8-4.4-1.8-1.8-3.5-4.2-4.4-6.8-.3-.8-.1-1.6.5-2.2z"/></svg>';
+const SOC_ICONS={instagram:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>',facebook:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8V11H8v3h2.5v7z"/></svg>',x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 4l16 16M20 4L4 20"/></svg>',tiktok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8.5" cy="17.5" r="3.5"/><path d="M12 17.5V5l7-1.5V14"/></svg>'};
+const fmtWa=n=>'+'+n.slice(0,2)+' '+n.slice(2,5)+' '+n.slice(5,8)+' '+n.slice(8);
+const socHTML=()=>Object.keys(SOCIAL).map(k=>{const u=k=='x'?'https://x.com/'+SOCIAL[k]:k=='tiktok'?'https://www.tiktok.com/@'+SOCIAL[k]:'https://'+k+'.com/'+SOCIAL[k];return `<a href="${u}" target="_blank" rel="noopener" aria-label="${k}" title="${k}">${SOC_ICONS[k]}</a>`}).join('');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const ST={ev:'',date:iso(dy(new Date().toISOString().slice(0,10))+75),g:150,gov:'',sort:'rec',plan:{},cmp:{},sel:{},nm:'',ph:'',err:0,done:0,fav:{},favOnly:false,q:'',lang:'en',user:null,fb:[],token:null,pay:{},booked:[],myrev:{},remind:false,votes:{}};
+const GOVN=k=>{const g=GOVS.find(x=>x.key==k);return g?(ST.lang=='ar'?g.nameAr:g.name):''};
+let LB=null;
+const loadAll=()=>{try{const s=JSON.parse(localStorage.getItem('fable-state')||localStorage.getItem('assembli-state')||'{}');Object.assign(ST,{fav:s.fav||{},lang:s.lang||'en',user:s.user||null,fb:s.fb||[],token:s.token||null,pay:s.pay||{},booked:s.booked||[],myrev:s.myrev||{},remind:!!s.remind,votes:s.votes||{}})}catch(e){}};
+loadAll();
+const saveAll=()=>{try{localStorage.setItem('fable-state',JSON.stringify({fav:ST.fav,lang:ST.lang,user:ST.user,fb:ST.fb,token:ST.token,pay:ST.pay,booked:ST.booked,myrev:ST.myrev,remind:ST.remind,votes:ST.votes}))}catch(e){}};
+const saveFav=saveAll,saveUser=saveAll,saveFb=saveAll;
+const T={"en": {"events": "Events", "myEvent": "My event", "favorites": "Favorites", "step1": "Choose event", "step2": "Discover", "step3": "Compare", "step4": "Build", "step5": "Book", "heroTitle": "<span>Plan it.</span><span>Book it.</span><em>Throw it.</em>", "heroSub": "Choose your event, compare providers and prices, and book every service in one place.", "heroNew": "New here? It takes about 3 minutes — pick an event below and follow the steps.", "howBtn": "How it works", "browseBtn": "Browse events", "statEvents": "event types", "statServices": "services", "statProviders": "providers", "statReviews": "reviews", "celebrate": "What are you celebrating?", "celebrateSub": "Pick an event and we will show you exactly which services it needs — nothing to remember, nothing to miss.", "quickTitle": "Start with a popular plan", "quickSub": "One tap sets the event and the guest count for you — then just pick your providers.", "startPlan": "Start this plan", "guests": "guests", "howTitle": "How it works", "howSub": "Five steps, one checkout. Your budget updates every time you add or change a provider.", "whyTitle": "Why plan with FABLE?", "whySub": "Everything in one place, checked against your date and guest count.", "browseServices": "Browse every service", "browseServicesSub": "Twelve services, from venues to the last detail.", "topTitle": "Top-rated providers", "topSub": "The highest-rated names across all services.", "reviewsTitle": "What people say", "faqTitle": "Good to know", "ctaTitle": "Ready to plan it?", "ctaSub": "Pick an event and see the providers that fit your date and guests.", "searchLabel": "Search providers, services or places", "searchPh": "Try “photo”, “Zamalek”, “DJ”…", "favTitle": "Your favorites", "favSub": "Providers you saved with ♥. Tap a card to open its profile.", "favEmpty": "Nothing saved yet. Tap ♥ on any provider to save it here.", "favOnly": "♥ Favorites only", "viewProfile": "View profile", "from": "From", "everythingNeed": ": everything you need", "hubSub": "Set your date, guests and governorate once. Every provider is checked against them.", "notSelected": "Not selected", "providersWord": "providers", "eventDate": "Event date", "guestsLabel": "Guests", "listSub": "Step 3. Tick up to 3 providers to compare, or open a profile to choose a package.", "searchPh2": "Search name or place…", "sortBy": "Sort by", "rec": "Recommended", "lo": "Price, low to high", "hi": "Top rated", "tickHint": "Tick 2 or 3 to compare", "compareN": "Compare {n} providers", "busy": "Busy on", "avail": "Available", "tooSmall": "Too small for {n} guests", "inEvent": "✓ In your event", "compareChk": "Compare", "noProviders": "No providers in this governorate. Choose All governorates.", "upTo": "up to {n} guests", "pick2": "Pick at least 2 providers first.", "backList": "Back to list", "compareTitle": "Compare", "providerCol": "Provider", "ratingCol": "Rating", "locationCol": "Location", "availCol": "Availability", "capacityCol": "Capacity", "costAt": "Cost at {n} guests", "choosePkg": "Choose package", "midPkg": "(mid package)", "pkgTitle": "Packages and prices", "availTitle": "Availability", "tapDate": "Tap a free date to change your event date.", "busyOn": "Busy on your event date", "availOn": "Available on", "capBelow": "Capacity is below {n} guests.", "addBtn": "Add to my event", "updateBtn": "Update my event", "reviewsH": "Reviews", "tapPhoto": "Tap a photo to enlarge it — use ‹ › or your arrow keys to browse the gallery.", "saveFav": "♡ Save to favorites", "savedFav": "♥ Saved to favorites", "chooseFirst": "Choose an event first.", "yourEvent": "Your event", "planSub": "Step 4 and 5. Review every service, then book them together.", "serviceCol": "Service", "providerCol2": "Provider and package", "priceCol": "Price", "browse": "Browse", "remove": "Remove", "total": "Total", "perGuest": "per guest", "depositToday": "Deposit today (25%):", "yourName": "Your name", "phone": "Phone", "bookN": "Book everything ({n} services)", "addName": "Add your name and phone to book.", "sentTitle": "Booking requests sent", "reqSent": "Request sent", "depositDue": "Deposit due (25%)", "confirms": "Each provider confirms in the app.", "planAnother": "Plan another event", "busyRemove": "Busy on {d}. Remove or change.", "reviewBook": "Review and book", "footer": "FABLE · Egypt’s event marketplace", "loadErr": "Could not load FABLE. Check that the server is running.", "noMatch": "No providers match “{q}”. Try another name, service or place.", "how1t": "1 · Pick your event", "how1d": "Wedding, birthday, corporate… every event shows only the services it needs.", "how2t": "2 · Set date, guests and governorate", "how2d": "One setup, everywhere. Providers are checked against your date, governorate and guest count.", "how3t": "3 · Discover and compare", "how3d": "Search, filter by governorate, tick up to 3 providers and compare prices side by side.", "how4t": "4 · Build your event", "how4d": "Pick a package per service. The total and the 25% deposit update live.", "how5t": "5 · Book everything together", "how5d": "One form, one request per provider. Each provider confirms in the app.", "why1t": "Real prices, no surprises", "why1d": "Every package shows its price per guest before you choose.", "why2t": "Checked against your date", "why2d": "Busy providers are marked, and dates that clash are disabled.", "why3t": "Compare before you commit", "why3d": "Up to 3 providers side by side: price, rating, capacity and availability.", "why4t": "Save what you love", "why4d": "Tap ♥ on any provider and find it again on your Favorites page.", "login": "Log in", "logout": "Log out", "signupTitle": "Create your account", "loginTitle": "Welcome back", "loginSub": "Log in to save your events, favorites and bookings to your account.", "email": "Email", "password": "Password", "loginBtn": "Log in", "signupBtn": "Create account", "haveAccount": "Already have an account? Log in", "noAccount": "New here? Create an account", "hiUser": "Hi, {n}", "loginToSave": "Log in to save this event to your account.", "fbTitle": "Give feedback", "fbSub": "Tell us what works, what's broken, or what you'd love to see next.", "fbType": "What is this about?", "fbBug": "Something is broken", "fbIdea": "An idea", "fbOther": "Something else", "fbMsg": "Your feedback", "fbPh": "Write it here…", "fbSend": "Send feedback", "fbThanks": "Thanks! We read every note.", "fbCta": "Something missing? Tell us.", "fbRate": "Rating", "okBtn": "OK","followUs": "Follow us", "waChat": "Chat on WhatsApp","authErr": "Wrong email or password — or this email is already registered.","payTitle": "Pay your deposit", "paySub": "25% of the total — pay now, the rest with each provider after they confirm.", "payMethod": "Payment method", "payFawry": "Fawry", "payInsta": "InstaPay", "payCard": "Card", "payNow": "Pay {n}", "payProcessing": "Processing…", "payPaid": "Deposit paid ✓", "payRef": "Payment ref", "payCode": "Fawry code", "payCodeSub": "Pay this code at any Fawry outlet or in the myFawry app.", "payInstaSub": "Send {n} to FABLE on InstaPay: fable@instapay", "payIvePaid": "I've paid", "cardNum": "Card number", "cardName": "Name on card", "cardExp": "Expiry", "cardCvc": "CVC", "writeReview": "Write a review", "yourReview": "Your review", "revTitle": "How was it?", "revSend": "Post review", "revThanks": "Thanks for your review!", "revPh": "Tell others what it was like…", "shareBtn": "Share my event", "shareTitle": "Share your event", "shareSub": "Send this link to friends — they can vote on your providers.", "shareCopy": "Copy link", "shareCopied": "Copied!", "sharedPlan": "Shared event", "voteTop": "Most loved", "voteHint": "Tap 👍 or 👎 on each provider.", "votesWord": "votes", "notifTitle": "You're all set — we'll keep you posted", "notifWA": "WhatsApp confirmation sent", "notifEmail": "Email confirmation sent", "remindMe": "Remind me on WhatsApp a day before", "bookingsTitle": "Your bookings", "govLabel": "Governorate",
+"govAll": "All governorates",
+"mapsBtn": "View on Google Maps",
+"faq1q": "How does booking work?", "faq1a": "Pick your providers, confirm the date and guest count, and pay a 25% deposit to hold your booking. You’ll get a reference number right away.", "faq2q": "How much do I pay today?", "faq2a": "A 25% deposit of the total. The rest is arranged with each provider after they confirm.", "faq3q": "Can I change the date or guests?", "faq3a": "Yes — change them from any page. Every provider is re-checked instantly.", "faq4q": "What if a provider is busy?", "faq4a": "Busy providers are marked and their Add button is disabled. Pick another date or another provider.", "dashboard": "Dashboard", "demoTitle": "Quick Demo Accounts (click to fill)", "role_admin": "Admin", "role_provider": "Provider", "role_user": "User", "navDiscover": "Discover", "navServices": "All Services", "navCategories": "Categories", "navBookings": "My Bookings", "navProfile": "Profile", "authBannerMsg": "Sign in to save favorites, book services, and manage your events.", "signupShort": "Sign up", "discoverTitle": "Discover Egypt’s event creators", "discoverSub": "Search verified providers, compare packages side by side, and build your event in one workspace.", "servicesTitle": "All Services", "servicesSub": "Twelve curated event service categories across Egypt. Pick any category to browse verified providers.", "categoriesTitle": "Event Categories", "categoriesSub": "Choose your celebration type to see the exact services it needs and start planning.", "bookingsPageSub": "Track your submitted booking requests, deposit payments, and leave reviews.", "bookingsEmpty": "You haven’t submitted any bookings yet. Pick an event category to get started.", "lookupTitle": "Look up a booking by reference", "lookupPh": "e.g. FBL-123456", "lookupBtn": "Check status", "lookupNotFound": "No booking found with that reference.", "profileTitle": "Your Profile", "profileSub": "Manage your account, saved favorites, bookings, and event workspace.", "profileGuestTitle": "Sign in to your FABLE account", "profileGuestSub": "Access your saved favorites, track bookings, and unlock provider or admin tools.", "openDashboard": "Open Dashboard", "browseProviders": "Browse providers", "backLanding": "Landing page", "navProvOrders": "Provider Orders", "navAdminStats": "Admin Statistics", "profileSubStaff": "Manage your account details and access your FABLE portal."}, "ar":{"events": "الأحداث", "myEvent": "حدثي", "favorites": "المفضلة", "step1": "اختر الحدث", "step2": "اكتشف", "step3": "قارن", "step4": "أنشئ", "step5": "احجز", "heroTitle": "<span>خطط لها.</span><span>احجزها.</span><em>واحتفظ بها.</em>", "heroSub": "اختر حدثك، وقارن بين مقدمي الخدمات والأسعار، واحجز جميع الخدمات في مكان واحد.", "heroNew": "أول مرة هنا؟ يستغرق الأمر نحو 3 دقائق — اختر حدثًا من الأسفل واتبع الخطوات.", "howBtn": "كيف يعمل الموقع؟", "browseBtn": "تصفح الأحداث", "statEvents": "أنواع الأحداث", "statServices": "خدمات", "statProviders": "مقدمو الخدمات", "statReviews": "تقييمات", "celebrate": "بماذا تحتفل؟", "celebrateSub": "اختر حدثك، وستُضبط الخدمات ومقدمو الخدمات والأسعار وفقًا له.", "quickTitle": "ابدأ بخطة جاهزة", "quickSub": "نقرة واحدة تضبط الحدث وعدد الضيوف، ثم اختر مقدمي الخدمات.", "startPlan": "ابدأ هذه الخطة", "guests": "ضيف", "howTitle": "كيف يعمل الموقع؟", "howSub": "خمس خطوات ودفعة واحدة. تُحدَّث ميزانيتك كلما أضفت مقدم خدمة أو غيّرته.", "whyTitle": "لماذا تخطط مع FABLE؟", "whySub": "كل شيء في مكان واحد، ومضبوط وفقًا لتاريخك وعدد ضيوفك.", "browseServices": "تصفح جميع الخدمات", "browseServicesSub": "12 خدمة، من القاعات إلى أدق التفاصيل.", "topTitle": "أعلى مقدمي الخدمات تقييمًا", "topSub": "أعلى الأسماء تقييمًا في جميع الخدمات.", "reviewsTitle": "ماذا يقول الناس", "faqTitle": "معلومات مفيدة", "ctaTitle": "هل أنتَ جاهز للتخطيط؟", "ctaSub": "اختر حدثًا وشاهد مقدمي الخدمات المناسبين لتاريخك وضيوفك.", "searchLabel": "ابحث عن مقدمي خدمات أو خدمات أو أماكن", "searchPh": "جرّب «تصوير»، «الزمالك»، «دي جي»…", "favTitle": "مفضلتك", "favSub": "مقدمو الخدمات الذين حفظتهم بـ ♥. اضغط على أي بطاقة لفتح الملف الشخصي.", "favEmpty": "لم تحفظ شيئًا بعد. اضغط ♥ على أي مقدم خدمة لحفظه هنا.", "favOnly": "♥ المفضلة فقط", "viewProfile": "عرض الملف الشخصي", "from": "من", "everythingNeed": ": كل ما تحتاجه", "hubSub": "حدد التاريخ وعدد الضيوف والمحافظة مرة واحدة، وسيُضبط كل مقدم خدمة وفقًا لذلك.", "notSelected": "غير محدد", "providersWord": "مقدمو خدمات", "eventDate": "تاريخ الحدث", "guestsLabel": "عدد الضيوف", "listSub": "الخطوة 3. حدد ما يصل إلى 3 من مقدمي الخدمات للمقارنة، أو افتح الملف الشخصي لاختيار باقة.", "searchPh2": "ابحث بالاسم أو المكان…", "sortBy": "رتّب حسب", "rec": "الموصى به", "lo": "السعر من الأقل إلى الأعلى", "hi": "الأعلى تقييمًا", "tickHint": "حدد 2 أو 3 للمقارنة", "compareN": "قارن بين {n} من مقدمي الخدمات", "busy": "مشغول في", "avail": "متاح", "tooSmall": "صغير بالنسبة إلى {n} ضيف", "inEvent": "✓ في حدثك", "compareChk": "قارن", "noProviders": "لا يوجد مقدمو خدمات في هذه المحافظة. اختر كل المحافظات.", "upTo": "حتى {n} ضيف", "pick2": "اختر مقدمَي خدمة على الأقل أولًا.", "backList": "عُد إلى القائمة", "compareTitle": "المقارنة", "providerCol": "مقدم الخدمة", "ratingCol": "التقييم", "locationCol": "المكان", "availCol": "التوفر", "capacityCol": "السعة", "costAt": "التكلفة لـ {n} ضيف", "choosePkg": "اختر الباقة", "midPkg": "(الباقة الوسطى)", "pkgTitle": "الباقات والأسعار", "availTitle": "التواريخ المتاحة", "tapDate": "اضغط على تاريخ متاح لتغيير تاريخ الحدث.", "busyOn": "مشغول في تاريخ حدثك", "availOn": "متاح في", "capBelow": "السعة أقل من {n} ضيوف.", "addBtn": "أضف إلى حدثي", "updateBtn": "حدّث حدثي", "reviewsH": "التقييمات", "tapPhoto": "اضغط على أي صورة لتكبيرها — استخدم ‹ › أو أسهم لوحة المفاتيح لتصفح المعرض.", "saveFav": "♡ احفظ في المفضلة", "savedFav": "♥ محفوظ في المفضلة", "chooseFirst": "اختر حدثًا أولًا.", "yourEvent": "حدثك", "planSub": "الخطوتان 4 و5. راجع كل خدمة، ثم احجزها جميعًا معًا.", "serviceCol": "الخدمة", "providerCol2": "مقدم الخدمة والباقة", "priceCol": "السعر", "browse": "تصفح", "remove": "أزِل", "total": "الإجمالي", "perGuest": "للضيف", "depositToday": "مقدم اليوم (25%):", "yourName": "اسمك", "phone": "الهاتف", "bookN": "احجز كل شيء ({n} خدمات)", "addName": "اكتب اسمك ورقم هاتفك للحجز.", "sentTitle": "تم إرسال طلبات الحجز", "reqSent": "تم إرسال الطلب", "depositDue": "المقدم المستحق (25%)", "confirms": "يؤكد كل مقدم خدمة في التطبيق.", "planAnother": "خطط لحدث آخر", "busyRemove": "مشغول في {d}. أزِله أو غيّره.", "reviewBook": "راجع واحجز", "footer": "FABLE · سوق تنظيم الحفلات في مصر", "loadErr": "تعذّر تحميل FABLE. تأكد من أن الخادم يعمل.", "noMatch": "لا يوجد مقدمو خدمات يطابقون «{q}». جرّب اسمًا أو خدمة أو مكانًا آخر.", "how1t": "1 · اختر الحدث", "how1d": "زفاف، عيد ميلاد، فعالية شركات… يعرض كل حدث الخدمات التي يحتاجها فقط.", "how2t": "2 · حدد التاريخ والضيوف والمحافظة", "how2d": "إعداد واحد يُطبَّق في كل مكان، ويُضبط مقدمو الخدمات وفقًا لتاريخك ومحافظتك وعدد ضيوفك.", "how3t": "3 · اكتشف وقارن", "how3d": "ابحث، وصفِّ حسب المحافظة، وحدد ما يصل إلى 3 من مقدمي الخدمات وقارن أسعارهم جنبًا إلى جنب.", "how4t": "4 · أنشئ حدثك", "how4d": "اختر باقة لكل خدمة، ويُحدَّث الإجمالي والمقدم (25%) فورًا.", "how5t": "5 · احجز كل شيء معًا", "how5d": "نموذج واحد، وطلب لكل مقدم خدمة. ويؤكد كل مقدم خدمة في التطبيق.", "why1t": "أسعار حقيقية دون مفاجآت", "why1d": "سعر كل باقة واضح لكل ضيف قبل الاختيار.", "why2t": "مضبوطة وفقًا لتاريخك", "why2d": "يظهر مقدمو الخدمات المشغولون بوضوح، والتواريخ المتعارضة مغلقة.", "why3t": "قارن قبل أن تقرر", "why3d": "ما يصل إلى 3 من مقدمي الخدمات جنبًا إلى جنب: السعر والتقييم والسعة والتواريخ.", "why4t": "احفظ ما يعجبك", "why4d": "اضغط ♥ على أي مقدم خدمة وستجده مجددًا في صفحة المفضلة.", "login": "تسجيل الدخول", "logout": "تسجيل الخروج", "signupTitle": "أنشئ حسابك", "loginTitle": "أهلًا بعودتك", "loginSub": "سجّل الدخول لحفظ أحداثك ومفضلتك وحجوزاتك في حسابك.", "email": "البريد الإلكتروني", "password": "كلمة المرور", "loginBtn": "تسجيل الدخول", "signupBtn": "إنشاء الحساب", "haveAccount": "لديك حساب بالفعل؟ سجّل الدخول", "noAccount": "جديد هنا؟ أنشئ حسابًا", "hiUser": "أهلًا، {n}", "loginToSave": "سجّل الدخول لحفظ هذا الحدث في حسابك.", "fbTitle": "أرسل ملاحظاتك", "fbSub": "أخبرنا بما يعمل وبما لا يعمل وبما تود رؤيته.", "fbType": "ما موضوع الملاحظة؟", "fbBug": "شيء ما لا يعمل", "fbIdea": "فكرة", "fbOther": "شيء آخر", "fbMsg": "ملاحظاتك", "fbPh": "اكتبها هنا…", "fbSend": "إرسال الملاحظات", "fbThanks": "شكرًا! نقرأ كل ملاحظة.", "fbCta": "ينقصك شيء؟ أخبرنا.", "fbRate": "التقييم", "okBtn": "حسنًا", "followUs": "تابعنا", "waChat": "تواصل واتساب","authErr": "البريد الإلكتروني أو كلمة المرور غير صحيحة — أو هذا البريد مسجّل بالفعل.","payTitle": "ادفع المقدم", "paySub": "25% من الإجمالي — ادفع الآن، والباقي مع كل مقدم خدمة بعد تأكيده.", "payMethod": "طريقة الدفع", "payFawry": "فوري", "payInsta": "انستا باي", "payCard": "كارت", "payNow": "ادفع {n}", "payProcessing": "جارٍ الدفع…", "payPaid": "تم دفع المقدم ✓", "payRef": "رقم الدفع", "payCode": "كود فوري", "payCodeSub": "ادفع بهذا الكود في أي منفذ فوري أو من تطبيق myFawry.", "payInstaSub": "حوّل {n} إلى FABLE على انستا باي: fable@instapay", "payIvePaid": "دفعت", "cardNum": "رقم الكارت", "cardName": "الاسم على الكارت", "cardExp": "تاريخ الانتهاء", "cardCvc": "CVC", "writeReview": "اكتب تقييمك", "yourReview": "تقييمك", "revTitle": "كيف كانت التجربة؟", "revSend": "انشر التقييم", "revThanks": "شكرًا على تقييمك!", "revPh": "احكِ للآخرين عن تجربتك…", "shareBtn": "شارك حدثي", "shareTitle": "شارك حدثك", "shareSub": "أرسل هذا الرابط لأصدقائك — يستطيعون التصويت على مقدمي الخدمات.", "shareCopy": "انسخ الرابط", "shareCopied": "تم النسخ!", "sharedPlan": "حدث مشترك", "voteTop": "الأكثر إعجابًا", "voteHint": "اضغط 👍 أو 👎 على كل مقدم خدمة.", "votesWord": "أصوات", "notifTitle": "تم كل شيء — سنبقيك على اطلاع", "notifWA": "تم إرسال تأكيد واتساب", "notifEmail": "تم إرسال تأكيد بالإيميل", "remindMe": "ذكّرني على واتساب قبل الحدث بيوم", "bookingsTitle": "حجوزاتك", "govLabel": "المحافظة",
+"govAll": "كل المحافظات",
+"mapsBtn": "عرض على خرائط جوجل",
+"faq1q": "كيف يعمل الحجز؟", "faq1a": "اختر مقدمي الخدمات، وأكّد التاريخ وعدد الضيوف، وادفع مقدم 25% لتثبيت الحجز، وستحصل على رقم مرجعي فورًا.", "faq2q": "كم سأدفع اليوم؟", "faq2a": "مقدم 25% من الإجمالي، ويُحدَّد الباقي مع كل مقدم خدمة بعد تأكيده.", "faq3q": "هل يمكنني تغيير التاريخ أو عدد الضيوف؟", "faq3a": "نعم، غيّرهما من أي صفحة، وسيُضبط كل مقدم خدمة فورًا.", "faq4q": "ماذا أفعل إذا كان مقدم الخدمة مشغولًا؟", "faq4a": "يظهر مقدمو الخدمات المشغولون بوضوح ويكون زر الإضافة مغلقًا. اختر تاريخًا آخر أو مقدم خدمة آخر.", "dashboard": "لوحة التحكم", "demoTitle": "حسابات تجريبية سريعة (اضغط للتعبئة)", "role_admin": "مدير", "role_provider": "مقدم خدمة", "role_user": "مستخدم", "navDiscover": "اكتشف", "navServices": "كل الخدمات", "navCategories": "الفئات", "navBookings": "حجوزاتي", "navProfile": "ملفي", "authBannerMsg": "سجّل الدخول لحفظ المفضلة وحجز الخدمات وإدارة أحداثك.", "signupShort": "إنشاء حساب", "discoverTitle": "اكتشف أفضل مقدمي خدمات الحفلات في مصر", "discoverSub": "ابحث عن مقدمي الخدمات الموثّقين، قارن الباقات جنبًا إلى جنب، وابنِ حدثك في مكان واحد.", "servicesTitle": "جميع الخدمات", "servicesSub": "اثنتا عشرة فئة متكاملة لخدمات الحفلات في مصر. اختر أي فئة لتصفح مقدمي الخدمات.", "categoriesTitle": "فئات الأحداث", "categoriesSub": "اختر نوع مناسبتك لعرض الخدمات التي تحتاجها والبدء بالتخطيط فورًا.", "bookingsPageSub": "تابع طلبات الحجز المرسلة، وحالة دفع المقدم، وشارك تقييمك.", "bookingsEmpty": "لم ترسل أي حجوزات بعد. اختر فئة حدث للبدء.", "lookupTitle": "ابحث عن حجز بالرقم المرجعي", "lookupPh": "مثال: FBL-123456", "lookupBtn": "تحقق من الحالة", "lookupNotFound": "لم يتم العثور على حجز بهذا الرقم المرجعي.", "profileTitle": "ملفك الشخصي", "profileSub": "أدِر حسابك، المفضلة، الحجوزات، ومساحة تخطيط الأحداث.", "profileGuestTitle": "سجّل الدخول إلى حسابك في FABLE", "profileGuestSub": "تصفح مفضلتك، تابع حجوزاتك، وافتح أدوات مقدمي الخدمات أو الإدارة.", "openDashboard": "فتح لوحة التحكم", "browseProviders": "تصفح مقدمي الخدمات", "backLanding": "الصفحة الرئيسية", "navProvOrders": "طلبات مقدم الخدمة", "navAdminStats": "إحصائيات الإدارة", "profileSubStaff": "أدِر بيانات حسابك وانتقل إلى بوابتك في FABLE."}};
+const t=k=>(T[ST.lang]&&T[ST.lang][k])||T.en[k]||k;
+const EV_AR={"wedding": "زفاف", "engagement": "خطوبة", "birthday": "عيد ميلاد", "graduation": "تخرج", "baby": "استقبال مولود", "corporate": "فعالية شركات"};
+const SV_AR={"venue": "قاعات", "decor": "ديكور", "catering": "تقديم الطعام", "cakes": "الكعك", "photo": "التصوير", "video": "الفيديو", "makeup": "المكياج", "hair": "تصفيف الشعر", "planner": "منظمو الحفلات", "dj": "الدي جي والموسيقى", "entertainment": "الترفيه", "supplies": "مستلزمات الحفلات"};
+const LAB_AR={"Weekday": "أيام الأسبوع", "Weekend evening": "مساء عطلة نهاية الأسبوع", "Full day + setup": "يوم كامل مع التجهيز", "Backdrop only": "خلفية فقط", "Full setup": "تجهيز كامل", "Setup + florals": "تجهيز مع الزهور", "Buffet": "بوفيه", "Plated 3-course": "ثلاثة أطباق", "Live stations": "محطات طهي حية", "Single tier": "طابق واحد", "Two tier + dessert table": "طابقان مع طاولة حلويات", "Custom sculpted": "تصميم مخصص", "3 hours": "3 ساعات", "6 hours + album": "6 ساعات مع ألبوم", "Full day + film": "يوم كامل مع فيلم", "Highlight reel": "ملخص مصور", "Full coverage": "تغطية كاملة", "Cinematic + drone": "تصوير سينمائي بالدرون", "Soft glam": "مكياج ناعم", "Full glam + hair": "مكياج كامل مع الشعر", "Group of 4": "مجموعة من 4", "Styling": "تصفيف", "Styling + veil": "تصفيف مع الطرحة", "Day-of coordination": "تنسيق يوم الحدث", "Partial planning": "تخطيط جزئي", "Full planning": "تخطيط كامل", "5 hours + lights": "5 ساعات مع الإضاءة", "Live band + DJ": "فرقة حية مع دي جي", "Kids animator": "منشط أطفال", "Show + games": "عرض مع ألعاب", "Full team": "فريق كامل", "Starter kit": "باقة البداية", "Themed set": "باقة بطابع خاص", "Complete pack": "باقة كاملة"};
+let EN=null;
+const applyLang=()=>{document.documentElement.lang=ST.lang;document.documentElement.dir=ST.lang=='ar'?'rtl':'ltr';if(!EN)return;Object.entries(EN.ev).forEach(([k,v])=>{if(EV[k])EV[k][0]=ST.lang=='ar'?(EV_AR[k]||v):v});Object.entries(EN.sv).forEach(([k,v])=>{if(SV[k])SV[k][0]=ST.lang=='ar'?(SV_AR[k]||v):v});Object.entries(EN.lab).forEach(([k,v])=>{if(SV[k])SV[k][3]=v.map(l=>ST.lang=='ar'?(LAB_AR[l]||l):l)});P.forEach(pp=>{pp.pk.forEach((pk,x)=>{const o=EN.pk[pp.id][x];pk.l=ST.lang=='ar'?(LAB_AR[o]||o):o})})};
+
+const favBtn=id=>`<button class="fav${ST.fav[id]?' on':''}" data-a="fav" data-id="${id}" aria-label="Save to favorites">${ST.fav[id]?'♥':'♡'}</button>`;
+const favCards=()=>{const F=P.filter(p=>ST.fav[p.id]);return F.length?`<div class="g">${F.map(p=>`<div class="c">${favBtn(p.id)}${ph(col(p.id),p.n[0],'p-'+p.id)}<h3>${p.n}</h3><span class="mu">${stars(p)}</span><span class="mu">${SV[p.s][0]} · ${GOVN(p.gov)} · ${p.a}</span><b>${t('from')} ${f(p.pk[0].p)}${SV[p.s][1]}</b><a class="btn s" href="#p-${p.id}-${evFor(p.s)}">${t('viewProfile')}</a></div>`).join('')}</div>`:''};
+const openLB=(photos,i)=>{LB={photos,i};showLB()};
+const showLB=()=>{if(!LB)return;const lb=document.getElementById('lb');if(!lb)return;lb.hidden=false;const im=document.getElementById('lbimg');if(im)im.src=LB.photos[LB.i];const c=document.getElementById('lbcnt');if(c)c.textContent=(LB.i+1)+' / '+LB.photos.length};
+const closeLB=()=>{LB=null;const lb=document.getElementById('lb');if(lb)lb.hidden=true};
+const openAuth=(mode)=>{location.href=(mode=='signup'?'/signup':'/login')+'?next='+encodeURIComponent('/marketplace'+(location.hash||''))};
+const closeAuth=()=>{};
+const openFb=()=>{const m=document.getElementById('fbm');if(!m)return;
+m.innerHTML=`<div class="mbox"><button class="lbnv lbx" data-a="fx" aria-label="Close" style="position:absolute;top:12px;right:12px">✕</button><h2>${t('fbTitle')}</h2><p class="mu">${t('fbSub')}</p><label>${t('fbType')}<select id="fb-type"><option value="bug">${t('fbBug')}</option><option value="idea">${t('fbIdea')}</option><option value="other">${t('fbOther')}</option></select></label><label>${t('fbRate')}<select id="fb-rate"><option value="5">★★★★★</option><option value="4">★★★★</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option></select></label><label>${t('fbMsg')}<textarea id="fb-msg" rows="4" placeholder="${t('fbPh')}"></textarea></label><button class="btn o" data-a="fb-go" style="width:100%;margin-top:14px">${t('fbSend')}</button></div>`;
+m.hidden=false};
+const closeFb=()=>{const m=document.getElementById('fbm');if(m)m.hidden=true};
+const CL={wedding:'pk',engagement:'pu',birthday:'or',graduation:'pk',baby:'pu',corporate:'or'},col=i=>['pu','or','pk'][i%3],ct=c=>c=='pu'?'#fff':'#1E1B3A';
+const evFor=s=>(Object.entries(EV).find(([,e])=>e[1].split(',').includes(s))||['wedding'])[0];
+const IMG={},ph=(c,t,k)=>`<div class="ph" style="--c:var(--${c})${IMG[k]?`;background-image:url(${IMG[k]});background-size:cover;background-position:center`:''}">${IMG[k]?'':t}</div>`;
+const busy=(p,d)=>p.blocked.includes(d),un=p=>SV[p.s][1],tot=(p,k)=>p.pk[k].p*(un(p)?ST.g:1),
+lo=k=>Math.min(...P.filter(p=>p.s==k).map(p=>p.pk[0].p)),
+svs=()=>EV[ST.ev][1].split(','),
+sum=()=>svs().reduce((t,k)=>{const i=ST.plan[k];return t+(i?tot(P[i.p],i.k):0)},0),
+stars=p=>`<span class="star">★</span> ${p.r} (${p.nr} ${t('statReviews')})`,
+crumb=(...a)=>`<nav class="mu"><a href="#discover">${t('navDiscover')}</a>${a.map(x=>' / '+x).join('')}</nav>`;
+function side(){const sv=svs();return `<aside class="c"><h3>${ST.lang=='ar'?EV[ST.ev][0]:'Your '+EV[ST.ev][0].toLowerCase()}</h3><span class="mu">${fm(ST.date)} · ${ST.g} ${t('guests')}</span>${sv.map(k=>{const i=ST.plan[k];return `<div class="row"><span>${SV[k][0]}</span><b>${i?f(tot(P[i.p],i.k)):'—'}</b></div>`}).join('')}<div class="row"><b>${t('total')}</b><b>${f(sum())}</b></div><a class="btn o" href="#plan">${t('reviewBook')}</a></aside>`}
+const lay=m=>`<div class="lay"><div>${m}</div>${side()}</div>`;
+const setup=()=>`<div class="bar"><label>${t('eventDate')}<input type="date" data-a="date" value="${ST.date}"></label><label>${t('guestsLabel')}<input type="number" data-a="g" min="10" step="10" value="${ST.g}" style="width:90px"></label><label>${t('govLabel')}<select data-a="gov">${[''].concat(GOVS.map(g=>g.key)).map(k=>`<option value="${k}"${ST.gov==k?' selected':''}>${k?GOVN(k):t('govAll')}</option>`).join('')}</select></label></div>`;
+function discover(){
+const top=[...P].filter(p=>!ST.gov||p.gov==ST.gov).sort((a,b)=>b.r-a.r||b.nr-a.nr).slice(0,8);
+const qs=[['wedding',150],['birthday',40],['corporate',200]];
+return `<section class="mp-hero"><div><h1>${t('discoverTitle')}</h1><p>${t('discoverSub')}</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="#categories">${t('navCategories')}</a><a class="btn s" href="#services">${t('navServices')}</a></div></section>
+<div class="bar"><label style="flex:1;min-width:220px">${t('searchLabel')}<input type="search" data-a="q" placeholder="${t('searchPh')}" style="width:100%"></label><label>${t('govLabel')}<select data-a="gov">${[''].concat(GOVS.map(g=>g.key)).map(k=>`<option value="${k}"${ST.gov==k?' selected':''}>${k?GOVN(k):t('govAll')}</option>`).join('')}</select></label></div><div class="g" id="qres"></div>
+<h2 id="events">${t('celebrate')}</h2><p class="sec-sub">${t('celebrateSub')}</p>
+<div class="g">${Object.entries(EV).map(([id,e],i)=>`<a class="c ev pop" href="#e-${id}" style="--c:var(--${CL[id]});--ct:${ct(CL[id])};animation-delay:${i*45}ms">${ph('cd',e[0][0],'ev-'+id)}<h3>${e[0]}</h3><div class="badges"><span class="badge ${CL[id]=='or'?'cor':CL[id]=='pu'?'ind':'lav'}">${e[1].split(',').length} ${t('statServices')}</span></div><span class="mu">${e[1].split(',').map(k=>SV[k][0]).join(', ')}</span></a>`).join('')}</div>
+<h2>${t('quickTitle')}</h2><p class="sec-sub">${t('quickSub')}</p>
+<div class="qs">${qs.map(([id,g])=>`<div class="c">${ph('cd',EV[id][0][0],'ev-'+id)}<h3>${EV[id][0]}</h3><span class="mu">${g} ${t('guests')} · ${EV[id][1].split(',').length} ${t('statServices')}</span><button class="btn" data-a="quick" data-ev="${id}" data-g="${g}">${t('startPlan')}</button></div>`).join('')}</div>
+${top.length?`<h2>${t('topTitle')}</h2><p class="sec-sub">${t('topSub')}</p><div class="g">${top.map((p,i)=>`<div class="c pop" style="animation-delay:${i*45}ms">${favBtn(p.id)}${ph(col(p.id),p.n[0],'p-'+p.id)}<h3>${p.n}</h3><div class="badges"><span class="badge cor">${ST.lang=='ar'?'الأعلى تقييمًا':'Top rated'}</span><span class="badge lav">${ST.lang=='ar'?'موثّق':'Verified'}</span></div><span class="mu">${stars(p)}</span><span class="mu">${SV[p.s][0]} · ${GOVN(p.gov)} · ${p.a}</span><b>${t('from')} ${f(p.pk[0].p)}${SV[p.s][1]}</b><a class="btn" href="#p-${p.id}-${evFor(p.s)}">${t('viewProfile')}</a></div>`).join('')}</div>`:''}
+${Object.keys(ST.fav).length?`<h2>${t('favTitle')}</h2><p class="sec-sub">${t('favSub')}</p>${favCards()}<p><a class="btn s" href="#fav">${t('favorites')}</a></p>`:''}`}
+function servicesDir(){
+return `<h1>${t('servicesTitle')}</h1><p class="sec-sub">${t('servicesSub')}</p>
+<div class="bar"><label style="flex:1;min-width:220px">${t('searchLabel')}<input type="search" data-a="q" placeholder="${t('searchPh')}" style="width:100%"></label><label>${t('govLabel')}<select data-a="gov">${[''].concat(GOVS.map(g=>g.key)).map(k=>`<option value="${k}"${ST.gov==k?' selected':''}>${k?GOVN(k):t('govAll')}</option>`).join('')}</select></label></div>
+<div class="g">${Object.entries(SV).map(([k,s],i)=>{const cnt=P.filter(p=>p.s==k&&(!ST.gov||p.gov==ST.gov)).length;return `<a class="c pop" href="#s-${ST.ev||evFor(k)}-${k}" style="animation-delay:${i*35}ms">${ph(col(i),s[0][0],'sv-'+k)}<h3>${s[0]}</h3><span class="mu">${cnt} ${t('providersWord')} · ${t('from')} ${f(lo(k))}${s[1]}</span><span class="btn s sm" style="margin-top:auto">${t('browseProviders')}</span></a>`}).join('')}</div>`}
+function categoriesDir(){
+const qs=[['wedding',150],['birthday',40],['corporate',200]];
+return `<h1>${t('categoriesTitle')}</h1><p class="sec-sub">${t('categoriesSub')}</p>
+<div class="g">${Object.entries(EV).map(([id,e],i)=>`<a class="c ev pop" href="#e-${id}" style="--c:var(--${CL[id]});--ct:${ct(CL[id])};animation-delay:${i*45}ms">${ph('cd',e[0][0],'ev-'+id)}<h3>${e[0]}</h3><div class="badges"><span class="badge ${CL[id]=='or'?'cor':CL[id]=='pu'?'ind':'lav'}">${e[1].split(',').length} ${t('statServices')}</span></div><span class="mu">${e[1].split(',').map(k=>SV[k][0]).join(', ')}</span></a>`).join('')}</div>
+<h2>${t('quickTitle')}</h2><p class="sec-sub">${t('quickSub')}</p>
+<div class="qs">${qs.map(([id,g])=>`<div class="c">${ph('cd',EV[id][0][0],'ev-'+id)}<h3>${EV[id][0]}</h3><span class="mu">${g} ${t('guests')} · ${EV[id][1].split(',').length} ${t('statServices')}</span><button class="btn" data-a="quick" data-ev="${id}" data-g="${g}">${t('startPlan')}</button></div>`).join('')}</div>`}
+function bookingsPage(){
+const groups={};
+(ST.booked||[]).forEach(b=>{if(!b||!b.ref)return;(groups[b.ref]=groups[b.ref]||{ref:b.ref,ev:b.ev,date:b.date,items:[]}).items.push(b)});
+const list=Object.values(groups).reverse();
+const lk=ST.bkLookup;
+const lkHtml=lk?(lk.error?`<p class="bad">${esc(lk.error)}</p>`:`<div class="bk-group"><div class="bk-group-head"><div><b>${esc(lk.ref)}</b> · <span class="mu">${EV[lk.event]?EV[lk.event][0]:esc(lk.event)} · ${fm(lk.date)}</span></div><span class="badge ${lk.status=='confirmed'?'ind':lk.status=='cancelled'?'cor':'gld'}">${esc(lk.status||'pending')}</span></div>${(lk.items||[]).map(it=>`<div class="row"><span>${esc(it.providerName)}<br><span class="mu">${SV[it.service]?SV[it.service][0]:esc(it.service)} · ${esc(it.packageLabel)}</span></span><b>${f(it.price)}</b></div>`).join('')}<div class="row"><b>${t('total')}</b><b>${f(lk.total)} · ${lk.depositPaid?`<span class="ok">${t('payPaid')}</span>`:`<span class="mu">${t('depositDue')}: ${f(lk.deposit)}</span>`}</b></div></div>`):'';
+return `<h1>${t('navBookings')}</h1><p class="sec-sub">${t('bookingsPageSub')}</p>
+<div class="bar"><label style="flex:1;min-width:220px">${t('lookupTitle')}<input id="bk-ref-in" placeholder="${t('lookupPh')}" value="${esc(ST.bkRefIn||'')}"></label><button class="btn" data-a="bk-lookup">${t('lookupBtn')}</button></div>${lkHtml}
+${list.length?list.map(g=>{const paid=ST.pay[g.ref];return `<div class="bk-group"><div class="bk-group-head"><div><b>${esc(g.ref)}</b> · <span class="mu">${EV[g.ev]?EV[g.ev][0]:esc(g.ev||'')} · ${g.date?fm(g.date):''}</span></div>${paid?`<span class="badge ind">${t('payPaid')}</span>`:`<span class="badge gld">${t('reqSent')}</span>`}</div>${g.items.map(b=>{const pr=P[b.pid];return `<div class="row"><span>${pr?esc(pr.n):'—'}<br><span class="mu">${pr&&SV[pr.s]?SV[pr.s][0]:''}</span></span><button class="btn s sm" data-a="wrev" data-id="${b.pid}">${t('writeReview')}</button></div>`}).join('')}</div>`}).join(''):`<div class="dash-card" style="text-align:center;padding:32px"><p class="mu" style="margin:0 0 16px">${t('bookingsEmpty')}</p><a class="btn" href="#categories">${t('navCategories')}</a></div>`}`}
+function profilePage(){
+if(!ST.user||!ST.token){
+return `<section class="dash-guard"><h1>${t('profileGuestTitle')}</h1><p class="mu">${t('profileGuestSub')}</p><div class="dash-guard-actions"><a class="btn" href="/login?next=%2Fmarketplace%23profile">${t('login')}</a><a class="btn s" href="/signup?next=%2Fmarketplace%23profile">${t('signupShort')}</a></div></section>`}
+const rk=ST.user.role||'user',rc=rk=='admin'?'ind':rk=='provider'?'cor':'lav';
+if(rk=='admin'||rk=='provider'){
+const portalLbl=rk=='admin'?t('navAdminStats'):t('navProvOrders');
+return `<h1>${t('profileTitle')}</h1><p class="sec-sub">${t('profileSubStaff')}</p>
+<div class="dash-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap"><div><div class="badges" style="margin:0 0 6px"><span class="badge ${rc}">${esc(t('role_'+rk))}</span></div><h2 style="margin:0">${esc(ST.user.name)}</h2><p class="mu" style="margin:4px 0 0">${esc(ST.user.email)}</p></div><button class="btn danger sm" data-a="logout">${t('logout')}</button></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><a class="btn" href="#dashboard">${portalLbl}</a></div></div>`}
+const favN=Object.keys(ST.fav||{}).length,planN=Object.keys(ST.plan||{}).length,bkN=new Set((ST.booked||[]).map(b=>b.ref)).size;
+return `<h1>${t('profileTitle')}</h1><p class="sec-sub">${t('profileSub')}</p>
+<div class="dash-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap"><div><div class="badges" style="margin:0 0 6px"><span class="badge ${rc}">${esc(t('role_'+rk))}</span></div><h2 style="margin:0">${esc(ST.user.name)}</h2><p class="mu" style="margin:4px 0 0">${esc(ST.user.email)}</p></div><button class="btn danger sm" data-a="logout">${t('logout')}</button></div>
+<div class="prof-stat-row"><div class="stat"><b>${favN}</b><span>${t('favorites')}</span></div><div class="stat"><b>${planN}</b><span>${t('myEvent')}</span></div><div class="stat"><b>${bkN}</b><span>${t('navBookings')}</span></div></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px"><a class="btn s" href="#fav">♥ ${t('favorites')}</a><a class="btn s" href="#bookings">${t('navBookings')}</a><a class="btn s" href="#plan">${t('myEvent')}</a></div></div>`}
+function hub(){const e=EV[ST.ev],sv=svs();return crumb(e[0])+lay(`<section class="bn" style="--c:var(--${CL[ST.ev]});--ct:${ct(CL[ST.ev])}"><h1>${e[0]}${t('everythingNeed')}</h1><p>${t('hubSub')}</p></section>${setup()}<div class="g">${sv.map(k=>{const i=ST.plan[k];return `<a class="c" href="#s-${ST.ev}-${k}">${ph(col(sv.indexOf(k)),SV[k][0][0],'sv-'+k)}<h3>${SV[k][0]}</h3><span class="mu">${P.filter(p=>p.s==k).length} ${t('providersWord')} · ${t('from')} ${f(lo(k))}${SV[k][1]}</span>${i?`<span class="ok">✓ ${P[i.p].n}</span>`:'<span class="mu">'+t('notSelected')+'</span>'}</a>`}).join('')}</div>`)}
+function list(k){const c=ST.cmp[k]||[];let L=P.filter(p=>p.s==k&&(!ST.gov||p.gov==ST.gov));if(ST.favOnly)L=L.filter(p=>ST.fav[p.id]);
+if(ST.sort=='lo')L.sort((a,b)=>a.pk[0].p-b.pk[0].p);if(ST.sort=='hi')L.sort((a,b)=>b.r-a.r);
+return crumb(`<a href="#e-${ST.ev}">${EV[ST.ev][0]}</a>`,SV[k][0])+lay(`<h1>${ST.lang=='ar'?SV[k][0]+' لـ '+EV[ST.ev][0]:SV[k][0]+' for your '+EV[ST.ev][0].toLowerCase()}</h1><p class="mu">${t('listSub')}</p>${setup()}
+<div class="bar"><label>Search<input type="search" data-a="q" placeholder="${t('searchPh2')}" value="${esc(ST.q||'')}"></label><label>${t('sortBy')}<select data-a="sort"><option value="rec">${t('rec')}</option><option value="lo"${ST.sort=='lo'?' selected':''}>${t('lo')}</option><option value="hi"${ST.sort=='hi'?' selected':''}>${t('hi')}</option></select></label>${c.length>1?`<a class="btn" href="#cmp-${ST.ev}-${k}">${t('compareN').replace('{n}',c.length)}</a>`:'<span class="mu">'+t('tickHint')+'</span>'}<button class="chip${ST.favOnly?' on':''}" data-a="favonly">${t('favOnly')}</button></div>
+${L.length?`<div class="g">${L.map(p=>{const b=busy(p,ST.date),i=ST.plan[k];return `<div class="c">${favBtn(p.id)}${ph(col(p.id),p.n[0],'p-'+p.id)}<h3>${p.n}</h3><div class="badges">${p.r>=4.7?`<span class="badge cor">${ST.lang=='ar'?'الأعلى تقييمًا':'Top rated'}</span>`:''}<span class="badge lav">${ST.lang=='ar'?'موثّق':'Verified'}</span></div><span class="mu">${stars(p)}</span><span class="mu">${GOVN(p.gov)} · ${p.a}${k=='venue'?` · ${t('upTo').replace('{n}',p.cap)}`:''}</span><b>${t('from')} ${f(p.pk[0].p)}${un(p)}</b>${b?`<span class="bad">${t('busy')} ${fm(ST.date)}</span>`:`<span class="ok">${t('avail')} ${fm(ST.date)}</span>`}${k=='venue'&&p.cap<ST.g?`<span class="bad">${t('tooSmall').replace('{n}',ST.g)}</span>`:''}${i&&i.p==p.id?'<span class="ok">'+t('inEvent')+'</span>':''}<label class="mu"><input type="checkbox" data-a="cmp" data-k="${k}" data-id="${p.id}"${c.includes(p.id)?' checked':''}> ${t('compareChk')}</label><a class="btn" href="#p-${p.id}-${ST.ev}">${t('viewProfile')}</a></div>`}).join('')}</div>`:'<p class="mu">'+t('noProviders')+'</p>'}`)}
+function cmp(k){const c=(ST.cmp[k]||[]).map(i=>P[i]);if(c.length<2)return `<p>${t('pick2')}</p><a class="btn" href="#s-${ST.ev}-${k}">${t('backList')}</a>`;
+const r=(h,fn)=>`<tr><th>${h}</th>${c.map(p=>`<td>${fn(p)}</td>`).join('')}</tr>`;
+return crumb(`<a href="#e-${ST.ev}">${EV[ST.ev][0]}</a>`,`<a href="#s-${ST.ev}-${k}">${SV[k][0]}</a>`,t('compareTitle'))+lay(`<h1>${SV[k][0]} · ${t('compareTitle')}</h1><div class="tw"><table>${r(t('providerCol'),p=>`<b>${p.n}</b>`)}${r(t('ratingCol'),stars)}${r(t('locationCol'),p=>GOVN(p.gov)+' · '+p.a)}${r(t('availCol'),p=>busy(p,ST.date)?`<span class="bad">${t('busy')} ${fm(ST.date)}</span>`:`<span class="ok">${t('avail')} ${fm(ST.date)}</span>`)}${k=='venue'?r(t('capacityCol'),p=>p.cap+' '+t('guests')):''}${SV[k][3].map((l,x)=>r(l,p=>f(p.pk[x].p)+un(p))).join('')}${r(t('costAt').replace('{n}',ST.g),p=>f(tot(p,1))+' '+t('midPkg'))}${r('',p=>`<a class="btn" href="#p-${p.id}-${ST.ev}">${t('choosePkg')}</a>`)}</table></div>`)}
+function prof(id){const p=P[id],s=SV[p.s],sel=ST.sel[id]??1,b=busy(p,ST.date),small=p.s=='venue'&&p.cap<ST.g,d0=dy(ST.date),cur=ST.plan[p.s],inn=cur&&cur.p==id;
+return crumb(`<a href="#e-${ST.ev}">${EV[ST.ev][0]}</a>`,`<a href="#s-${ST.ev}-${p.s}">${s[0]}</a>`,p.n)+lay(`<h1>${p.n}</h1><p class="mu">${s[0]} · ${GOVN(p.gov)} · ${p.a} · ${stars(p)}${p.s=='venue'?` · ${t('upTo').replace('{n}',p.cap)}`:''}</p><p><button class="chip" data-a="fav" data-id="${id}">${ST.fav[id]?t('savedFav'):t('saveFav')}</button> <a class="btn s" href="${p.maps}" target="_blank" rel="noopener">${t('mapsBtn')}</a></p>
+<div class="gal">${[0,1,2,3].map(i=>`<div class="ph" data-a="lb" data-id="${id}" data-i="${i}" style="--c:var(--${col(id+i)});background-image:url(${p.photos[i]});background-size:cover;background-position:center;cursor:zoom-in" title="Tap to enlarge"></div>`).join('')}</div><p class="mu">${t('tapPhoto')}</p>
+<h2>${t('pkgTitle')}</h2>${p.pk.map((k,i)=>`<label class="pkg"><input type="radio" name="pk" data-a="pk" data-id="${id}" value="${i}"${sel==i?' checked':''}><span>${k.l}</span><b>${f(k.p)}${s[1]}${s[1]?`<br><span class="mu">${f(tot(p,i))} · ${ST.g} ${t('guests')}</span>`:''}</b></label>`).join('')}
+<h2>${t('availTitle')}</h2><p class="mu">${t('tapDate')}</p><div class="chips">${Array.from({length:14},(_,i)=>{const d=iso(d0+i),bz=busy(p,d);return `<button class="chip${i==0?' on':''}" data-a="setd" data-v="${d}"${bz?' disabled':''}>${fm(d)}</button>`}).join('')}</div>
+<p>${b?`<span class="bad">${t('busyOn')} (${fm(ST.date)}).</span>`:`<span class="ok">${t('availOn')} ${fm(ST.date)}.</span>`}${small?` <span class="bad">${t('capBelow').replace('{n}',ST.g)}</span>`:''}</p>
+<button class="btn o" data-a="add" data-id="${id}"${b||small?' disabled':''}>${inn?t('updateBtn'):t('addBtn')} · ${f(tot(p,sel))}</button>
+<h2>${t('reviewsH')}</h2>${ST.booked.some(b=>b.pid==id)?`<p><button class="btn s" data-a="wrev" data-id="${id}">${t('writeReview')}</button></p>`:''}${[...(ST.myrev[id]||[]),...p.reviews].map(v=>`<div class="row"><span><b>${esc(v.author)}</b> ${'★'.repeat(v.rating)}<br>${esc(v.text)}</span>${v.mine?` <span class="ok">${t('yourReview')}</span>`:''}</div>`).join('')}`)}
+function favs(){return crumb(t('favorites'))+`<h1>${t('favTitle')}</h1><p class="mu">${t('favSub')}</p>${favCards()||'<p class="mu">'+t('favEmpty')+'</p>'}`}
+function openRev(id){ST.revId=id;ST.revRate=5;const el=document.getElementById('rvm');el.innerHTML=`<div class="mbox"><button class="x" data-a="rvx">✕</button><h2>${t('revTitle')}</h2><p class="mu">${P[id].n}</p><p>${[1,2,3,4,5].map(v=>`<button class="chip${ST.revRate>=v?' on':''}" data-a="rvstar" data-v="${v}">${'★'.repeat(v)}</button>`).join('')}</p><label>${t('fbMsg')}<textarea id="rv-msg" placeholder="${t('revPh')}"></textarea></label><button class="btn" data-a="rev-go">${t('revSend')}</button></div>`;el.hidden=false}
+function closeRev(){const el=document.getElementById('rvm');if(el){el.hidden=true;el.innerHTML=''}}
+function shareView(code){let d;try{d=JSON.parse(decodeURIComponent(escape(atob(code))))}catch(e){return `<h1>${t('sharedPlan')}</h1><p class="mu">—</p>`}
+const ev=EV[d.ev];if(!ev)return `<h1>${t('sharedPlan')}</h1><p class="mu">—</p>`;
+const id='sh'+code.slice(0,8),vs=ST.votes[id]||{},sv=Object.keys(d.plan||{});
+const total=sv.reduce((a,k)=>{const it=d.plan[k],pr=P[it.p];return a+(pr?pr.pk[it.k].p*(un(pr)?d.g:1):0)},0);
+const rows=sv.map(k=>{const it=d.plan[k],pr=P[it.p];if(!pr)return '';const v=vs[it.p]||{up:0,down:0,mine:null};
+return `<div class="row"><span>${pr.n}<br><span class="mu">${SV[k][0]} · ${pr.pk[it.k].l} · ${f(pr.pk[it.k].p*(un(pr)?d.g:1))}</span></span><span><button class="chip${v.mine=='up'?' on':''}" data-a="vote" data-s="${id}" data-id="${it.p}" data-v="up">👍 ${v.up||''}</button> <button class="chip${v.mine=='down'?' on':''}" data-a="vote" data-s="${id}" data-id="${it.p}" data-v="down">👎 ${v.down||''}</button></span></div>`}).join('');
+const best=sv.map(k=>d.plan[k].p).sort((a,b)=>((vs[b]||{}).up||0)-((vs[a]||{}).up||0))[0];
+return `<h1>${t('sharedPlan')}</h1><p class="mu">${ev[0]} · ${fm(d.date)} · ${d.g} ${t('guests')}</p><p class="mu">${t('voteHint')}</p><div class="c">${rows}<div class="row"><b>${t('total')}</b><b>${f(total)}</b></div></div>${best&&((vs[best]||{}).up||0)>0?`<p class="ok">${t('voteTop')}: ${P[best].n}</p>`:''}<p><a class="btn" href="#e-${d.ev}">${t('startPlan')}</a></p>`}
+const payKey={fawry:'payFawry',insta:'payInsta',card:'payCard'};
+function payPanel(dep){const m=ST.payM||'fawry';
+if(m=='fawry'){const code='882'+String(100000+Math.abs([...ST.ref].reduce((a,c)=>a*31+c.charCodeAt(0),7))%900000);return `<div class="paybox"><b>${t('payCode')}</b><div class="code">${code}</div><p class="mu">${t('payCodeSub')}</p><button class="btn o" data-a="pay-go">${t('payIvePaid')} · ${f(dep)}</button></div>`}
+if(m=='insta'){return `<div class="paybox"><b>fable@instapay</b><p class="mu">${t('payInstaSub').replace('{n}',f(dep))}</p><button class="btn o" data-a="pay-go">${t('payIvePaid')} · ${f(dep)}</button></div>`}
+return `<div class="paybox"><label>${t('cardNum')}<input id="cc-num" inputmode="numeric" placeholder="4242 4242 4242 4242"></label><label>${t('cardName')}<input id="cc-name" placeholder="Maryam"></label><div class="bar"><label>${t('cardExp')}<input id="cc-exp" placeholder="MM/YY"></label><label>${t('cardCvc')}<input id="cc-cvc" inputmode="numeric" placeholder="123"></label></div><button class="btn o" data-a="pay-go">${t('payNow').replace('{n}',f(dep))}</button></div>`}
+function shareBox(){return `<div class="card"><h3>${t('shareTitle')}</h3><p class="mu">${t('shareSub')}</p>${ST.shareLink?`<div class="bar"><input value="${esc(ST.shareLink)}" readonly style="flex:1"><button class="btn s" data-a="copy">${ST.copied?t('shareCopied'):t('shareCopy')}</button></div>`:`<button class="btn" data-a="share">${t('shareBtn')}</button>`}</div>`}
+function plan(){if(!ST.ev)return `<h1>${t('yourEvent')}</h1><p>${t('chooseFirst')}</p><a class="btn" href="#categories">${t('navCategories')}</a>`;
+const e=EV[ST.ev],sv=svs(),pl=sv.filter(k=>ST.plan[k]),T=sum(),dep=T*.25,bz=pl.some(k=>busy(P[ST.plan[k].p],ST.date));
+if(ST.done){const paid=ST.pay[ST.ref];
+const payHtml=paid?`<div class="card okline"><b>${t('payPaid')}</b> · ${t('payRef')}: ${paid.ref} · ${t(payKey[paid.method]||'payCard')}</div>`:`<div class="card"><h3>${t('payTitle')}</h3><p class="mu">${t('paySub')}</p><p class="mu">${t('payMethod')}</p><div class="bar">${['fawry','insta','card'].map(m=>`<button class="chip${(ST.payM||'fawry')==m?' on':''}" data-a="paym" data-m="${m}">${t(payKey[m])}</button>`).join('')}</div>${payPanel(dep)}</div>`;
+const notifHtml=`<div class="card"><h3>${t('notifTitle')}</h3><p>✓ ${t('notifWA')}${ST.ph?' — '+esc(ST.ph):''}<br><span class="mu">“Your FABLE booking ${ST.ref} is confirmed for ${fm(ST.date)}.”</span></p><p>✓ ${t('notifEmail')}${ST.user?' — '+esc(ST.user.email):''}<br><span class="mu">“Booking confirmed — ${ST.ref} · ${e[0]} · ${fm(ST.date)}”</span></p><label class="chk"><input type="checkbox" data-a="remind"${ST.remind?' checked':''}> ${t('remindMe')}</label></div>`;
+const bkHtml=ST.booked.length?`<div class="card"><h3>${t('bookingsTitle')}</h3>${ST.booked.map(b=>{const pr=P[b.pid];return `<div class="row"><span>${pr?pr.n:'—'}<br><span class="mu">${fm(b.date)} · ${b.ref}</span></span><button class="btn s" data-a="wrev" data-id="${b.pid}">${t('writeReview')}</button></div>`}).join('')}</div>`:'';
+return `<h1>${t('sentTitle')}</h1><p class="mu">${ST.ref} · ${e[0]} · ${fm(ST.date)}</p><div class="c">${pl.map(k=>{const i=ST.plan[k],p=P[i.p];return `<div class="row"><span>${p.n}<br><span class="mu">${SV[k][0]} · ${p.pk[i.k].l}</span></span><span class="ok">${t('reqSent')}</span></div>`}).join('')}<div class="row"><b>${t('depositDue')}</b><b>${f(dep)}</b></div></div>${payHtml}${notifHtml}${shareBox()}${bkHtml}<p class="mu">${t('confirms')}</p><button class="btn" data-a="reset">${t('planAnother')}</button>`}
+return crumb(`<a href="#e-${ST.ev}">${e[0]}</a>`,'Your event')+`<h1>${ST.lang=='ar'?e[0]:'Your '+e[0].toLowerCase()}</h1><p class="mu">${t('planSub')} ${fm(ST.date)} · ${ST.g} ${t('guests')}.</p>
+<div class="tw"><table><tr><th>${t('serviceCol')}</th><th>${t('providerCol2')}</th><th>${t('priceCol')}</th><th></th></tr>${sv.map(k=>{const i=ST.plan[k];if(!i)return `<tr><td>${SV[k][0]}</td><td class="mu">${t('notSelected')}</td><td>—</td><td><a href="#s-${ST.ev}-${k}">${t('browse')}</a></td></tr>`;const p=P[i.p];return `<tr><td>${SV[k][0]}</td><td><a href="#p-${p.id}-${ST.ev}">${p.n}</a><div class="mu">${p.pk[i.k].l} · ${p.a}</div>${busy(p,ST.date)?`<div class="bad">${t('busyRemove').replace('{d}',fm(ST.date))}</div>`:''}</td><td>${f(tot(p,i.k))}</td><td><button class="chip" data-a="rm" data-k="${k}">${t('remove')}</button></td></tr>`}).join('')}</table></div>
+<div class="bar" style="justify-content:space-between"><div><b>${t('total')} ${f(T)}</b><br><span class="mu">${ST.g?f(T/ST.g)+' '+t('perGuest')+' · ':''}${t('depositToday')} ${f(dep)}</span></div></div>
+${ST.user?'':`<p class="mu">${t('loginToSave')} <a class="btn s sm" href="/login?next=%2Fmarketplace%23plan">${t('login')}</a></p>`}
+${shareBox()}<div class="bar"><label>${t('yourName')}<input data-f="nm" value="${esc(ST.nm||(ST.user?ST.user.name:''))}"></label><label>${t('phone')}<input data-f="ph" value="${ST.ph}"></label><button class="btn o" data-a="book"${pl.length&&!bz?'':' disabled'}>${t('bookN').replace('{n}',pl.length)}</button></div>${ST.err?`<p class="bad">${ST.err===1?t('addName'):esc(ST.err)}</p>`:''}`}
+function R(k){const mn=document.getElementById('menu');if(mn)mn.hidden=true;applyLang();
+const role=(ST.user&&ST.token&&ST.user.role)||'guest';
+const isStaff=role=='admin'||role=='provider';
+let h=location.hash.slice(1)||(isStaff?'dashboard':'discover');
+if(isStaff&&h!='dashboard'&&h!='profile'){h='dashboard';if(location.hash!='#dashboard')history.replaceState(null,'','#dashboard')}
+const a=h.split('-'),ty=a[0],ev=ty=='p'?a[2]:a[1];
+if(!isStaff&&['e','s','cmp','p'].includes(ty)){if(!EV[ev]){location.hash='discover';return}if(ST.ev!=ev){ST.ev=ev;ST.plan={};ST.cmp={};ST.done=0}}
+let x,s=1;
+const isDash=h=='dashboard';
+const isFlow=!isStaff&&(['e','s','cmp','p'].includes(ty)||h=='plan');
+if(isDash){x=window.FABLE_DASHBOARD?window.FABLE_DASHBOARD.render():'';s=1}
+else if(h=='profile'){x=profilePage();s=1}
+else if(ty=='e'){x=hub();s=2}else if(ty=='s'&&SV[a[2]]){x=list(a[2]);s=3}else if(ty=='cmp'&&SV[a[2]]){x=cmp(a[2]);s=3}else if(ty=='p'&&P[a[1]]){x=prof(+a[1]);s=3}else if(h=='services'){x=servicesDir();s=1}else if(h=='categories'){x=categoriesDir();s=1}else if(h=='fav'){x=favs();s=1}else if(h=='bookings'){x=bookingsPage();s=1}else if(h=='plan'){x=plan();s=ST.done?5:4}else if(h.indexOf('share/')==0){x=shareView(h.slice(6));s=1}else x=discover();
+$('#app').innerHTML=x;if(!k)scrollTo(0,0);
+const stEl=$('#st');if(stEl)stEl.style.display=isFlow?'':'none';
+const planN=ST.ev?Object.keys(ST.plan).length:0;
+const favN=Object.keys(ST.fav).length;
+const portalLbl=role=='admin'?t('navAdminStats'):t('navProvOrders');
+const navMap={discover:t('navDiscover'),services:t('navServices'),categories:t('navCategories'),fav:'♥ '+t('favorites')+(favN?' ('+favN+')':''),bookings:t('navBookings'),profile:t('navProfile'),dashboard:portalLbl};
+const custOnly=['discover','services','categories','fav','bookings','plan'];
+document.querySelectorAll('[data-nav]').forEach(el=>{const key=el.dataset.nav;if(navMap[key])el.textContent=navMap[key];if(custOnly.includes(key))el.hidden=isStaff;if(key=='dashboard')el.hidden=!isStaff;const cur=h=='home'?'discover':h;el.classList.toggle('active',cur===key)});
+const dplan=document.getElementById('dnav-plan');if(dplan){dplan.hidden=isStaff;dplan.textContent=t('myEvent')+(planN?' ('+planN+')':'')}
+const mineEl=$('#mine');if(mineEl){mineEl.hidden=isStaff;mineEl.textContent=t('myEvent')+(planN?' ('+planN+')':'')}
+$('#st').innerHTML=[t('step1'),t('step2'),t('step3'),t('step4'),t('step5')].map((n,i)=>`<li class="${i+1==s?'on':i+1<s?'dn':''}">${i+1}. ${n}</li>`).join('');
+const lb=document.getElementById('langbtn');if(lb)lb.textContent=ST.lang=='ar'?'English':'عربي';
+const dlb=document.getElementById('dlangbtn');if(dlb)dlb.textContent=ST.lang=='ar'?'English':'عربي';
+const ftx=document.getElementById('ftx');if(ftx)ftx.textContent=t('footer');const fbb=document.getElementById('fbbtn');if(fbb)fbb.textContent=t('fbTitle');const sl=document.getElementById('socLbl');if(sl)sl.textContent=t('followUs');const soc=document.getElementById('soc');if(soc)soc.innerHTML=socHTML();const wac=document.getElementById('wac');if(wac){wac.href='https://wa.me/'+WA_NUM;wac.innerHTML=WA_ICON+'<span>'+t('waChat')+' · '+fmtWa(WA_NUM)+'</span>';}const waf=document.getElementById('waf');if(waf)waf.href='https://wa.me/'+WA_NUM;
+const ub=document.getElementById('userbox');
+const dub=document.getElementById('duserbox');
+const ab=document.getElementById('auth-banner');
+if(ST.user&&ST.token){
+  const rk=ST.user.role||'user',rc=rk=='admin'?'ind':rk=='provider'?'cor':'lav';
+  if(ub)ub.innerHTML=`<span class="chip" style="cursor:default;display:flex;align-items:center;justify-content:space-between;gap:8px"><span>${t('hiUser').replace('{n}',esc(ST.user.name))}</span><span class="badge ${rc}">${esc(t('role_'+rk))}</span></span><button class="chip" data-a="logout">${t('logout')}</button>`;
+  if(dub)dub.innerHTML=`<button class="chip" data-a="logout">${t('logout')}</button>`;
+  if(ab)ab.hidden=true;
+}else{
+  if(ub)ub.innerHTML=`<a class="chip" href="/login?next=%2Fmarketplace">${t('login')}</a>`;
+  if(dub)dub.innerHTML=`<a class="chip" href="/login?next=%2Fmarketplace" style="text-decoration:none">${t('login')}</a>`;
+  if(ab){ab.hidden=false;ab.innerHTML=`<span>${t('authBannerMsg')}</span><div class="mp-banner-acts"><a class="btn sm" href="/login?next=%2Fmarketplace">${t('login')}</a><a class="btn s sm" href="/signup?next=%2Fmarketplace">${t('signupShort')}</a></div>`}
+}
+if(isDash&&window.FABLE_DASHBOARD)window.FABLE_DASHBOARD.mount();
+document.title='FABLE · '+(($('h1')||{}).textContent||'Marketplace')}
+addEventListener('hashchange',()=>R());
+document.addEventListener('click',e=>{if(e.target.id=='lb'){closeLB();return}if(e.target.id=='auth'){closeAuth();return}if(e.target.id=='fbm'){closeFb();return}if(e.target.id=='rvm'){closeRev();return}
+const mn=document.getElementById('menu');if(mn&&!mn.hidden){const tg=e.target;if(tg.closest&&!tg.closest('#menu')&&!tg.closest('[data-a="menu"]'))mn.hidden=true}const a=e.target.closest('[data-a]');if(!a)return;const d=a.dataset;
+if(d.a=='setd'){ST.date=d.v;R(1)}
+else if(d.a=='quick'){ST.ev=d.ev;ST.g=+d.g||150;ST.plan={};ST.cmp={};ST.done=0;location.hash='e-'+d.ev;R()}
+else if(d.a=='lang'){ST.lang=ST.lang=='ar'?'en':'ar';saveAll();applyLang();R(1)}
+else if(d.a=='login'){openAuth('login')}
+else if(d.a=='logout'){ST.user=null;ST.token=null;saveUser();location.href='/'}
+else if(d.a=='bk-lookup'){const inp=document.getElementById('bk-ref-in'),ref=((inp&&inp.value)||'').trim().toUpperCase();ST.bkRefIn=ref;if(!ref)return;fetch('/api/v1/bookings/'+encodeURIComponent(ref)).then(r=>r.json().then(j=>({ok:r.ok,j}))).then(({ok,j})=>{ST.bkLookup=ok?j:{error:j.error||t('lookupNotFound')};R(1)}).catch(()=>{ST.bkLookup={error:t('lookupNotFound')};R(1)})}
+else if(d.a=='fb'){openFb()}
+else if(d.a=='fx'){closeFb()}
+else if(d.a=='fb-go'){const msg=((document.getElementById('fb-msg')||{}).value||'').trim();if(!msg)return;const ftype=(document.getElementById('fb-type')||{}).value||'other';const frate=+(document.getElementById('fb-rate')||{}).value||5;fetch('/api/feedback',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},ST.token?{Authorization:'Bearer '+ST.token}:{}),body:JSON.stringify({type:ftype,rate:frate,msg})}).catch(()=>{});ST.fb.push({type:ftype,rate:frate,msg,at:Date.now()});saveFb();const m=document.getElementById('fbm');if(m)m.innerHTML=`<div class="mbox"><h2>${t('fbThanks')}</h2><p class="mu">${t('fbSub')}</p><button class="btn o" data-a="fx" style="width:100%;margin-top:14px">${t('okBtn')}</button></div>`}
+else if(d.a=='fav'){const id=+d.id;if(ST.fav[id])delete ST.fav[id];else ST.fav[id]=1;saveFav();R(1)}
+else if(d.a=='favonly'){ST.favOnly=!ST.favOnly;R(1)}
+else if(d.a=='lb'){const pp=P[+d.id];openLB(pp.photos,+d.i)}
+else if(d.a=='lbx'){closeLB()}
+else if(d.a=='lbp'){if(LB){LB.i=(LB.i+LB.photos.length-1)%LB.photos.length;showLB()}}
+else if(d.a=='lbn'){if(LB){LB.i=(LB.i+1)%LB.photos.length;showLB()}}
+else if(d.a=='add'){const p=P[+d.id];ST.plan[p.s]={p:p.id,k:ST.sel[p.id]??1};location.hash='e-'+ST.ev}
+else if(d.a=='rm'){delete ST.plan[d.k];R(1)}
+else if(d.a=='book'){if(!ST.nm.trim()||!ST.ph.trim()){ST.err=1;R(1)}else{ST.err=0;a.disabled=true;a.textContent='Booking…';
+fetch('/api/bookings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({event:ST.ev,date:ST.date,guests:ST.g,customer:{name:ST.nm,phone:ST.ph},items:svs().filter(k=>ST.plan[k]).map(k=>({provider:ST.plan[k].p,package:ST.plan[k].k}))})})
+.then(r=>r.json().then(j=>({ok:r.ok,j}))).then(({ok,j})=>{if(ok){ST.done=1;ST.ref=j.ref;ST.booked=svs().filter(k=>ST.plan[k]).map(k=>({pid:ST.plan[k].p,ev:ST.ev,date:ST.date,ref:j.ref}));ST.payM='fawry';ST.shareLink='';ST.copied=0;saveAll();R()}else{ST.err=j.error||'Booking failed';R(1)}}).catch(()=>{ST.err='Network error. Try again.';R(1)})}}
+else if(d.a=='paym'){ST.payM=d.m;R(1)}
+else if(d.a=='pay-go'){a.disabled=true;a.textContent=t('payProcessing');setTimeout(()=>{ST.pay[ST.ref]={method:ST.payM||'fawry',at:Date.now(),ref:'PAY-'+String(100000+Math.floor(Math.random()*900000))};saveAll();fetch('/api/bookings/'+ST.ref+'/pay',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({method:ST.payM||'fawry'})}).catch(()=>{});R(1)},900)}
+else if(d.a=='remind'){ST.remind=a.checked;saveAll();R(1)}
+else if(d.a=='share'){try{const code=btoa(unescape(encodeURIComponent(JSON.stringify({ev:ST.ev,date:ST.date,g:ST.g,plan:ST.plan}))));ST.shareLink='#share/'+code;ST.copied=0;saveAll()}catch(e){}R(1)}
+else if(d.a=='copy'){const v=ST.shareLink||'';if(typeof navigator!='undefined'&&navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v).then(()=>{ST.copied=1;R(1)}).catch(()=>{ST.copied=1;R(1)})}else{ST.copied=1;R(1)}}
+else if(d.a=='wrev'){openRev(+d.id)}
+else if(d.a=='rvx'){closeRev()}
+else if(d.a=='rvstar'){const m=((document.getElementById('rv-msg')||{}).value||'');ST.revRate=+d.v;openRev(ST.revId);const el2=document.getElementById('rv-msg');if(el2)el2.value=m}
+else if(d.a=='rev-go'){const msg=((document.getElementById('rv-msg')||{}).value||'').trim();if(!msg)return;const nm=ST.user?ST.user.name:'Guest';(ST.myrev[ST.revId]=ST.myrev[ST.revId]||[]).unshift({author:nm,rating:ST.revRate,text:msg,mine:true});saveAll();closeRev();R(1)}
+else if(d.a=='vote'){const vs=ST.votes[d.s]=ST.votes[d.s]||{};const v=vs[d.id]=vs[d.id]||{up:0,down:0,mine:null};if(v.mine==d.v){v[d.v]--;v.mine=null}else{if(v.mine)v[v.mine]--;v[d.v]++;v.mine=d.v}saveAll();R(1)}
+else if(d.a=='menu'){const m=document.getElementById('menu');if(m)m.hidden=!m.hidden}
+else if(d.a=='reset'){Object.assign(ST,{ev:'',plan:{},cmp:{},sel:{},done:0,shareLink:'',copied:0});location.hash='discover'}});
+document.addEventListener('change',e=>{const a=e.target,d=a.dataset;
+if(d.a=='date'){ST.date=a.value||ST.date}else if(d.a=='g'){ST.g=Math.max(10,+a.value||ST.g)}else if(d.a=='gov'){ST.gov=a.value}else if(d.a=='sort'){ST.sort=a.value}
+else if(d.a=='pk'){ST.sel[d.id]=+a.value}
+else if(d.a=='cmp'){const c=ST.cmp[d.k]=ST.cmp[d.k]||[],i=+d.id;if(a.checked){if(c.length<3)c.push(i)}else ST.cmp[d.k]=c.filter(x=>x!=i)}else return;R(1)});
+document.addEventListener('input',e=>{const el=e.target;
+if(el.dataset.f)ST[el.dataset.f]=el.value;
+else if(el.dataset.a=='q'){ST.q=el.value;const q=ST.q.trim().toLowerCase();
+const res=document.getElementById('qres');
+if(res){const M=q?P.filter(p=>(p.n+' '+SV[p.s][0]+' '+p.a+' '+GOVN(p.gov)).toLowerCase().includes(q)).slice(0,6):[];
+res.innerHTML=M.length?M.map(p=>`<div class="c">${favBtn(p.id)}${ph(col(p.id),p.n[0],'p-'+p.id)}<h3>${p.n}</h3><span class="mu">${stars(p)}</span><span class="mu">${SV[p.s][0]} · ${p.a}</span><b>${t('from')} ${f(p.pk[0].p)}${SV[p.s][1]}</b><a class="btn s" href="#p-${p.id}-${evFor(p.s)}">${t('viewProfile')}</a></div>`).join(''):(q?'<p class="mu">'+t('noMatch').replace('{q}',esc(ST.q))+'</p>':'')}
+else{document.querySelectorAll('#app .g .c').forEach(c=>{c.style.display=c.textContent.toLowerCase().includes(q)?'':'none'})}}});
+document.addEventListener('keydown',e=>{if(e.key=='Escape'){closeLB();closeAuth();closeFb();return}if(!LB)return;else if(e.key=='ArrowLeft'){LB.i=(LB.i+LB.photos.length-1)%LB.photos.length;showLB()}else if(e.key=='ArrowRight'){LB.i=(LB.i+1)%LB.photos.length;showLB()}});
+window.FABLE={ST,T,t,f,fm,esc,openAuth,R,EV:()=>EV,SV:()=>SV};
+if(ST.token){fetch('/api/v1/auth/me',{headers:{Authorization:'Bearer '+ST.token}}).then(r=>{if(r.status===401){ST.user=null;ST.token=null;saveUser();return null}return r.ok?r.json():null}).then(u=>{if(u&&u.email){ST.user={name:u.name,email:u.email,role:u.role||'user'};saveUser()}if(Object.keys(EV).length)R(1)}).catch(()=>{})}
+fetch('/api/catalog').then(r=>{if(!r.ok)throw 0;return r.json()}).then(c=>{
+c.services.forEach(v=>{SV[v.key]=[v.name,v.unit,0,v.labels,[]];IMG['sv-'+v.key]=v.image});
+c.events.forEach(e=>{EV[e.key]=[e.name,e.services.join(',')];IMG['ev-'+e.key]=e.image});
+P=c.providers;GOVS=c.governorates||[];P.forEach(p=>p.photos.forEach((u,i)=>{IMG['p-'+p.id+(i?'-'+i:'')]=u}));EN={ev:Object.fromEntries(c.events.map(e=>[e.key,e.name])),sv:Object.fromEntries(c.services.map(s=>[s.key,s.name])),lab:Object.fromEntries(c.services.map(s=>[s.key,s.labels])),pk:Object.fromEntries(c.providers.map(pp=>[pp.id,pp.pk.map(x=>x.l)]))};applyLang();
+['wedding','birthday','engagement'].forEach((k,i)=>IMG['hero-'+(i+1)]=IMG['ev-'+k]);R()})
+.catch(()=>{$('#app').innerHTML='<p class="bad">'+t('loadErr')+'</p>'});
+</script><script src="/dashboard.js"></script></body></html>

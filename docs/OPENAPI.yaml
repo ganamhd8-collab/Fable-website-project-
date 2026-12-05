@@ -1,0 +1,770 @@
+openapi: 3.0.3
+info:
+  title: FABLE — Egypt's Event-Planning Marketplace API
+  version: 1.0.0
+  description: >
+    RESTful API for FABLE, Egypt's bilingual event-planning marketplace.
+    All endpoints are exposed under `/api/v1/...` with backward-compatible `/api/...` aliases.
+    Protected endpoints require a Bearer token issued by `/api/v1/auth/login` or `/api/v1/auth/signup`
+    and enforce Role-Based Access Control (RBAC) across `admin`, `provider`, and `user` roles.
+  contact:
+    name: FABLE Engineering Team
+    email: admin@fable.eg
+
+servers:
+  - url: http://localhost:3000
+    description: Local development server
+  - url: https://fable-eg.onrender.com
+    description: Cloud deployment (Render / Railway HTTPS)
+
+tags:
+  - name: Health
+    description: Service health and runtime status
+  - name: Catalog
+    description: Events, services, governorates, and providers
+  - name: Bookings
+    description: Atomic multi-vendor bookings and 25% deposit payments
+  - name: Auth
+    description: Account registration, login, and session inspection
+  - name: Feedback
+    description: Authenticated and anonymous user feedback
+  - name: Admin
+    description: Role-protected analytics, booking management, feedback, and user directory
+
+paths:
+  /api/v1/health:
+    get:
+      tags: [Health]
+      summary: Service health check
+      description: Returns server status, storage mode (`MongoDB` or `in-memory`), uptime in seconds, and ISO timestamp. Also aliased at `/api/health`.
+      responses:
+        '200':
+          description: Service is healthy
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+
+  /api/v1/catalog:
+    get:
+      tags: [Catalog]
+      summary: Fetch complete marketplace catalog
+      description: Returns all 27 Egyptian governorates, 6 events, 12 services, 972 providers (with packages and blocked dates), and reviews.
+      responses:
+        '200':
+          description: Full catalog payload
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  governorates:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        key: { type: string, example: cairo }
+                        name: { type: string, example: Cairo }
+                        nameAr: { type: string, example: القاهرة }
+                  events:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Event'
+                  services:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Service'
+                  providers:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/CatalogProvider'
+
+  /api/v1/providers:
+    get:
+      tags: [Catalog]
+      summary: List providers with server-side filtering and pagination
+      parameters:
+        - name: service
+          in: query
+          description: Filter by service key (e.g., `venue`, `catering`, `photo`)
+          schema: { type: string }
+        - name: gov
+          in: query
+          description: Filter by governorate key (e.g., `cairo`, `giza`, `alex`)
+          schema: { type: string }
+        - name: q
+          in: query
+          description: Case-insensitive search across provider name and area
+          schema: { type: string }
+        - name: sort
+          in: query
+          description: Sort order (`rec` = recommended/rating, `lo` = price low-to-high, `hi` = price high-to-low)
+          schema:
+            type: string
+            enum: [rec, lo, hi]
+            default: rec
+        - name: page
+          in: query
+          description: 1-based page number
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+        - name: limit
+          in: query
+          description: Page size (max 100)
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 12
+      responses:
+        '200':
+          description: Paginated provider list
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Provider'
+                  total: { type: integer, example: 972 }
+                  page: { type: integer, example: 1 }
+                  pages: { type: integer, example: 81 }
+                  limit: { type: integer, example: 12 }
+
+  /api/v1/providers/{id}:
+    get:
+      tags: [Catalog]
+      summary: Get single provider by numeric pid
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Numeric provider ID (`pid`)
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Provider details with reviews
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProviderDetail'
+        '404':
+          description: Provider not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /api/v1/bookings:
+    post:
+      tags: [Bookings]
+      summary: Create a multi-provider booking
+      description: >
+        Validates event, future date, guest count (10-5000), phone number, service eligibility,
+        and venue capacity. Recomputes all prices on the server and atomically reserves the date
+        on each selected provider to prevent double-booking.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateBookingRequest'
+      responses:
+        '201':
+          description: Booking created
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ref: { type: string, example: FBL-482910 }
+                  total: { type: number, example: 84000 }
+                  deposit: { type: number, example: 21000 }
+                  status: { type: string, enum: [pending, confirmed, cancelled], example: pending }
+        '400':
+          description: Validation error
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '409':
+          description: Provider already booked on requested date
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+
+  /api/v1/bookings/{ref}:
+    get:
+      tags: [Bookings]
+      summary: Look up a booking by reference
+      parameters:
+        - name: ref
+          in: path
+          required: true
+          description: Booking reference code (e.g., `FBL-482910`)
+          schema: { type: string }
+      responses:
+        '200':
+          description: Booking record
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Booking' }
+        '404':
+          description: Booking not found
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+
+  /api/v1/bookings/{ref}/pay:
+    post:
+      tags: [Bookings]
+      summary: Record 25% deposit payment
+      parameters:
+        - name: ref
+          in: path
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [method]
+              properties:
+                method:
+                  type: string
+                  enum: [fawry, insta, card]
+      responses:
+        '200':
+          description: Deposit recorded
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ref: { type: string, example: FBL-482910 }
+                  depositPaid: { type: boolean, example: true }
+                  paymentMethod: { type: string, enum: [fawry, insta, card] }
+                  paymentRef: { type: string, example: PAY-591023 }
+        '400':
+          description: Invalid payment method
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '404':
+          description: Booking not found
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+
+  /api/v1/auth/signup:
+    post:
+      tags: [Auth]
+      summary: Register a new user account
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, email, password]
+              properties:
+                name: { type: string, example: Salma Hassan }
+                email: { type: string, format: email, example: salma@fable.eg }
+                password: { type: string, minLength: 4, example: Secret123! }
+      responses:
+        '201':
+          description: Account created
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AuthResponse' }
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '409':
+          description: Email already registered
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+
+  /api/v1/auth/login:
+    post:
+      tags: [Auth]
+      summary: Log in with email and password
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: { type: string, format: email, example: admin@fable.eg }
+                password: { type: string, example: Admin123! }
+      responses:
+        '200':
+          description: Authenticated successfully
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AuthResponse' }
+        '401':
+          description: Wrong email or password
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+
+  /api/v1/auth/me:
+    get:
+      tags: [Auth]
+      summary: Get current authenticated user
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Authenticated user profile
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  name: { type: string, example: FABLE Admin }
+                  email: { type: string, format: email, example: admin@fable.eg }
+                  role: { type: string, enum: [admin, provider, user], example: admin }
+        '401':
+          description: Missing or invalid Bearer token
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+
+  /api/v1/feedback:
+    post:
+      tags: [Feedback]
+      summary: Submit platform feedback
+      description: Accepts both anonymous feedback and authenticated feedback (linked to the user when `Authorization: Bearer <token>` is provided).
+      security:
+        - {}
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [msg]
+              properties:
+                type:
+                  type: string
+                  enum: [bug, idea, other]
+                  default: other
+                rate:
+                  type: integer
+                  minimum: 1
+                  maximum: 5
+                  default: 5
+                msg:
+                  type: string
+                  maxLength: 2000
+                  example: Love the governorate filter and quick checkout!
+      responses:
+        '201':
+          description: Feedback recorded
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id: { type: string }
+        '400':
+          description: Missing message
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+
+  /api/v1/admin/stats:
+    get:
+      tags: [Admin]
+      summary: Platform KPIs and analytics
+      description: Accessible to `admin` and `provider` roles.
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Aggregated marketplace statistics
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  counts:
+                    type: object
+                    properties:
+                      events: { type: integer }
+                      services: { type: integer }
+                      providers: { type: integer }
+                      reviews: { type: integer }
+                      bookings: { type: integer }
+                      users: { type: integer }
+                      feedback: { type: integer }
+                  revenue:
+                    type: object
+                    properties:
+                      total: { type: number }
+                      depositsPaid: { type: number }
+                  bookingsByEvent:
+                    type: object
+                    additionalProperties: { type: integer }
+                  bookingsByStatus:
+                    type: object
+                    additionalProperties: { type: integer }
+                  topProviders:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        name: { type: string }
+                        bookings: { type: integer }
+                        revenue: { type: number }
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '403':
+          description: Forbidden (insufficient role)
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+
+  /api/v1/admin/bookings:
+    get:
+      tags: [Admin]
+      summary: List all bookings (newest first)
+      description: Accessible to `admin` and `provider` roles.
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of bookings
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Booking' }
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+
+  /api/v1/admin/bookings/{ref}/status:
+    patch:
+      tags: [Admin]
+      summary: Update a booking's status
+      description: Accessible to `admin` and `provider` roles.
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: ref
+          in: path
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [status]
+              properties:
+                status:
+                  type: string
+                  enum: [pending, confirmed, cancelled]
+      responses:
+        '200':
+          description: Updated booking status
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ref: { type: string }
+                  status: { type: string, enum: [pending, confirmed, cancelled] }
+        '400':
+          description: Invalid status value
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '404':
+          description: Booking not found
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+
+  /api/v1/admin/feedback:
+    get:
+      tags: [Admin]
+      summary: List all feedback items
+      description: Accessible to `admin` and `provider` roles.
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Feedback submissions
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/FeedbackItem' }
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+
+  /api/v1/admin/users:
+    get:
+      tags: [Admin]
+      summary: List all registered users (admin only)
+      description: Restricted strictly to `admin` role. Never returns `salt`, `hash`, or `tokens`.
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Sanitized user list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    name: { type: string }
+                    email: { type: string, format: email }
+                    role: { type: string, enum: [admin, provider, user] }
+                    createdAt: { type: string, format: date-time }
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '403':
+          description: Forbidden (admin role required)
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: Random 64-character hex token returned by `/api/v1/auth/login` or `/api/v1/auth/signup`.
+
+  schemas:
+    Error:
+      type: object
+      properties:
+        error:
+          type: string
+          example: Access denied
+
+    HealthResponse:
+      type: object
+      properties:
+        status: { type: string, example: ok }
+        service: { type: string, example: FABLE }
+        mode: { type: string, enum: [MongoDB, in-memory], example: MongoDB }
+        uptime: { type: number, example: 142.5 }
+        timestamp: { type: string, format: date-time }
+
+    Event:
+      type: object
+      properties:
+        key: { type: string, example: wedding }
+        name: { type: string, example: Wedding }
+        services:
+          type: array
+          items: { type: string }
+        image: { type: string, example: /img/wedding.jpg }
+
+    Service:
+      type: object
+      properties:
+        key: { type: string, example: catering }
+        name: { type: string, example: Catering }
+        unit: { type: string, example: /guest }
+        labels:
+          type: array
+          items: { type: string }
+        image: { type: string, example: /img/catering-1.jpg }
+
+    Package:
+      type: object
+      properties:
+        label: { type: string, example: Full day + setup }
+        price: { type: number, example: 60000 }
+
+    Review:
+      type: object
+      properties:
+        author: { type: string, example: Salma }
+        rating: { type: number, example: 5 }
+        text: { type: string }
+
+    CatalogProvider:
+      type: object
+      properties:
+        id: { type: integer }
+        s: { type: string }
+        n: { type: string }
+        a: { type: string }
+        gov: { type: string }
+        maps: { type: string, format: uri }
+        r: { type: number }
+        nr: { type: integer }
+        cap: { type: integer }
+        pk:
+          type: array
+          items:
+            type: object
+            properties:
+              l: { type: string }
+              p: { type: number }
+        blocked:
+          type: array
+          items: { type: string }
+        photos:
+          type: array
+          items: { type: string }
+        reviews:
+          type: array
+          items: { $ref: '#/components/schemas/Review' }
+
+    Provider:
+      type: object
+      properties:
+        pid: { type: integer }
+        service: { type: string }
+        name: { type: string }
+        area: { type: string }
+        gov: { type: string }
+        maps: { type: string, format: uri }
+        rating: { type: number }
+        reviewCount: { type: integer }
+        capacity: { type: integer }
+        packages:
+          type: array
+          items: { $ref: '#/components/schemas/Package' }
+        blocked:
+          type: array
+          items: { type: string }
+        photos:
+          type: array
+          items: { type: string }
+
+    ProviderDetail:
+      allOf:
+        - $ref: '#/components/schemas/Provider'
+        - type: object
+          properties:
+            reviews:
+              type: array
+              items: { $ref: '#/components/schemas/Review' }
+
+    CreateBookingRequest:
+      type: object
+      required: [event, date, guests, customer, items]
+      properties:
+        event: { type: string, example: wedding }
+        date: { type: string, pattern: '^\d{4}-\d{2}-\d{2}$', example: '2027-06-15' }
+        guests: { type: integer, minimum: 10, maximum: 5000, example: 150 }
+        customer:
+          type: object
+          required: [name, phone]
+          properties:
+            name: { type: string, example: Omar Khaled }
+            phone: { type: string, example: '+201012345678' }
+        items:
+          type: array
+          minItems: 1
+          maxItems: 12
+          items:
+            type: object
+            required: [provider, package]
+            properties:
+              provider: { type: integer, example: 1 }
+              package: { type: integer, minimum: 0, maximum: 2, example: 0 }
+
+    Booking:
+      type: object
+      properties:
+        ref: { type: string, example: FBL-482910 }
+        event: { type: string, example: wedding }
+        date: { type: string, example: '2027-06-15' }
+        guests: { type: integer, example: 150 }
+        customer:
+          type: object
+          properties:
+            name: { type: string }
+            phone: { type: string }
+        items:
+          type: array
+          items:
+            type: object
+            properties:
+              pid: { type: integer }
+              service: { type: string }
+              providerName: { type: string }
+              packageLabel: { type: string }
+              price: { type: number }
+        total: { type: number }
+        deposit: { type: number }
+        depositPaid: { type: boolean }
+        paymentMethod: { type: string, nullable: true }
+        paymentRef: { type: string, nullable: true }
+        status: { type: string, enum: [pending, confirmed, cancelled] }
+        createdAt: { type: string, format: date-time }
+
+    AuthResponse:
+      type: object
+      properties:
+        name: { type: string }
+        email: { type: string, format: email }
+        role: { type: string, enum: [admin, provider, user] }
+        token: { type: string }
+
+    FeedbackItem:
+      type: object
+      properties:
+        type: { type: string, enum: [bug, idea, other] }
+        rate: { type: integer, minimum: 1, maximum: 5 }
+        msg: { type: string }
+        name: { type: string }
+        email: { type: string }
+        createdAt: { type: string, format: date-time }
