@@ -1,0 +1,1037 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>FABLE — Team 52 Capstone Project Report (v2.0)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap">
+  <style>
+    :root {
+      --indigo: #3B3486;
+      --indigo-dark: #2A2465;
+      --indigo-soft: #F4F1FB;
+      --lavender: #C9BDF2;
+      --border: #DDD7EE;
+      --coral: #F2705F;
+      --ink: #1E1B3A;
+      --muted: #5C577A;
+      --code-bg: #F3F0FA;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 14mm 15mm 16mm 15mm;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      color: var(--ink);
+      background: #FFFFFF;
+      font-family: 'Outfit', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      font-size: 10pt;
+      line-height: 1.5;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .page-wrap {
+      max-width: 180mm;
+      margin: 0 auto;
+    }
+
+    /* ================= COVER PAGE (STRICTLY PAGE 1) ================= */
+    .cover-page {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 258mm;
+      max-height: 264mm;
+      padding: 4mm 0 2mm;
+      break-after: page;
+      page-break-after: always;
+    }
+
+    .cover-header {
+      text-align: center;
+      padding-bottom: 5mm;
+      border-bottom: 2px solid var(--lavender);
+    }
+
+    .cover-logo {
+      height: 44px;
+      width: auto;
+      margin-bottom: 4mm;
+    }
+
+    .cover-uni {
+      font-size: 10.5pt;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--indigo);
+      margin: 0 0 2mm;
+    }
+
+    .cover-course {
+      font-size: 9.5pt;
+      font-weight: 500;
+      color: var(--muted);
+      margin: 0 0 5mm;
+    }
+
+    .cover-title {
+      font-size: 26pt;
+      font-weight: 800;
+      color: var(--indigo);
+      letter-spacing: -0.02em;
+      margin: 0 0 2mm;
+      line-height: 1.1;
+    }
+
+    .cover-subtitle {
+      font-size: 12.5pt;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 0 0 2mm;
+    }
+
+    .cover-badge {
+      display: inline-block;
+      margin-top: 2mm;
+      padding: 3px 12px;
+      border-radius: 999px;
+      background: var(--indigo-soft);
+      border: 1px solid var(--lavender);
+      color: var(--indigo);
+      font-size: 8.8pt;
+      font-weight: 700;
+    }
+
+    .cover-section-title {
+      text-align: center;
+      font-size: 11pt;
+      font-weight: 700;
+      color: var(--indigo);
+      margin: 5mm 0 2.5mm;
+    }
+
+    .cover-footer {
+      text-align: center;
+      font-size: 8.5pt;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 3mm;
+      margin-top: 4mm;
+    }
+
+    /* ================= SECTION TYPOGRAPHY ================= */
+    h1.sec-h {
+      font-size: 15.5pt;
+      font-weight: 800;
+      color: var(--indigo);
+      margin: 7mm 0 3mm;
+      padding-bottom: 1.8mm;
+      border-bottom: 1.8px solid var(--lavender);
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    .first-sec {
+      margin-top: 0 !important;
+    }
+
+    h2.sub-h {
+      font-size: 11.2pt;
+      font-weight: 700;
+      color: var(--indigo-dark);
+      margin: 4.5mm 0 2mm;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    p {
+      margin: 0 0 2.6mm;
+      text-align: justify;
+    }
+
+    ul, ol {
+      margin: 0 0 3mm;
+      padding-left: 5.5mm;
+    }
+
+    li {
+      margin-bottom: 1.4mm;
+    }
+
+    code {
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 8.4pt;
+      color: var(--indigo-dark);
+      background: var(--code-bg);
+      padding: 0.6px 3.5px;
+      border-radius: 3px;
+    }
+
+    a {
+      color: var(--indigo);
+      text-decoration: none;
+    }
+
+    /* ================= TABLES ================= */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 2.5mm 0 4mm;
+      font-size: 8.8pt;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 2mm 2.6mm;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      font-weight: 700;
+    }
+
+    .compact-table th, .compact-table td {
+      padding: 1.6mm 2.3mm;
+      font-size: 8.5pt;
+    }
+
+    .id-pill {
+      display: inline-block;
+      font-family: Consolas, monospace;
+      font-size: 8.3pt;
+      font-weight: 700;
+      color: var(--indigo);
+      background: var(--indigo-soft);
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+
+    /* ================= TOC GRID ================= */
+    .toc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.4mm 8mm;
+      margin: 2mm 0 4mm;
+      padding: 3mm 4mm;
+      background: #FAF9FE;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 9pt;
+      break-inside: avoid;
+    }
+
+    .toc-item {
+      display: flex;
+      align-items: baseline;
+      gap: 2mm;
+    }
+
+    .toc-num {
+      font-weight: 700;
+      color: var(--indigo);
+      min-width: 18px;
+    }
+
+    /* ================= FIGURES & DIAGRAMS ================= */
+    .figure-card {
+      margin: 3.5mm 0 4.5mm;
+      padding: 3mm;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #FFFFFF;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .figure-title {
+      font-size: 9.8pt;
+      font-weight: 700;
+      color: var(--indigo);
+      margin: 0 0 2mm;
+    }
+
+    .diagram-box {
+      width: 100%;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .diagram-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .shot-frame {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      background: #F8F7FC;
+      text-align: center;
+    }
+
+    .shot-frame img {
+      display: block;
+      margin: 0 auto;
+      max-width: 100%;
+      max-height: 86mm;
+      width: auto;
+      height: auto;
+    }
+
+    .figure-caption {
+      font-size: 8.4pt;
+      font-style: italic;
+      color: var(--muted);
+      margin: 2mm 0 0;
+      text-align: left;
+      line-height: 1.4;
+    }
+
+    .callout {
+      padding: 2.8mm 3.6mm;
+      border-left: 3.5px solid var(--indigo);
+      background: var(--indigo-soft);
+      border-radius: 0 6px 6px 0;
+      margin: 3mm 0 4mm;
+      font-size: 9pt;
+      break-inside: avoid;
+    }
+
+    .callout strong {
+      color: var(--indigo);
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2.5mm;
+      margin: 2.5mm 0 4mm;
+      break-inside: avoid;
+    }
+
+    .kpi-box {
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 2.4mm 2.8mm;
+      background: #FAF9FE;
+      text-align: center;
+    }
+
+    .kpi-val {
+      font-size: 13.5pt;
+      font-weight: 800;
+      color: var(--indigo);
+      line-height: 1.15;
+    }
+
+    .kpi-lbl {
+      font-size: 7.8pt;
+      color: var(--muted);
+      margin-top: 1mm;
+    }
+  </style>
+</head>
+<body>
+<div class="page-wrap">
+
+  <!-- ==================== PAGE 1: COVER PAGE ==================== -->
+  <section class="cover-page">
+    <div>
+      <div class="cover-header">
+        <img class="cover-logo" src="../public/img/fable-logo.png" alt="FABLE Logo">
+        <div class="cover-uni">Egyptian Chinese University</div>
+        <div class="cover-course">CSC3101 — Web and Network Programming</div>
+        <div class="cover-title">FABLE</div>
+        <div class="cover-subtitle">Egypt's Full-Stack Event-Planning Marketplace</div>
+        <div class="cover-badge">Capstone Project Submission Report · Version 2.0 (December 2026)</div>
+      </div>
+
+      <div class="cover-section-title">Project &amp; Course Information</div>
+      <table class="compact-table">
+        <tbody>
+          <tr><th style="width:32%">Project Title</th><td><strong>FABLE</strong> — Egypt's Full-Stack Event-Planning Marketplace</td></tr>
+          <tr><th>University</th><td>Egyptian Chinese University</td></tr>
+          <tr><th>Course</th><td>CSC3101 — Web and Network Programming</td></tr>
+          <tr><th>Supervisors / Instructors</th><td>Dr. Asmaa Hekal &amp; Dr. Sherif Aboul</td></tr>
+          <tr><th>Team Number</th><td>Team 52</td></tr>
+          <tr><th>Academic Year / Semester</th><td>2026–2027</td></tr>
+          <tr><th>Live Production URL</th><td><a href="https://fable-website-iota.vercel.app/">https://fable-website-iota.vercel.app/</a></td></tr>
+          <tr><th>Health Endpoint</th><td><a href="https://fable-website-iota.vercel.app/api/v1/health">https://fable-website-iota.vercel.app/api/v1/health</a></td></tr>
+        </tbody>
+      </table>
+
+      <div class="cover-section-title">Team Members</div>
+      <table class="compact-table">
+        <thead>
+          <tr>
+            <th style="width:6%">#</th>
+            <th style="width:28%">Student Full Name</th>
+            <th style="width:16%">University ID</th>
+            <th>Role / Focus Area</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td><strong>Ganna Mohammed Rajab</strong></td>
+            <td><span class="id-pill">692400791</span></td>
+            <td>Frontend Architecture, Landing Page, Centered Auth UI &amp; Brand System</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td><strong>Maryam Mohamed</strong></td>
+            <td><span class="id-pill">692400002</span></td>
+            <td>Backend API, Open-Data Provenance Pipeline, MongoDB Atlas, RBAC &amp; Security</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td><strong>Mai Mohamed</strong></td>
+            <td><span class="id-pill">434</span></td>
+            <td>Sequential Booking UX, Provider/Admin Dashboards, Automated Testing, CI/CD &amp; Docs</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cover-footer">
+      Submitted to Faculty of Engineering &amp; Computer Science · Egyptian Chinese University · Team 52 · Report v2.0
+    </div>
+  </section>
+
+  <!-- ==================== TOC & TABLE OF FIGURES ==================== -->
+  <h1 class="sec-h first-sec">1. Table of Contents</h1>
+  <div class="toc-grid">
+    <div class="toc-item"><span class="toc-num">1.</span><span>Table of Contents</span></div>
+    <div class="toc-item"><span class="toc-num">7.</span><span>Methodology &amp; Open-Data Pipeline</span></div>
+    <div class="toc-item"><span class="toc-num">2.</span><span>Table of Figures</span></div>
+    <div class="toc-item"><span class="toc-num">8.</span><span>System Architecture &amp; Database Design</span></div>
+    <div class="toc-item"><span class="toc-num">3.</span><span>Introduction</span></div>
+    <div class="toc-item"><span class="toc-num">9.</span><span>REST API &amp; Role Workflow Diagrams</span></div>
+    <div class="toc-item"><span class="toc-num">4.</span><span>Objectives</span></div>
+    <div class="toc-item"><span class="toc-num">10.</span><span>Updated Application Screenshots</span></div>
+    <div class="toc-item"><span class="toc-num">5.</span><span>Motivation</span></div>
+    <div class="toc-item"><span class="toc-num">11.</span><span>Conclusion &amp; Future Work</span></div>
+    <div class="toc-item"><span class="toc-num">6.</span><span>Team Contributions &amp; Latest Milestones</span></div>
+  </div>
+
+  <h1 class="sec-h">2. Table of Figures</h1>
+  <table class="compact-table">
+    <thead>
+      <tr><th style="width:14%">Figure #</th><th>Title</th><th style="width:26%">Section</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Figure 1</strong></td><td>FABLE Full-Stack System Architecture &amp; Open-Data Provenance Pipeline</td><td>Section 8 — Architecture &amp; DB</td></tr>
+      <tr><td><strong>Figure 2</strong></td><td>FABLE Entity-Relationship Diagram (7 MongoDB Collections)</td><td>Section 8 — Architecture &amp; DB</td></tr>
+      <tr><td><strong>Figure 3</strong></td><td>REST API Request Lifecycle &amp; Atomic Multi-Vendor Booking Flow</td><td>Section 9 — API &amp; Workflows</td></tr>
+      <tr><td><strong>Figure 4</strong></td><td>End-to-End Use Case &amp; Role Activity Workflow (User, Provider, Admin)</td><td>Section 9 — API &amp; Workflows</td></tr>
+      <tr><td><strong>Figure 5</strong></td><td>Public Landing Page — Clean Flat Header &amp; Cinematic Hero Showcase (<code>/</code>)</td><td>Section 10 — Screenshots</td></tr>
+      <tr><td><strong>Figure 6</strong></td><td>Landing Page — Dynamic "Our Stats" &amp; "Our Services" Constellation (<code>/</code>)</td><td>Section 10 — Screenshots</td></tr>
+      <tr><td><strong>Figure 7</strong></td><td>Centered Single-Card Authentication Screen (<code>/login</code>)</td><td>Section 10 — Screenshots</td></tr>
+      <tr><td><strong>Figure 8</strong></td><td>Authenticated User Dashboard &amp; Marketplace Discovery (<code>/marketplace#discover</code>)</td><td>Section 10 — Screenshots</td></tr>
+      <tr><td><strong>Figure 9</strong></td><td>Sequential 4-Step Event Booking Roadmap (<code>/marketplace#step-1</code>)</td><td>Section 10 — Screenshots</td></tr>
+      <tr><td><strong>Figure 10</strong></td><td>Service Discovery &amp; Verified Provider Profile (<code>/marketplace#p-1001-wedding</code>)</td><td>Section 10 — Screenshots</td></tr>
+      <tr><td><strong>Figure 11</strong></td><td>Enriched Provider Dashboard — Orders, Earnings/Balance &amp; Rating Summary</td><td>Section 10 — Screenshots</td></tr>
+      <tr><td><strong>Figure 12</strong></td><td>Admin Analytics Dashboard — Live KPIs, SVG Charts &amp; User Directory</td><td>Section 10 — Screenshots</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ==================== INTRODUCTION, OBJECTIVES, MOTIVATION ==================== -->
+  <h1 class="sec-h">3. Introduction</h1>
+  <p>
+    Planning a major social or corporate event in Egypt—such as a wedding, engagement, birthday, graduation, baby shower, or corporate conference—requires coordinating numerous independent service providers across venues, catering, photography, videography, decoration, cakes, hair and makeup, music, entertainment, and party supplies. Today, this workflow remains fragmented across social media pages, unstandardized chat threads, and opaque pricing quotes that vary widely across Egypt's 27 governorates.
+  </p>
+  <p>
+    <strong>FABLE</strong> is a full-stack, bilingual (English and Arabic) event-planning marketplace built specifically for the Egyptian market. Users follow a guided <strong>4-step sequential booking roadmap</strong> (<code>Event Details</code> → <code>Package Tier</code> → <code>Package Items &amp; Customization</code> → <code>Review &amp; Book</code>), supported by <strong>smart governorate fallback</strong> across all 12 service categories so every celebration remains plannable nationwide. Users inspect verified provider profiles, compare transparent EGP packages, share plans for friend voting, and reserve multiple services in one atomic checkout backed by a 25% deposit (Fawry, InstaPay, or Card).
+  </p>
+  <p>
+    In <strong>Version 2.0</strong>, FABLE transitions its catalog to a provenance-tracked Egyptian Open Data pipeline (<code>OpenStreetMap</code> ODbL 1.0 + <code>geoBoundaries</code> EGY ADM1/ADM2 CC BY 3.0 IGO), introduces a security-first centered authentication card without exposed demo credentials, refines the landing page metrics and flat header transition, and enriches the Provider Dashboard with operational sample orders, financial/balance metrics, and rating distribution summaries.
+  </p>
+
+  <div class="kpi-strip">
+    <div class="kpi-box"><div class="kpi-val">43</div><div class="kpi-lbl">Active Providers (20 OSM + 23 Benchmark)</div></div>
+    <div class="kpi-box"><div class="kpi-val">137</div><div class="kpi-lbl">Staged OSM POIs (134 ADM2 Districts)</div></div>
+    <div class="kpi-box"><div class="kpi-val">12</div><div class="kpi-lbl">Service Categories · 27 Governorates</div></div>
+    <div class="kpi-box"><div class="kpi-val">33+</div><div class="kpi-lbl">Automated API, RBAC &amp; Audit Tests</div></div>
+  </div>
+
+  <h1 class="sec-h">4. Objectives</h1>
+  <ol>
+    <li><strong>Verified Egyptian Open-Data Pipeline &amp; Provenance:</strong> Ingest real Egyptian businesses via OpenStreetMap (ODbL 1.0) and enrich district geometry with geoBoundaries EGY ADM1/ADM2 (CC BY 3.0 IGO), enforcing staging (<code>candidates-staging.json</code>), shortlisting (<code>shortlist-for-approval.json</code>), provenance logging (<code>DATA_SOURCES.md</code>), and automated pre-seed validation (<code>audit-data.js</code>, <code>test_audit.js</code>).</li>
+    <li><strong>Guided Sequential Booking Roadmap &amp; Discovery:</strong> Deliver a validated 4-step booking flow with live EGP summary, smart governorate fallback across all 12 categories, and reliable <code>View Profile</code> navigation (<code>#p-&lt;pid&gt;-&lt;event&gt;</code>).</li>
+    <li><strong>Atomic Multi-Vendor Checkout &amp; Localized Deposits:</strong> Recompute EGP totals server-side, validate future dates and venue capacities, atomically lock provider dates (<code>HTTP 409</code> on conflict), and record 25% deposits via Fawry, InstaPay, or Card.</li>
+    <li><strong>Security-First Authentication &amp; 3-Role RBAC:</strong> Provide a clean centered login/sign-up card (<code>auth.html</code>/<code>auth.js</code>) without side imagery or exposed demo credentials, backed by PBKDF2-SHA512 hashing, 256-bit Bearer tokens, 3-role RBAC (<code>admin</code>, <code>provider</code>, <code>user</code>), OWASP headers, and 200 req/min rate limiting.</li>
+    <li><strong>Enriched Provider &amp; Admin Portals:</strong> Equip providers with order lifecycle actions, financial/balance breakdowns (<code>Completed Earnings</code>, <code>Confirmed Upcoming</code>, <code>Deposits Collected</code>), and rating summaries, while providing admins with live platform KPIs, SVG charts, and user oversight.</li>
+  </ol>
+
+  <h1 class="sec-h">5. Motivation</h1>
+  <ul>
+    <li><strong>Fragmented Vendor Discovery:</strong> Event hosts spend weeks messaging separate social pages to verify availability and baseline EGP pricing.</li>
+    <li><strong>Unverified Prototype Listings:</strong> Conventional student marketplaces rely on fabricated or scraped listings lacking legal licensing provenance or accurate Egyptian district mapping.</li>
+    <li><strong>Double-Booking &amp; Pricing Ambiguity:</strong> Informal coordination leads to date collisions and unexpected surcharges when guest counts change.</li>
+    <li><strong>Limited Operational Visibility:</strong> Independent providers lack a unified portal to track pending requests, confirmed balances, 25% deposits, and customer ratings.</li>
+  </ul>
+
+  <!-- ==================== TEAM CONTRIBUTIONS ==================== -->
+  <h1 class="sec-h">6. Team Contributions &amp; Latest Milestones</h1>
+  <p>
+    The table below documents each team member's updated module ownership and completed engineering milestones across the latest FABLE v2.0 codebase.
+  </p>
+  <table class="compact-table">
+    <thead>
+      <tr>
+        <th style="width:17%">Student Name</th>
+        <th style="width:11%">ID</th>
+        <th style="width:24%">Owned Modules</th>
+        <th>Latest Completed Technical Contributions (v2.0)</th>
+        <th style="width:7%">Share</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Ganna Mohammed Rajab</strong></td>
+        <td><span class="id-pill">692400791</span></td>
+        <td><code>public/index.html</code>, <code>public/styles.css</code>, <code>public/landing.js</code>, <code>public/auth.html</code>, <code>public/auth.js</code>, <code>public/img/</code>, <code>public/media/</code></td>
+        <td>Redesigned authentication screen (<code>auth.html</code>/<code>auth.js</code>) into a centered single-card layout without side imagery or exposed demo credentials; refined landing page with clean flat header transition (no gradient banner), "Our Stats" synced dynamically to real dataset metrics (<code>43</code> providers, <code>12</code> categories, <code>10</code> reviews, <code>4.6★</code>), "Our Services" heading, and removed placeholder WhatsApp footer button; maintained bilingual EN/AR brand system.</td>
+        <td><strong>34%</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Maryam Mohamed</strong></td>
+        <td><span class="id-pill">692400002</span></td>
+        <td><code>server.js</code>, <code>models.js</code>, <code>mem-store.js</code>, <code>seed.js</code>, <code>catalog.js</code>, <code>govs.js</code>, <code>DATA_SOURCES.md</code>, <code>data/*</code>, <code>scripts/*</code></td>
+        <td>Transitioned dataset pipeline to verified Egyptian Open Data (<code>OpenStreetMap</code> ODbL 1.0 + <code>geoBoundaries</code> EGY ADM1/ADM2 CC BY 3.0 IGO); implemented staging &amp; shortlisting (<code>candidates-staging.json</code>, <code>shortlist-for-approval.json</code>), provenance tracking (<code>DATA_SOURCES.md</code>), and pre-seed auditing (<code>audit-data.js</code>, <code>seed.js</code>, <code>test_audit.js</code>); maintained 7 Mongoose schemas, versioned <code>/api/v1/*</code> routes, PBKDF2-SHA512 auth, RBAC, OWASP headers, and atomic booking locks.</td>
+        <td><strong>33%</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Mai Mohamed</strong></td>
+        <td><span class="id-pill">434</span></td>
+        <td><code>public/marketplace.html</code>, <code>public/dashboard.js</code>, <code>tests/*</code>, <code>vercel.json</code>, <code>.github/workflows/ci.yml</code>, <code>docs/*</code></td>
+        <td>Upgraded end-to-end UX and business logic across roles: <code>user</code> 4-step sequential event booking roadmap, smart governorate fallback across all 12 service categories, fixed <code>View Profile</code> navigation (<code>#p-&lt;pid&gt;-&lt;ev&gt;</code>), and enriched <code>provider</code> dashboard with sample orders (<code>FBL-100001</code>..<code>FBL-100004</code>), financial/balance &amp; earnings metrics, and rating distribution summaries; maintained Admin Analytics Dashboard, automated test suites, OpenAPI 3.0.3 spec, CI/CD, and v2.0 capstone report.</td>
+        <td><strong>33%</strong></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ==================== METHODOLOGY ==================== -->
+  <h1 class="sec-h">7. Methodology &amp; Open-Data Pipeline</h1>
+  <p>
+    FABLE follows an iterative, API-first, provenance-driven software engineering methodology. Every real catalog entry must pass automated schema and licensing validation before entering MongoDB Atlas or the in-memory store, while <code>USE_SYNTHETIC_SEED=1</code> preserves the deterministic 972-provider synthetic benchmark generator for stress testing.
+  </p>
+  <table class="compact-table">
+    <thead>
+      <tr><th style="width:20%">Category</th><th style="width:26%">Tool / Technology</th><th>Purpose in FABLE v2.0</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Runtime &amp; API</strong></td><td>Node.js 20 LTS, Express 4.19</td><td>Non-blocking HTTP server, static SPA delivery, versioned REST API (<code>/api/v1/*</code>).</td></tr>
+      <tr><td><strong>Database &amp; ODM</strong></td><td>MongoDB Atlas, Mongoose 8.5</td><td>7 collections with unique indexes, user/provider ownership links, and atomic <code>$addToSet</code> date locks.</td></tr>
+      <tr><td><strong>Open-Data Pipeline</strong></td><td>OpenStreetMap (ODbL 1.0), geoBoundaries EGY ADM1/ADM2 (CC BY 3.0 IGO)</td><td>POI ingestion (<code>fetch-osm-candidates.js</code>), ADM2 district enrichment &amp; top-20 shortlist (<code>enrich-and-shortlist.js</code>), promotion (<code>promote-shortlist.js</code>), and pre-seed auditing (<code>audit-data.js</code>).</td></tr>
+      <tr><td><strong>Resilience Layer</strong></td><td>In-Memory Store (<code>mem-store.js</code>)</td><td>Zero-config fallback when <code>NO_DB=1</code> or Atlas is unreachable, loading <code>data/providers.real.json</code> and sample demo bookings (<code>FBL-100001</code>..<code>FBL-100004</code>).</td></tr>
+      <tr><td><strong>Frontend &amp; UX</strong></td><td>HTML5, CSS3, Vanilla JS SPA, GSAP + Lenis</td><td>Zero-build bilingual (EN <code>LTR</code> / AR <code>RTL</code>) SPA with centered auth card, 4-step booking roadmap, and inline SVG charts.</td></tr>
+      <tr><td><strong>Security &amp; RBAC</strong></td><td>Node <code>crypto</code> (PBKDF2-SHA512), Custom RBAC, Rate Limiter</td><td>Per-user salted hashes, 256-bit Bearer tokens, 3-role RBAC (<code>admin</code>, <code>provider</code>, <code>user</code>), OWASP headers, CORS, and 200 req/min rate limiting.</td></tr>
+      <tr><td><strong>Testing &amp; CI/CD</strong></td><td><code>node:test</code>, OpenAPI 3.0.3, GitHub Actions, Vercel</td><td>Automated API, RBAC, and provenance audit suites (<code>test_capstone.js</code>, <code>test_audit.js</code>, <code>test_workflows.js</code>) + cloud deployment.</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ==================== ARCHITECTURE & DATABASE DESIGN ==================== -->
+  <h1 class="sec-h">8. System Architecture &amp; Database Design</h1>
+
+  <div class="figure-card">
+    <div class="figure-title">Figure 1: Full-Stack System Architecture &amp; Open-Data Provenance Pipeline</div>
+    <div class="diagram-box">
+      <svg viewBox="0 0 760 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="FABLE System Architecture">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#3B3486"/>
+          </marker>
+        </defs>
+        <!-- Layer 1: Open Data Pipeline -->
+        <rect x="6" y="8" width="748" height="72" rx="8" fill="#FAF9FE" stroke="#C9BDF2" stroke-width="1.2"/>
+        <text x="16" y="23" font-size="9" font-weight="700" fill="#3B3486">OPEN-DATA PROVENANCE PIPELINE (DATA_SOURCES.md)</text>
+
+        <rect x="16" y="32" width="132" height="38" rx="6" fill="#FFFFFF" stroke="#3B3486" stroke-width="1.1"/>
+        <text x="82" y="47" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1E1B3A">OpenStreetMap</text>
+        <text x="82" y="60" text-anchor="middle" font-size="7.3" fill="#5C577A">Overpass POIs · ODbL 1.0</text>
+
+        <rect x="164" y="32" width="136" height="38" rx="6" fill="#FFFFFF" stroke="#3B3486" stroke-width="1.1"/>
+        <text x="232" y="47" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1E1B3A">geoBoundaries EGY</text>
+        <text x="232" y="60" text-anchor="middle" font-size="7.3" fill="#5C577A">ADM1/ADM2 · CC BY 3.0</text>
+
+        <rect x="320" y="32" width="134" height="38" rx="6" fill="#F4F1FB" stroke="#7D72DF" stroke-width="1.1"/>
+        <text x="387" y="47" text-anchor="middle" font-size="8.2" font-weight="700" fill="#1E1B3A">Staging &amp; Shortlist</text>
+        <text x="387" y="60" text-anchor="middle" font-size="7.2" fill="#5C577A">137 POIs → Top 20 Shortlist</text>
+
+        <rect x="474" y="32" width="124" height="38" rx="6" fill="#FFF3F0" stroke="#F2705F" stroke-width="1.1"/>
+        <text x="536" y="47" text-anchor="middle" font-size="8.2" font-weight="700" fill="#1E1B3A">audit-data.js Gate</text>
+        <text x="536" y="60" text-anchor="middle" font-size="7.2" fill="#5C577A">Schema + Provenance QA</text>
+
+        <rect x="616" y="32" width="128" height="38" rx="6" fill="#3B3486"/>
+        <text x="680" y="47" text-anchor="middle" font-size="8.2" font-weight="700" fill="#FFFFFF">providers.real.json</text>
+        <text x="680" y="60" text-anchor="middle" font-size="7.2" fill="#E6E1F0">43 Providers · 10 Reviews</text>
+
+        <line x1="148" y1="51" x2="162" y2="51" stroke="#3B3486" stroke-width="1.2"/>
+        <line x1="300" y1="51" x2="318" y2="51" stroke="#3B3486" stroke-width="1.2" marker-end="url(#arr)"/>
+        <line x1="454" y1="51" x2="472" y2="51" stroke="#3B3486" stroke-width="1.2" marker-end="url(#arr)"/>
+        <line x1="598" y1="51" x2="614" y2="51" stroke="#3B3486" stroke-width="1.2" marker-end="url(#arr)"/>
+
+        <!-- Layer 2: Application Stack -->
+        <rect x="6" y="102" width="215" height="120" rx="8" fill="#FFFFFF" stroke="#3B3486" stroke-width="1.3"/>
+        <rect x="6" y="102" width="215" height="22" rx="8" fill="#3B3486"/>
+        <text x="113" y="117" text-anchor="middle" font-size="9" font-weight="700" fill="#FFFFFF">Client Layer (Bilingual EN/AR SPA)</text>
+        <text x="18" y="140" font-size="8" fill="#1E1B3A">• Landing Page (Flat Header, Our Stats)</text>
+        <text x="18" y="155" font-size="8" fill="#1E1B3A">• Centered Auth Card (auth.html/js)</text>
+        <text x="18" y="170" font-size="8" fill="#1E1B3A">• 4-Step Booking Roadmap + Fallback</text>
+        <text x="18" y="185" font-size="8" fill="#1E1B3A">• Provider Portal (Orders &amp; Earnings)</text>
+        <text x="18" y="200" font-size="8" fill="#1E1B3A">• Admin Dashboard (KPIs &amp; SVG Charts)</text>
+        <text x="18" y="214" font-size="7.4" fill="#5C577A">Hosted on Vercel · HTTPS</text>
+
+        <rect x="256" y="102" width="246" height="120" rx="8" fill="#FFFFFF" stroke="#3B3486" stroke-width="1.3"/>
+        <rect x="256" y="102" width="246" height="22" rx="8" fill="#3B3486"/>
+        <text x="379" y="117" text-anchor="middle" font-size="9" font-weight="700" fill="#FFFFFF">Node.js / Express REST API (/api/v1)</text>
+        <text x="268" y="140" font-size="8" fill="#1E1B3A">• OWASP Headers, CORS &amp; Rate Limiter</text>
+        <text x="268" y="155" font-size="8" fill="#1E1B3A">• PBKDF2-SHA512 Auth &amp; 3-Role RBAC</text>
+        <text x="268" y="170" font-size="8" fill="#1E1B3A">• Paginated Catalog &amp; Provider Search</text>
+        <text x="268" y="185" font-size="8" fill="#1E1B3A">• Atomic Booking Lock ($addToSet · 409)</text>
+        <text x="268" y="200" font-size="8" fill="#1E1B3A">• 25% Deposit Payment &amp; Ownership Checks</text>
+        <text x="268" y="214" font-size="7.4" fill="#5C577A">Documented via OpenAPI 3.0.3 (OPENAPI.yaml)</text>
+
+        <rect x="536" y="102" width="218" height="120" rx="8" fill="#FFFFFF" stroke="#3B3486" stroke-width="1.3"/>
+        <rect x="536" y="102" width="218" height="22" rx="8" fill="#3B3486"/>
+        <text x="645" y="117" text-anchor="middle" font-size="9" font-weight="700" fill="#FFFFFF">Persistence &amp; Resilience Layer</text>
+        <rect x="548" y="132" width="194" height="36" rx="5" fill="#F4F1FB" stroke="#C9BDF2"/>
+        <text x="645" y="147" text-anchor="middle" font-size="8.4" font-weight="700" fill="#3B3486">MongoDB Atlas (Mongoose 8.5)</text>
+        <text x="645" y="160" text-anchor="middle" font-size="7.3" fill="#5C577A">7 Collections · seed.js · export-db.js</text>
+        <rect x="548" y="176" width="194" height="36" rx="5" fill="#FFF3F0" stroke="#F5B8AE"/>
+        <text x="645" y="191" text-anchor="middle" font-size="8.4" font-weight="700" fill="#B63A2B">In-Memory Fallback (mem-store.js)</text>
+        <text x="645" y="204" text-anchor="middle" font-size="7.3" fill="#5C577A">Auto-activates on NO_DB=1 or Offline CI</text>
+
+        <!-- Arrows between layers -->
+        <line x1="221" y1="162" x2="254" y2="162" stroke="#3B3486" stroke-width="1.5" marker-end="url(#arr)"/>
+        <line x1="502" y1="162" x2="534" y2="162" stroke="#3B3486" stroke-width="1.5" marker-end="url(#arr)"/>
+        <line x1="680" y1="70" x2="680" y2="100" stroke="#3B3486" stroke-width="1.4" stroke-dasharray="4 2" marker-end="url(#arr)"/>
+        <text x="685" y="90" font-size="7.2" font-weight="600" fill="#3B3486">seed.js</text>
+      </svg>
+    </div>
+    <p class="figure-caption">Figure 1 — End-to-end FABLE architecture connecting the OpenStreetMap &amp; geoBoundaries open-data provenance pipeline to the Express REST API, MongoDB Atlas, and automatic in-memory fallback layer.</p>
+  </div>
+
+  <div class="figure-card">
+    <div class="figure-title">Figure 2: Entity-Relationship Diagram (7 MongoDB Collections — Updated v2.0 Schemas)</div>
+    <div class="diagram-box">
+      <svg viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="FABLE ERD 7 Collections">
+        <defs>
+          <marker id="erdArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#7D72DF"/>
+          </marker>
+        </defs>
+
+        <!-- Row 1: EVENT, SERVICE, PROVIDER, REVIEW -->
+        <!-- EVENT -->
+        <g transform="translate(8,8)">
+          <rect width="152" height="114" rx="6" fill="#FFFFFF" stroke="#3B3486" stroke-width="1.2"/>
+          <rect width="152" height="22" rx="6" fill="#3B3486"/>
+          <text x="76" y="15" text-anchor="middle" font-size="9" font-weight="700" fill="#FFFFFF">EVENT (events)</text>
+          <text x="8" y="36" font-size="7.8" fill="#1E1B3A"><tspan font-weight="700" fill="#3B3486">PK</tspan> _id : ObjectId</text>
+          <text x="8" y="49" font-size="7.8" fill="#1E1B3A"><tspan font-weight="700" fill="#3B3486">UK</tspan> key : String</text>
+          <text x="8" y="62" font-size="7.8" fill="#1E1B3A">name : String</text>
+          <text x="8" y="75" font-size="7.8" fill="#1E1B3A">order : Number</text>
+          <text x="8" y="88" font-size="7.8" fill="#1E1B3A"><tspan font-weight="700" fill="#F2705F">FK</tspan> services : String[]</text>
+          <text x="8" y="101" font-size="7.8" fill="#1E1B3A">image : String</text>
+        </g>
+
+        <!-- SERVICE -->
+        <g transform="translate(194,8)">
+          <rect width="156" height="126" rx="6" fill="#FFFFFF" stroke="#3B3486" stroke-width="1.2"/>
+          <rect width="156" height="22" rx="6" fill="#3B3486"/>
+          <text x="78" y="15" text-anchor="middle" font-size="9" font-weight="700" fill="#FFFFFF">SERVICE (services)</text>
+          <text x="8" y="36" font-size="7.8" fill="#1E1B3A"><tspan font-weight="700" fill="#3B3486">PK</tspan> _id : ObjectId</text>
+          <text x="8" y="49" font-size="7.8" fill="#1E1B3A"><tspan font-weight="700" fill="#3B3486">UK</tspan> key : String</text>
+          <text x="8" y="62" font-size="7.8" fill="#1E1B3A">name : String</text>
+          <text x="8" y="75" font-size="7.8" fill="#1E1B3A">order : Number</text>
+          <text x="8" y="88" font-size="7.8" fill="#1E1B3A">unit : "" | "/guest"</text>
+          <text x="8" y="101" font-size="7.8" fill="#1E1B3A">base : Number</text>
+          <text x="8" y="114" font-size="7.8" fill="#1E1B3A">labels[] · image</text>
+        </g>
+
+        <!-- PROVIDER -->
+        <g transform="translate(384,8)">
+          <rect width="182" height="148" rx="6" fill="#FFFFFF" stroke="#3B3486" stroke-width="1.2"/>
+          <rect width="182" height="22" rx="6" fill="#3B3486"/>
+          <text x="91" y="15" text-anchor="middle" font-size="9" font-weight="700" fill="#FFFFFF">PROVIDER (providers)</text>
+          <text x="8" y="36" font-size="7.8" fill="#1E1B3A"><tspan font-weight="700" fill="#3B3486">PK</tspan> _id : ObjectId</text>
+          <text x="8" y="49" font-size="7.8" fill="#1E1B3A"><tspan font-weight="700" fill="#3B3486">UK</tspan> pid : Number</text>
+          <text x="8" y="62" font-size="7.8" fill="#1E1B3A"><tspan font-weight="700" fill="#F2705F">FK</tspan> service : String (idx)</text>
+          <text x="8" y="75" font-size="7.8" fill="#1E1B3A">name · area · gov · maps</text>
+          <text x="8" y="88" font-size="7.8" fill="#1E1B3A">rating · reviewCount</text>
+          <text x="8" y="101" font-size="7.8" fill="#1E1B3A">capacity : Number</text>
+          <text x="8" y="114" font-size="7.8" fill="#1E1B3A">packages : [{label, price}]</text>
+          <text x="8" y="127" font-size="7.8" fill="#1E1B3A">blocked : String[] (atomic)</text>
+          <text x="8" y="140" font-size="7.8" fill="#1E1B3A">photos : String[]</text>
+        </g>
+
+        <!-- REVIEW -->
+        <g transform="translate(600,8)">
+          <rect width="152" height="114" rx="6" fill="#FFFFFF" stroke="#3B3486" stroke-width="1.2"/>
+          <rect width="152" height="22" rx="6" fill="#3B3486"/>
+          <text x="76" y="15" text-anchor="middle" font-size="9" font-weight="700" fill="#FFFFFF">REVIEW (reviews)</text>
+          <text x="8" y="36" font-size="7.8" fill="#1E1B3A"><tspan font-weight="700" fill="#3B3486">PK</tspan> _id : ObjectId</text>
+          <text x="8" y="49" font-size="7.8" fill="#1E1B3A"><tspan font-weight="700" fill="#F2705F">FK</tspan> pid : Number (idx)</text>
+          <text x="8" y="62" font-size="7.8" fill="#1E1B3A">author : String</text>
+          <text x="8" y="75" font-size="7.8" fill="#1E1B3A">rating : Number (1–5)</text>
+          <text x="8" y="88" font-size="7.8" fill="#1E1B3A">text : String</text>
+          <text x="8" y="101" font-size="7.8" fill="#5C577A">timestamps (createdAt)</text>
+        </g>
+
+        <!-- Row 2: BOOKING, USER, FEEDBACK -->
+        <!-- BOOKING -->
+        <g transform="translate(8,176)">
+          <rect width="246" height="136" rx="6" fill="#FFFFFF" stroke="#3B3486" stroke-width="1.2"/>
+          <rect width="246" height="22" rx="6" fill="#3B3486"/>
+          <text x="123" y="15" text-anchor="middle" font-size="9" font-weight="700" fill="#FFFFFF">BOOKING (bookings)</text>
+          <text x="8" y="36" font-size="7.8" fill="#1E1B3A"><tspan font-weight="700" fill="#3B3486">PK</tspan> _id : ObjectId · <tspan font-weight="700" fill="#3B3486">UK</tspan> ref : "FBL-XXXXXX"</text>
+          <text x="8" y="49" font-size="7.8" fill="#1E1B3A"><tspan font-weight="700" fill="#F2705F">FK</tspan> event : String · date · guests</text>
+          <text x="8" y="62" font-size="7.8" fill="#1E1B3A"><tspan font-weight="700" fill="#F2705F">FK</tspan> userId : ObjectId · userEmail (idx)</text>
+          <text x="8" y="75" font-size="7.8" fill="#1E1B3A">customer : {name, phone}</text>
+          <text x="8" y="88" font-size="7.8" fill="#1E1B3A"><tspan font-weight="700" fill="#F2705F">FK</tspan> items[] : [{pid, service, pkg, price}]</text>
+          <text x="8" y="101" font-size="7.8" fill="#1E1B3A">total · deposit (25%) · depositPaid</text>
+          <text x="8" y="114" font-size="7.8" fill="#1E1B3A">paymentMethod · paymentRef</text>
+          <text x="8" y="127" font-size="7.8" fill="#1E1B3A">status : pending|confirmed|completed|cancelled</text>
+        </g>
+
+        <!-- USER -->
+        <g transform="translate(292,176)">
+          <rect width="212" height="136" rx="6" fill="#FFFFFF" stroke="#3B3486" stroke-width="1.2"/>
+          <rect width="212" height="22" rx="6" fill="#3B3486"/>
+          <text x="106" y="15" text-anchor="middle" font-size="9" font-weight="700" fill="#FFFFFF">USER (users)</text>
+          <text x="8" y="36" font-size="7.8" fill="#1E1B3A"><tspan font-weight="700" fill="#3B3486">PK</tspan> _id : ObjectId</text>
+          <text x="8" y="49" font-size="7.8" fill="#1E1B3A"><tspan font-weight="700" fill="#3B3486">UK</tspan> email : String (lowercase)</text>
+          <text x="8" y="62" font-size="7.8" fill="#1E1B3A">name : String</text>
+          <text x="8" y="75" font-size="7.8" fill="#1E1B3A">role : admin | provider | user</text>
+          <text x="8" y="88" font-size="7.8" fill="#1E1B3A"><tspan font-weight="700" fill="#F2705F">FK</tspan> providerPids : Number[] (owned)</text>
+          <text x="8" y="101" font-size="7.8" fill="#1E1B3A">salt · hash (PBKDF2-SHA512)</text>
+          <text x="8" y="114" font-size="7.8" fill="#1E1B3A">tokens : String[] (Bearer)</text>
+          <text x="8" y="127" font-size="7.8" fill="#5C577A">timestamps (createdAt)</text>
+        </g>
+
+        <!-- FEEDBACK -->
+        <g transform="translate(544,176)">
+          <rect width="208" height="122" rx="6" fill="#FFFFFF" stroke="#3B3486" stroke-width="1.2"/>
+          <rect width="208" height="22" rx="6" fill="#3B3486"/>
+          <text x="104" y="15" text-anchor="middle" font-size="9" font-weight="700" fill="#FFFFFF">FEEDBACK (feedbacks)</text>
+          <text x="8" y="36" font-size="7.8" fill="#1E1B3A"><tspan font-weight="700" fill="#3B3486">PK</tspan> _id : ObjectId</text>
+          <text x="8" y="49" font-size="7.8" fill="#1E1B3A">type : bug | idea | other</text>
+          <text x="8" y="62" font-size="7.8" fill="#1E1B3A">rate : Number (1–5)</text>
+          <text x="8" y="75" font-size="7.8" fill="#1E1B3A">msg · name · email</text>
+          <text x="8" y="88" font-size="7.8" fill="#1E1B3A"><tspan font-weight="700" fill="#F2705F">FK</tspan> user : ObjectId (ref User)</text>
+          <text x="8" y="101" font-size="7.8" fill="#5C577A">timestamps (createdAt)</text>
+        </g>
+
+        <!-- Relationship Connectors -->
+        <line x1="160" y1="64" x2="192" y2="64" stroke="#7D72DF" stroke-width="1.3" marker-end="url(#erdArr)"/>
+        <text x="176" y="59" text-anchor="middle" font-size="6.8" fill="#5C577A">M:N</text>
+
+        <line x1="350" y1="64" x2="382" y2="64" stroke="#7D72DF" stroke-width="1.3" marker-end="url(#erdArr)"/>
+        <text x="366" y="59" text-anchor="middle" font-size="6.8" fill="#5C577A">1:N</text>
+
+        <line x1="566" y1="64" x2="598" y2="64" stroke="#7D72DF" stroke-width="1.3" marker-end="url(#erdArr)"/>
+        <text x="582" y="59" text-anchor="middle" font-size="6.8" fill="#5C577A">1:N</text>
+
+        <!-- EVENT -> BOOKING -->
+        <line x1="84" y1="122" x2="84" y2="174" stroke="#7D72DF" stroke-width="1.3" marker-end="url(#erdArr)"/>
+        <text x="116" y="152" font-size="6.8" fill="#5C577A">1:N schedules</text>
+
+        <!-- PROVIDER -> BOOKING -->
+        <path d="M 430 156 L 430 165 L 210 165 L 210 174" fill="none" stroke="#7D72DF" stroke-width="1.2" stroke-dasharray="3 2" marker-end="url(#erdArr)"/>
+        <text x="320" y="162" text-anchor="middle" font-size="6.8" fill="#5C577A">M:N reserved_in_items</text>
+
+        <!-- USER -> BOOKING -->
+        <line x1="292" y1="244" x2="256" y2="244" stroke="#7D72DF" stroke-width="1.3" marker-end="url(#erdArr)"/>
+        <text x="274" y="238" text-anchor="middle" font-size="6.8" fill="#5C577A">1:N</text>
+
+        <!-- USER -> PROVIDER (providerPids) -->
+        <line x1="468" y1="176" x2="468" y2="158" stroke="#F2705F" stroke-width="1.2" marker-end="url(#erdArr)"/>
+        <text x="502" y="170" font-size="6.8" fill="#B63A2B">owns (pids)</text>
+
+        <!-- USER -> FEEDBACK -->
+        <line x1="504" y1="244" x2="542" y2="244" stroke="#7D72DF" stroke-width="1.3" marker-end="url(#erdArr)"/>
+        <text x="523" y="238" text-anchor="middle" font-size="6.8" fill="#5C577A">1:N</text>
+      </svg>
+    </div>
+    <p class="figure-caption">Figure 2 — Complete 7-collection MongoDB / Mongoose schema diagram including v2.0 account-to-booking linkage (<code>userId</code>, <code>userEmail</code>) and provider ownership mapping (<code>providerPids[]</code>).</p>
+  </div>
+
+  <!-- ==================== REST API & WORKFLOW DIAGRAMS ==================== -->
+  <h1 class="sec-h">9. REST API &amp; Role Workflow Diagrams</h1>
+
+  <div class="figure-card">
+    <div class="figure-title">Figure 3: REST API Request Lifecycle &amp; Atomic Multi-Vendor Booking Flow</div>
+    <div class="diagram-box">
+      <svg viewBox="0 0 760 198" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="REST API Request Flow">
+        <defs>
+          <marker id="apiArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#3B3486"/>
+          </marker>
+          <marker id="errArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#C93B32"/>
+          </marker>
+        </defs>
+
+        <!-- Step 1 -->
+        <rect x="8" y="18" width="128" height="58" rx="7" fill="#F4F1FB" stroke="#3B3486" stroke-width="1.2"/>
+        <text x="72" y="36" text-anchor="middle" font-size="8.5" font-weight="700" fill="#3B3486">1. Discover &amp; Filter</text>
+        <text x="72" y="50" text-anchor="middle" font-size="7.4" fill="#1E1B3A">GET /api/v1/catalog</text>
+        <text x="72" y="62" text-anchor="middle" font-size="7.2" fill="#5C577A">+ Smart Gov Fallback</text>
+
+        <!-- Step 2 -->
+        <rect x="160" y="18" width="136" height="58" rx="7" fill="#F4F1FB" stroke="#3B3486" stroke-width="1.2"/>
+        <text x="228" y="36" text-anchor="middle" font-size="8.5" font-weight="700" fill="#3B3486">2. Auth &amp; RBAC Gate</text>
+        <text x="228" y="50" text-anchor="middle" font-size="7.4" fill="#1E1B3A">POST /api/v1/auth/login</text>
+        <text x="228" y="62" text-anchor="middle" font-size="7.2" fill="#5C577A">Bearer Token + Rate Limit</text>
+
+        <!-- Step 3 -->
+        <rect x="320" y="18" width="142" height="58" rx="7" fill="#FFFFFF" stroke="#3B3486" stroke-width="1.3"/>
+        <text x="391" y="36" text-anchor="middle" font-size="8.5" font-weight="700" fill="#3B3486">3. Submit Booking</text>
+        <text x="391" y="50" text-anchor="middle" font-size="7.4" fill="#1E1B3A">POST /api/v1/bookings</text>
+        <text x="391" y="62" text-anchor="middle" font-size="7.2" fill="#5C577A">Server Recomputes EGP</text>
+
+        <!-- Step 4 -->
+        <rect x="486" y="18" width="134" height="58" rx="7" fill="#3B3486"/>
+        <text x="553" y="36" text-anchor="middle" font-size="8.5" font-weight="700" fill="#FFFFFF">4. Atomic Date Lock</text>
+        <text x="553" y="50" text-anchor="middle" font-size="7.4" fill="#E6E1F0">$addToSet blocked[]</text>
+        <text x="553" y="62" text-anchor="middle" font-size="7.2" fill="#FFE29A">Capacity &amp; Date Check</text>
+
+        <!-- Step 5 -->
+        <rect x="642" y="18" width="110" height="58" rx="7" fill="#F1FAF4" stroke="#1B7F3A" stroke-width="1.2"/>
+        <text x="697" y="36" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1B7F3A">5. 25% Deposit</text>
+        <text x="697" y="50" text-anchor="middle" font-size="7.3" fill="#1E1B3A">POST /bookings/:ref/pay</text>
+        <text x="697" y="62" text-anchor="middle" font-size="7.2" fill="#1B7F3A">Fawry·InstaPay·Card</text>
+
+        <line x1="136" y1="47" x2="158" y2="47" stroke="#3B3486" stroke-width="1.4" marker-end="url(#apiArr)"/>
+        <line x1="296" y1="47" x2="318" y2="47" stroke="#3B3486" stroke-width="1.4" marker-end="url(#apiArr)"/>
+        <line x1="462" y1="47" x2="484" y2="47" stroke="#3B3486" stroke-width="1.4" marker-end="url(#apiArr)"/>
+        <line x1="620" y1="47" x2="640" y2="47" stroke="#3B3486" stroke-width="1.4" marker-end="url(#apiArr)"/>
+
+        <!-- Error / Conflict Branch -->
+        <rect x="466" y="116" width="174" height="62" rx="7" fill="#FDF2F1" stroke="#C93B32" stroke-width="1.2"/>
+        <text x="553" y="134" text-anchor="middle" font-size="8.5" font-weight="700" fill="#C93B32">HTTP 409 Conflict / 400 Invalid</text>
+        <text x="553" y="149" text-anchor="middle" font-size="7.3" fill="#1E1B3A">Date already locked or exceeds capacity</text>
+        <text x="553" y="163" text-anchor="middle" font-size="7.2" fill="#5C577A">Rollback locks · User picks alternate date</text>
+        <line x1="553" y1="76" x2="553" y2="114" stroke="#C93B32" stroke-width="1.3" stroke-dasharray="3 2" marker-end="url(#errArr)"/>
+        <text x="592" y="99" font-size="7.2" font-weight="600" fill="#C93B32">Conflict</text>
+
+        <!-- Post-Booking Lifecycle -->
+        <rect x="8" y="116" width="440" height="62" rx="7" fill="#FAF9FE" stroke="#C9BDF2" stroke-width="1.2"/>
+        <text x="18" y="133" font-size="8.4" font-weight="700" fill="#3B3486">Role-Protected Lifecycle &amp; Self-Service Endpoints</text>
+        <text x="18" y="149" font-size="7.3" fill="#1E1B3A">• User: <tspan font-family="Consolas, monospace" fill="#3B3486">GET /api/v1/bookings/mine</tspan> · <tspan font-family="Consolas, monospace" fill="#3B3486">PATCH /bookings/:ref/cancel</tspan> (releases lock)</text>
+        <text x="18" y="164" font-size="7.3" fill="#1E1B3A">• Staff: <tspan font-family="Consolas, monospace" fill="#3B3486">GET /admin/stats</tspan> · <tspan font-family="Consolas, monospace" fill="#3B3486">PATCH /admin/bookings/:ref/status</tspan> · <tspan font-family="Consolas, monospace" fill="#3B3486">GET /admin/users</tspan></text>
+      </svg>
+    </div>
+    <p class="figure-caption">Figure 3 — Versioned REST API request lifecycle highlighting server-side EGP price recomputation, atomic date locking (<code>$addToSet</code>), HTTP 409 conflict rollback, and RBAC-protected management endpoints.</p>
+  </div>
+
+  <div class="figure-card">
+    <div class="figure-title">Figure 4: End-to-End Use Case &amp; Role Activity Workflow (User, Provider &amp; Admin)</div>
+    <div class="diagram-box">
+      <svg viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Role Activity Workflow">
+        <defs>
+          <marker id="wfArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#3B3486"/>
+          </marker>
+        </defs>
+
+        <!-- Lane 1: USER -->
+        <rect x="6" y="8" width="748" height="64" rx="7" fill="#FAF9FE" stroke="#C9BDF2" stroke-width="1.1"/>
+        <rect x="6" y="8" width="84" height="64" rx="7" fill="#3B3486"/>
+        <text x="48" y="38" text-anchor="middle" font-size="9" font-weight="700" fill="#FFFFFF">USER</text>
+        <text x="48" y="51" text-anchor="middle" font-size="7.2" fill="#E6E1F0">Event Host</text>
+
+        <rect x="104" y="20" width="118" height="40" rx="5" fill="#FFFFFF" stroke="#3B3486"/>
+        <text x="163" y="37" text-anchor="middle" font-size="7.8" font-weight="700" fill="#1E1B3A">Step 1: Event Details</text>
+        <text x="163" y="49" text-anchor="middle" font-size="7" fill="#5C577A">Type · Date · Guests · Gov</text>
+
+        <rect x="238" y="20" width="114" height="40" rx="5" fill="#FFFFFF" stroke="#3B3486"/>
+        <text x="295" y="37" text-anchor="middle" font-size="7.8" font-weight="700" fill="#1E1B3A">Step 2: Package Tier</text>
+        <text x="295" y="49" text-anchor="middle" font-size="7" fill="#5C577A">Essential·Signature·Luxe</text>
+
+        <rect x="368" y="20" width="132" height="40" rx="5" fill="#FFFFFF" stroke="#3B3486"/>
+        <text x="434" y="37" text-anchor="middle" font-size="7.8" font-weight="700" fill="#1E1B3A">Step 3: Customize Items</text>
+        <text x="434" y="49" text-anchor="middle" font-size="7" fill="#5C577A">Gov Fallback · View Profile</text>
+
+        <rect x="516" y="20" width="114" height="40" rx="5" fill="#FFFFFF" stroke="#3B3486"/>
+        <text x="573" y="37" text-anchor="middle" font-size="7.8" font-weight="700" fill="#1E1B3A">Step 4: Review &amp; Book</text>
+        <text x="573" y="49" text-anchor="middle" font-size="7" fill="#5C577A">25% Deposit · Share Vote</text>
+
+        <rect x="646" y="20" width="98" height="40" rx="5" fill="#F1FAF4" stroke="#1B7F3A"/>
+        <text x="695" y="37" text-anchor="middle" font-size="7.8" font-weight="700" fill="#1B7F3A">My Bookings</text>
+        <text x="695" y="49" text-anchor="middle" font-size="7" fill="#5C577A">Track · Cancel · Rate</text>
+
+        <line x1="222" y1="40" x2="236" y2="40" stroke="#3B3486" stroke-width="1.2" marker-end="url(#wfArr)"/>
+        <line x1="352" y1="40" x2="366" y2="40" stroke="#3B3486" stroke-width="1.2" marker-end="url(#wfArr)"/>
+        <line x1="500" y1="40" x2="514" y2="40" stroke="#3B3486" stroke-width="1.2" marker-end="url(#wfArr)"/>
+        <line x1="630" y1="40" x2="644" y2="40" stroke="#3B3486" stroke-width="1.2" marker-end="url(#wfArr)"/>
+
+        <!-- Lane 2: PROVIDER -->
+        <rect x="6" y="80" width="748" height="62" rx="7" fill="#FFF8F6" stroke="#F5C6BD" stroke-width="1.1"/>
+        <rect x="6" y="80" width="84" height="62" rx="7" fill="#F2705F"/>
+        <text x="48" y="109" text-anchor="middle" font-size="9" font-weight="700" fill="#FFFFFF">PROVIDER</text>
+        <text x="48" y="122" text-anchor="middle" font-size="7.2" fill="#FFF3F0">Service Vendor</text>
+
+        <rect x="104" y="91" width="144" height="40" rx="5" fill="#FFFFFF" stroke="#F2705F"/>
+        <text x="176" y="108" text-anchor="middle" font-size="7.8" font-weight="700" fill="#1E1B3A">Account &amp; Financial KPIs</text>
+        <text x="176" y="120" text-anchor="middle" font-size="7" fill="#5C577A">Completed · Upcoming · Deposits</text>
+
+        <rect x="268" y="91" width="150" height="40" rx="5" fill="#FFFFFF" stroke="#F2705F"/>
+        <text x="343" y="108" text-anchor="middle" font-size="7.8" font-weight="700" fill="#1E1B3A">Incoming Orders Queue</text>
+        <text x="343" y="120" text-anchor="middle" font-size="7" fill="#5C577A">Accept · Complete · Decline</text>
+
+        <rect x="438" y="91" width="144" height="40" rx="5" fill="#FFFFFF" stroke="#F2705F"/>
+        <text x="510" y="108" text-anchor="middle" font-size="7.8" font-weight="700" fill="#1E1B3A">Listings &amp; Calendar</text>
+        <text x="510" y="120" text-anchor="middle" font-size="7" fill="#5C577A">Edit EGP Tiers &amp; Blocked Dates</text>
+
+        <rect x="602" y="91" width="142" height="40" rx="5" fill="#FFFFFF" stroke="#F2705F"/>
+        <text x="673" y="108" text-anchor="middle" font-size="7.8" font-weight="700" fill="#1E1B3A">Rating Distribution</text>
+        <text x="673" y="120" text-anchor="middle" font-size="7" fill="#5C577A">4.7★ Summary &amp; Feedback</text>
+
+        <line x1="248" y1="111" x2="266" y2="111" stroke="#3B3486" stroke-width="1.2" marker-end="url(#wfArr)"/>
+        <line x1="418" y1="111" x2="436" y2="111" stroke="#3B3486" stroke-width="1.2" marker-end="url(#wfArr)"/>
+        <line x1="582" y1="111" x2="600" y2="111" stroke="#3B3486" stroke-width="1.2" marker-end="url(#wfArr)"/>
+
+        <!-- Lane 3: ADMIN -->
+        <rect x="6" y="150" width="748" height="62" rx="7" fill="#F6F5FB" stroke="#C9BDF2" stroke-width="1.1"/>
+        <rect x="6" y="150" width="84" height="62" rx="7" fill="#1E1B3A"/>
+        <text x="48" y="179" text-anchor="middle" font-size="9" font-weight="700" fill="#FFFFFF">ADMIN</text>
+        <text x="48" y="192" text-anchor="middle" font-size="7.2" fill="#C9BDF2">Platform Ops</text>
+
+        <rect x="104" y="161" width="148" height="40" rx="5" fill="#FFFFFF" stroke="#1E1B3A"/>
+        <text x="178" y="178" text-anchor="middle" font-size="7.8" font-weight="700" fill="#1E1B3A">Platform KPIs (6 Cards)</text>
+        <text x="178" y="190" text-anchor="middle" font-size="7" fill="#5C577A">Users · Providers · Revenue</text>
+
+        <rect x="272" y="161" width="148" height="40" rx="5" fill="#FFFFFF" stroke="#1E1B3A"/>
+        <text x="346" y="178" text-anchor="middle" font-size="7.8" font-weight="700" fill="#1E1B3A">Interactive SVG Charts</text>
+        <text x="346" y="190" text-anchor="middle" font-size="7" fill="#5C577A">Event Bar &amp; Status Donut</text>
+
+        <rect x="440" y="161" width="144" height="40" rx="5" fill="#FFFFFF" stroke="#1E1B3A"/>
+        <text x="512" y="178" text-anchor="middle" font-size="7.8" font-weight="700" fill="#1E1B3A">Platform Users Directory</text>
+        <text x="512" y="190" text-anchor="middle" font-size="7" fill="#5C577A">RBAC Audit (Admin Only)</text>
+
+        <rect x="604" y="161" width="140" height="40" rx="5" fill="#FFFFFF" stroke="#1E1B3A"/>
+        <text x="674" y="178" text-anchor="middle" font-size="7.8" font-weight="700" fill="#1E1B3A">Feedback &amp; Data Audit</text>
+        <text x="674" y="190" text-anchor="middle" font-size="7" fill="#5C577A">Moderate Notes · Provenance</text>
+
+        <line x1="252" y1="181" x2="270" y2="181" stroke="#3B3486" stroke-width="1.2" marker-end="url(#wfArr)"/>
+        <line x1="420" y1="181" x2="438" y2="181" stroke="#3B3486" stroke-width="1.2" marker-end="url(#wfArr)"/>
+        <line x1="584" y1="181" x2="602" y2="181" stroke="#3B3486" stroke-width="1.2" marker-end="url(#wfArr)"/>
+      </svg>
+    </div>
+    <p class="figure-caption">Figure 4 — Swimlane activity workflow illustrating the 4-step sequential booking roadmap for <code>user</code> accounts, order &amp; earnings management for <code>provider</code> accounts, and platform oversight for <code>admin</code> accounts.</p>
+  </div>
+
+  <!-- ==================== UPDATED SCREENSHOTS ==================== -->
+  <h1 class="sec-h">10. Updated Application Screenshots</h1>
+  <p>
+    All screenshots below were freshly captured directly from the live FABLE v2.0 application running against the active verified dataset (<code>43</code> providers, <code>12</code> services, <code>10</code> preliminary reviews, and operational sample orders <code>FBL-100001</code>..<code>FBL-100004</code>).
+  </p>
+
+  <div class="figure-card">
+    <div class="figure-title">Figure 5: Public Marketing Landing Page — Clean Flat Header &amp; Hero Showcase (<code>/</code>)</div>
+    <div class="shot-frame">
+      <img src="screenshots_v2/01-landing-page.png" alt="FABLE Public Landing Page">
+    </div>
+    <p class="figure-caption">Figure 5 — Updated FABLE public landing page showing the clean flat header transition (no gradient banner), bilingual navigation bar, primary CTAs (<code>Start Your Story</code>, <code>Explore Services</code>), and interactive celebration phone showcase.</p>
+  </div>
+
+  <div class="figure-card">
+    <div class="figure-title">Figure 6: Landing Page — Dynamic "Our Stats" &amp; "Our Services" Constellation (<code>/</code>)</div>
+    <div class="shot-frame">
+      <img src="screenshots_v2/01b-landing-stats-services.png" alt="FABLE Our Stats and Our Services">
+    </div>
+    <p class="figure-caption">Figure 6 — "Our Stats" synced dynamically with live catalog numbers (<code>43</code> Verified Providers, <code>12</code> Creative Categories, <code>10</code> Customer Reviews, <code>4.6★</code> Average Rating) directly above the "Our Services" 12-icon showcase.</p>
+  </div>
+
+  <div class="figure-card">
+    <div class="figure-title">Figure 7: Centered Single-Card Authentication Screen (<code>/login</code>)</div>
+    <div class="shot-frame">
+      <img src="screenshots_v2/02-auth-card.png" alt="FABLE Centered Authentication Card">
+    </div>
+    <p class="figure-caption">Figure 7 — Redesigned authentication screen (<code>auth.html</code> / <code>auth.js</code>) using a clean, centered single-card layout without side imagery or exposed demo credentials, supporting Log In, Sign Up, and Forgot Password flows.</p>
+  </div>
+
+  <div class="figure-card">
+    <div class="figure-title">Figure 8: Authenticated User Dashboard &amp; Marketplace Discovery (<code>/marketplace#discover</code>)</div>
+    <div class="shot-frame">
+      <img src="screenshots_v2/03-user-dashboard.png" alt="FABLE User Dashboard">
+    </div>
+    <p class="figure-caption">Figure 8 — Authenticated <code>user</code> dashboard with top navigation (<code>Discover</code>, <code>All Services</code>, <code>Categories</code>, <code>Favorites</code>, <code>My Bookings</code>, <code>Profile</code>, <code>My event</code>), live event status strip, governorate filter, and event category cards.</p>
+  </div>
+
+  <div class="figure-card">
+    <div class="figure-title">Figure 9: Sequential 4-Step Event Booking Roadmap (<code>/marketplace#step-1</code>)</div>
+    <div class="shot-frame">
+      <img src="screenshots_v2/04-booking-roadmap.png" alt="FABLE Sequential Event Booking Roadmap">
+    </div>
+    <p class="figure-caption">Figure 9 — Guided 4-step sequential booking roadmap (<code>Step 1 Event Details</code> → <code>Step 2 Package Tier</code> → <code>Step 3 Package Items &amp; Customization</code> → <code>Step 4 Review &amp; Book</code>) with step locking and Live Event Summary sidebar.</p>
+  </div>
+
+  <div class="figure-card">
+    <div class="figure-title">Figure 10: Service Discovery &amp; Verified Provider Profile (<code>/marketplace#p-1001-wedding</code>)</div>
+    <div class="shot-frame">
+      <img src="screenshots_v2/05-provider-profile.png" alt="FABLE Verified Provider Profile">
+    </div>
+    <p class="figure-caption">Figure 10 — Verified OpenStreetMap-sourced provider profile opened via fixed <code>View Profile</code> navigation, displaying ADM2 district provenance (<code>Damietta · Dumyat Al-Gadida</code>), Google Maps link, photo gallery, and transparent EGP package tiers.</p>
+  </div>
+
+  <div class="figure-card">
+    <div class="figure-title">Figure 11: Enriched Provider Dashboard — Orders, Earnings/Balance &amp; Rating Summary (<code>/marketplace#dashboard</code>)</div>
+    <div class="shot-frame">
+      <img src="screenshots_v2/06-provider-dashboard.png" alt="FABLE Provider Dashboard">
+    </div>
+    <p class="figure-caption">Figure 11 — Role-isolated Provider Dashboard populated with operational sample orders (<code>FBL-100001</code>..<code>FBL-100004</code>), Financial &amp; Balance Summary (<code>EGP 156,000</code> Completed Earnings, <code>EGP 147,000</code> Confirmed Upcoming, <code>EGP 75,750</code> Deposits Collected), and <code>4.7★</code> Rating &amp; Reviews breakdown.</p>
+  </div>
+
+  <div class="figure-card">
+    <div class="figure-title">Figure 12: Admin Analytics Dashboard — Live KPIs, SVG Charts &amp; User Directory (<code>/marketplace#dashboard</code>)</div>
+    <div class="shot-frame">
+      <img src="screenshots_v2/07-admin-dashboard.png" alt="FABLE Admin Analytics Dashboard">
+    </div>
+    <p class="figure-caption">Figure 12 — Admin Statistics Dashboard displaying 6 real-time KPI cards (<code>3</code> Users, <code>43</code> Providers, <code>4</code> Bookings, <code>EGP 562,400</code> Revenue, <code>EGP 117,725</code> Deposits, <code>2</code> Feedback), SVG bar/donut charts, Platform Users Directory, and Recent Customer Feedback.</p>
+  </div>
+
+  <!-- ==================== CONCLUSION & FUTURE WORK ==================== -->
+  <h1 class="sec-h">11. Conclusion &amp; Future Work</h1>
+  <h2 class="sub-h">Conclusion</h2>
+  <p>
+    <strong>FABLE v2.0</strong> delivers a complete, production-ready, bilingual event-planning marketplace grounded in verifiable Egyptian Open Data (<code>OpenStreetMap</code> ODbL 1.0 and <code>geoBoundaries</code> EGY ADM1/ADM2 CC BY 3.0 IGO) and hardened full-stack engineering. By uniting provenance-audited datasets, a centered security-first authentication flow, a guided 4-step sequential booking roadmap with smart governorate fallback, atomic MongoDB date locking, enriched Provider and Admin dashboards, and automated <code>node:test</code> verification, FABLE provides a scalable foundation for modernizing event planning across Egypt's 27 governorates.
+  </p>
+
+  <h2 class="sub-h">Future Work</h2>
+  <ol>
+    <li><strong>Direct Partner Onboarding:</strong> Replace the remaining 23 <code>preliminary_benchmark</code> fixtures and 10 <code>preliminary_sample</code> reviews with signed partner submissions and verified post-booking customer reviews.</li>
+    <li><strong>Live Payment Gateway Integration:</strong> Connect Paymob and FawryPay Egypt webhooks for automated deposit settlement and instant digital receipts.</li>
+    <li><strong>Real-Time Messaging &amp; Notifications:</strong> Add WebSocket-based customer–provider chat and automated WhatsApp Business API / SMS booking reminders.</li>
+    <li><strong>AI Budget Optimizer:</strong> Recommend optimal multi-vendor packages tailored to a host's target EGP budget, governorate, and guest count.</li>
+    <li><strong>OAuth2 &amp; Short-Lived JWTs:</strong> Extend Bearer authentication with rotating HTTP-only refresh cookies and Google/Apple social sign-in.</li>
+  </ol>
+
+  <div class="callout">
+    <strong>Verification &amp; Backup Integrity:</strong> Previous capstone artifacts (<code>docs/REPORT.md</code>, <code>docs/FABLE_Team52_Report.pdf</code>, and <code>docs/screenshots/*</code>) remain preserved untouched. This Version 2.0 release is stored separately as <code>docs/REPORT_v2.md</code>, <code>docs/FABLE_Team52_Report_v2.html</code>, <code>docs/FABLE_Team52_Report_v2.pdf</code>, and <code>docs/screenshots_v2/*</code>.
+  </div>
+
+</div>
+</body>
+</html>

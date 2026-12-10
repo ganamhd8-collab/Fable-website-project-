@@ -1,0 +1,1219 @@
+{
+  "_note": "Contains real open-data/partner service providers plus clearly labeled preliminary benchmark fixtures (sourceType: 'preliminary_benchmark') for categories awaiting partner onboarding. Every entry includes provenance metadata (sourceType, sourceRef, collectedAt, consentOrLicense). When 'providers' is empty ([]) or USE_SYNTHETIC_SEED=1, catalog.js and seed.js fall back to the synthetic benchmark catalog.",
+  "_schema": {
+    "pid": "number (optional; auto-assigned sequentially if omitted; must be unique if provided)",
+    "serviceKey": "string (required; one of: venue, decor, catering, cakes, photo, video, makeup, hair, planner, dj, entertainment, supplies)",
+    "governorateKey": "string (required; one of: cairo, giza, alex, qalyubia, portsaid, suez, ismailia, fayoum, benisuef, minya, assiut, sohag, qena, luxor, aswan, redsea, newvalley, matrouh, northsinai, southsinai, dakahlia, damietta, sharqia, gharbia, monufia, beheira, kafr)",
+    "name": "string (required; verified business name)",
+    "district": "string (required; real district or neighborhood)",
+    "maps": "string (optional; Google Maps URL — generated from name/district/governorate if omitted)",
+    "rating": "number (optional; 1..5 — computed from reviews.real.json if omitted)",
+    "reviewCount": "number (optional; computed from reviews.real.json if omitted)",
+    "capacity": "number (optional; default 100)",
+    "packages": [
+      {
+        "label": "string (required; verified package name)",
+        "price": "number (required; verified price in EGP >= 0)"
+      }
+    ],
+    "blocked": [
+      "YYYY-MM-DD (optional unavailable dates)"
+    ],
+    "photos": [
+      "string (optional licensed/permitted image paths or URLs; defaults to service category photos)"
+    ],
+    "sourceType": "string (required; one of: partner_submission, osm_odbl, official_registry, direct_consent, preliminary_benchmark)",
+    "sourceRef": "string (required; verifiable reference such as partner onboarding ID, OpenStreetMap node/way/relation URL, or official registry ID)",
+    "collectedAt": "string (required; ISO 8601 date YYYY-MM-DD when the record was collected/verified)",
+    "consentOrLicense": "string (required; explicit license or consent record, e.g. 'ODbL-1.0 (OpenStreetMap contributors)' or 'Signed partner listing consent #...')"
+  },
+  "_example_template_do_not_use_as_live": {
+    "pid": 1000,
+    "serviceKey": "photo",
+    "governorateKey": "cairo",
+    "name": "REPLACE_WITH_REAL_PROVIDER_NAME",
+    "district": "Zamalek",
+    "maps": "https://www.google.com/maps/search/?api=1&query=Zamalek+Cairo+Egypt",
+    "capacity": 120,
+    "packages": [
+      {
+        "label": "3 hours",
+        "price": 9000
+      },
+      {
+        "label": "6 hours + album",
+        "price": 15300
+      }
+    ],
+    "blocked": [],
+    "photos": [
+      "/img/photo-1.jpg"
+    ],
+    "sourceType": "partner_submission",
+    "sourceRef": "onboarding-form:REPLACE_WITH_RECORD_ID",
+    "collectedAt": "2026-12-10",
+    "consentOrLicense": "Signed partner onboarding consent"
+  },
+  "providers": [
+    {
+      "pid": 1001,
+      "serviceKey": "catering",
+      "governorateKey": "damietta",
+      "name": "قاعة السرايا",
+      "district": "Dumyat Al-Gadida",
+      "maps": "https://www.google.com/maps/search/?api=1&query=%D9%82%D8%A7%D8%B9%D8%A9%20%D8%A7%D9%84%D8%B3%D8%B1%D8%A7%D9%8A%D8%A7%2C%20Dumyat%20Al-Gadida%2C%20Damietta%2C%20Egypt",
+      "capacity": 100,
+      "packages": [
+        {
+          "label": "Essential",
+          "price": 200
+        },
+        {
+          "label": "Signature",
+          "price": 300
+        },
+        {
+          "label": "Luxury",
+          "price": 500
+        }
+      ],
+      "blocked": [],
+      "photos": [
+        "/img/catering-2.jpg",
+        "/img/catering-3.jpg",
+        "/img/catering-4.jpg",
+        "/img/catering-1.jpg"
+      ],
+      "pricingNote": "Regional market-benchmarked starting tiers (catalog.js/govs.js) pending direct vendor onboarding.",
+      "sourceType": "osm_odbl",
+      "sourceRef": "https://www.openstreetmap.org/node/8909209517",
+      "collectedAt": "2026-12-10",
+      "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors); ADM2 district via geoBoundaries (CC BY 3.0 IGO); Regional market-benchmarked starting tiers (catalog.js/govs.js) pending direct vendor onboarding."
+    },
+    {
+      "pid": 1002,
+      "serviceKey": "venue",
+      "governorateKey": "cairo",
+      "name": "91 North Wedding Venue",
+      "district": "مدينة الشروق",
+      "maps": "https://www.google.com/maps/search/?api=1&query=91%20North%20Wedding%20Venue%2C%20%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%D8%A7%D9%84%D8%B4%D8%B1%D9%88%D9%82%2C%20Cairo%2C%20Egypt",
+      "capacity": 100,
+      "packages": [
+        {
+          "label": "Essential",
+          "price": 60000
+        },
+        {
+          "label": "Signature",
+          "price": 102000
+        },
+        {
+          "label": "Luxury",
+          "price": 156000
+        }
+      ],
+      "blocked": [],
+      "photos": [
+        "/img/venue-3.jpg",
+        "/img/venue-4.jpg",
+        "/img/venue-1.jpg",
+        "/img/venue-2.jpg"
+      ],
+      "pricingNote": "Regional market-benchmarked starting tiers (catalog.js/govs.js) pending direct vendor onboarding.",
+      "sourceType": "osm_odbl",
+      "sourceRef": "https://www.openstreetmap.org/node/12909108173",
+      "collectedAt": "2026-12-10",
+      "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors); Regional market-benchmarked starting tiers (catalog.js/govs.js) pending direct vendor onboarding."
+    },
+    {
+      "pid": 1003,
+      "serviceKey": "venue",
+      "governorateKey": "giza",
+      "name": "Swiss Club",
+      "district": "Al-Aguza",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Swiss%20Club%2C%20Al-Aguza%2C%20Giza%2C%20Egypt",
+      "capacity": 100,
+      "packages": [
+        {
+          "label": "Essential",
+          "price": 60000
+        },
+        {
+          "label": "Signature",
+          "price": 102000
+        },
+        {
+          "label": "Luxury",
+          "price": 156000
+        }
+      ],
+      "blocked": [],
+      "photos": [
+        "/img/venue-4.jpg",
+        "/img/venue-1.jpg",
+        "/img/venue-2.jpg",
+        "/img/venue-3.jpg"
+      ],
+      "pricingNote": "Regional market-benchmarked starting tiers (catalog.js/govs.js) pending direct vendor onboarding.",
+      "sourceType": "osm_odbl",
+      "sourceRef": "https://www.openstreetmap.org/node/840774493",
+      "collectedAt": "2026-12-10",
+      "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors); ADM2 district via geoBoundaries (CC BY 3.0 IGO); Regional market-benchmarked starting tiers (catalog.js/govs.js) pending direct vendor onboarding."
+    },
+    {
+      "pid": 1004,
+      "serviceKey": "venue",
+      "governorateKey": "ismailia",
+      "name": "eventsia",
+      "district": "alismaillia",
+      "maps": "https://www.google.com/maps/search/?api=1&query=eventsia%2C%20alismaillia%2C%20Ismailia%2C%20Egypt",
+      "capacity": 100,
+      "packages": [
+        {
+          "label": "Essential",
+          "price": 51000
+        },
+        {
+          "label": "Signature",
+          "price": 86700
+        },
+        {
+          "label": "Luxury",
+          "price": 132600
+        }
+      ],
+      "blocked": [],
+      "photos": [
+        "/img/venue-1.jpg",
+        "/img/venue-2.jpg",
+        "/img/venue-3.jpg",
+        "/img/venue-4.jpg"
+      ],
+      "pricingNote": "Regional market-benchmarked starting tiers (catalog.js/govs.js) pending direct vendor onboarding.",
+      "sourceType": "osm_odbl",
+      "sourceRef": "https://www.openstreetmap.org/node/5923216493",
+      "collectedAt": "2026-12-10",
+      "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors); Regional market-benchmarked starting tiers (catalog.js/govs.js) pending direct vendor onboarding."
+    },
+    {
+      "pid": 1005,
+      "serviceKey": "venue",
+      "governorateKey": "aswan",
+      "name": "Al Mouhandiseen Hall",
+      "district": "Kum Umbu",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Al%20Mouhandiseen%20Hall%2C%20Kum%20Umbu%2C%20Aswan%2C%20Egypt",
+      "capacity": 100,
+      "packages": [
+        {
+          "label": "Essential",
+          "price": 42000
+        },
+        {
+          "label": "Signature",
+          "price": 71400
+        },
+        {
+          "label": "Luxury",
+          "price": 109200
+        }
+      ],
+      "blocked": [],
+      "photos": [
+        "/img/venue-2.jpg",
+        "/img/venue-3.jpg",
+        "/img/venue-4.jpg",
+        "/img/venue-1.jpg"
+      ],
+      "pricingNote": "Regional market-benchmarked starting tiers (catalog.js/govs.js) pending direct vendor onboarding.",
+      "sourceType": "osm_odbl",
+      "sourceRef": "https://www.openstreetmap.org/way/1192145969",
+      "collectedAt": "2026-12-10",
+      "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors); ADM2 district via geoBoundaries (CC BY 3.0 IGO); Regional market-benchmarked starting tiers (catalog.js/govs.js) pending direct vendor onboarding."
+    },
+    {
+      "pid": 1006,
+      "serviceKey": "venue",
+      "governorateKey": "alex",
+      "name": "Al Yasmine",
+      "district": "Karmuz",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Al%20Yasmine%2C%20Karmuz%2C%20Alexandria%2C%20Egypt",
+      "capacity": 100,
+      "packages": [
+        {
+          "label": "Essential",
+          "price": 57000
+        },
+        {
+          "label": "Signature",
+          "price": 96900
+        },
+        {
+          "label": "Luxury",
+          "price": 148200
+        }
+      ],
+      "blocked": [],
+      "photos": [
+        "/img/venue-3.jpg",
+        "/img/venue-4.jpg",
+        "/img/venue-1.jpg",
+        "/img/venue-2.jpg"
+      ],
+      "pricingNote": "Regional market-benchmarked starting tiers (catalog.js/govs.js) pending direct vendor onboarding.",
+      "sourceType": "osm_odbl",
+      "sourceRef": "https://www.openstreetmap.org/node/14111573971",
+      "collectedAt": "2026-12-10",
+      "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors); ADM2 district via geoBoundaries (CC BY 3.0 IGO); Regional market-benchmarked starting tiers (catalog.js/govs.js) pending direct vendor onboarding."
+    },
+    {
+      "pid": 1007,
+      "serviceKey": "venue",
+      "governorateKey": "damietta",
+      "name": "El-Nade Banquet Hall",
+      "district": "Kafr Sad",
+      "maps": "https://www.google.com/maps/search/?api=1&query=El-Nade%20Banquet%20Hall%2C%20Kafr%20Sad%2C%20Damietta%2C%20Egypt",
+      "capacity": 100,
+      "packages": [
+        {
+          "label": "Essential",
+          "price": 51000
+        },
+        {
+          "label": "Signature",
+          "price": 86700
+        },
+        {
+          "label": "Luxury",
+          "price": 132600
+        }
+      ],
+      "blocked": [],
+      "photos": [
+        "/img/venue-4.jpg",
+        "/img/venue-1.jpg",
+        "/img/venue-2.jpg",
+        "/img/venue-3.jpg"
+      ],
+      "pricingNote": "Regional market-benchmarked starting tiers (catalog.js/govs.js) pending direct vendor onboarding.",
+      "sourceType": "osm_odbl",
+      "sourceRef": "https://www.openstreetmap.org/node/8994069741",
+      "collectedAt": "2026-12-10",
+      "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors); ADM2 district via geoBoundaries (CC BY 3.0 IGO); Regional market-benchmarked starting tiers (catalog.js/govs.js) pending direct vendor onboarding."
+    },
+    {
+      "pid": 1008,
+      "serviceKey": "decor",
+      "governorateKey": "cairo",
+      "name": "Lotus Flowers",
+      "district": "مدينة نصر",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Lotus%20Flowers%2C%20%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%D9%86%D8%B5%D8%B1%2C%20Cairo%2C%20Egypt",
+      "capacity": 100,
+      "packages": [
+        {
+          "label": "Essential",
+          "price": 15000
+        },
+        {
+          "label": "Signature",
+          "price": 25500
+        },
+        {
+          "label": "Luxury",
+          "price": 39000
+        }
+      ],
+      "blocked": [],
+      "photos": [
+        "/img/decor-1.jpg",
+        "/img/decor-2.jpg",
+        "/img/decor-3.jpg",
+        "/img/decor-4.jpg"
+      ],
+      "pricingNote": "Regional market-benchmarked starting tiers (catalog.js/govs.js) pending direct vendor onboarding.",
+      "sourceType": "osm_odbl",
+      "sourceRef": "https://www.openstreetmap.org/node/1376032574",
+      "collectedAt": "2026-12-10",
+      "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors); Regional market-benchmarked starting tiers (catalog.js/govs.js) pending direct vendor onboarding."
+    },
+    {
+      "pid": 1009,
+      "serviceKey": "decor",
+      "governorateKey": "giza",
+      "name": "La Florista",
+      "district": "القاهرة",
+      "maps": "https://www.google.com/maps/search/?api=1&query=La%20Florista%2C%20%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9%2C%20Giza%2C%20Egypt",
+      "capacity": 100,
+      "packages": [
+        {
+          "label": "Essential",
+          "price": 15000
+        },
+        {
+          "label": "Signature",
+          "price": 25500
+        },
+        {
+          "label": "Luxury",
+          "price": 39000
+        }
+      ],
+      "blocked": [],
+      "photos": [
+        "/img/decor-2.jpg",
+        "/img/decor-3.jpg",
+        "/img/decor-4.jpg",
+        "/img/decor-1.jpg"
+      ],
+      "pricingNote": "Regional market-benchmarked starting tiers (catalog.js/govs.js) pending direct vendor onboarding.",
+      "sourceType": "osm_odbl",
+      "sourceRef": "https://www.openstreetmap.org/node/5188655826",
+      "collectedAt": "2026-12-10",
+      "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors); Regional market-benchmarked starting tiers (catalog.js/govs.js) pending direct vendor onboarding."
+    },
+    {
+      "pid": 1010,
+      "serviceKey": "decor",
+      "governorateKey": "cairo",
+      "name": "Nour flowers زهور نور",
+      "district": "Cairo",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Nour%20flowers%20%D8%B2%D9%87%D9%88%D8%B1%20%D9%86%D9%88%D8%B1%2C%20Cairo%2C%20Cairo%2C%20Egypt",
+      "capacity": 100,
+      "packages": [
+        {
+          "label": "Essential",
+          "price": 15000
+        },
+        {
+          "label": "Signature",
+          "price": 25500
+        },
+        {
+          "label": "Luxury",
+          "price": 39000
+        }
+      ],
+      "blocked": [],
+      "photos": [
+        "/img/decor-3.jpg",
+        "/img/decor-4.jpg",
+        "/img/decor-1.jpg",
+        "/img/decor-2.jpg"
+      ],
+      "pricingNote": "Regional market-benchmarked starting tiers (catalog.js/govs.js) pending direct vendor onboarding.",
+      "sourceType": "osm_odbl",
+      "sourceRef": "https://www.openstreetmap.org/node/14190686992",
+      "collectedAt": "2026-12-10",
+      "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors); Regional market-benchmarked starting tiers (catalog.js/govs.js) pending direct vendor onboarding."
+    },
+    {
+      "pid": 1011,
+      "serviceKey": "decor",
+      "governorateKey": "cairo",
+      "name": "Beauty Flower",
+      "district": "Basatin",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Beauty%20Flower%2C%20Basatin%2C%20Cairo%2C%20Egypt",
+      "capacity": 100,
+      "packages": [
+        {
+          "label": "Essential",
+          "price": 15000
+        },
+        {
+          "label": "Signature",
+          "price": 25500
+        },
+        {
+          "label": "Luxury",
+          "price": 39000
+        }
+      ],
+      "blocked": [],
+      "photos": [
+        "/img/decor-4.jpg",
+        "/img/decor-1.jpg",
+        "/img/decor-2.jpg",
+        "/img/decor-3.jpg"
+      ],
+      "pricingNote": "Regional market-benchmarked starting tiers (catalog.js/govs.js) pending direct vendor onboarding.",
+      "sourceType": "osm_odbl",
+      "sourceRef": "https://www.openstreetmap.org/node/2864798671",
+      "collectedAt": "2026-12-10",
+      "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors); ADM2 district via geoBoundaries (CC BY 3.0 IGO); Regional market-benchmarked starting tiers (catalog.js/govs.js) pending direct vendor onboarding."
+    },
+    {
+      "pid": 1012,
+      "serviceKey": "decor",
+      "governorateKey": "giza",
+      "name": "Cheers",
+      "district": "DuqqI",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Cheers%2C%20DuqqI%2C%20Giza%2C%20Egypt",
+      "capacity": 100,
+      "packages": [
+        {
+          "label": "Essential",
+          "price": 15000
+        },
+        {
+          "label": "Signature",
+          "price": 25500
+        },
+        {
+          "label": "Luxury",
+          "price": 39000
+        }
+      ],
+      "blocked": [],
+      "photos": [
+        "/img/decor-1.jpg",
+        "/img/decor-2.jpg",
+        "/img/decor-3.jpg",
+        "/img/decor-4.jpg"
+      ],
+      "pricingNote": "Regional market-benchmarked starting tiers (catalog.js/govs.js) pending direct vendor onboarding.",
+      "sourceType": "osm_odbl",
+      "sourceRef": "https://www.openstreetmap.org/node/2111382419",
+      "collectedAt": "2026-12-10",
+      "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors); ADM2 district via geoBoundaries (CC BY 3.0 IGO); Regional market-benchmarked starting tiers (catalog.js/govs.js) pending direct vendor onboarding."
+    },
+    {
+      "pid": 1013,
+      "serviceKey": "cakes",
+      "governorateKey": "cairo",
+      "name": "La Poire",
+      "district": "Cairo",
+      "maps": "https://www.google.com/maps/search/?api=1&query=La%20Poire%2C%20Cairo%2C%20Cairo%2C%20Egypt",
+      "capacity": 100,
+      "packages": [
+        {
+          "label": "Essential",
+          "price": 3500
+        },
+        {
+          "label": "Signature",
+          "price": 6000
+        },
+        {
+          "label": "Luxury",
+          "price": 9100
+        }
+      ],
+      "blocked": [],
+      "photos": [
+        "/img/cakes-2.jpg",
+        "/img/cakes-3.jpg",
+        "/img/cakes-4.jpg",
+        "/img/cakes-1.jpg"
+      ],
+      "pricingNote": "Regional market-benchmarked starting tiers (catalog.js/govs.js) pending direct vendor onboarding.",
+      "sourceType": "osm_odbl",
+      "sourceRef": "https://www.openstreetmap.org/node/13133079411",
+      "collectedAt": "2026-12-10",
+      "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors); Regional market-benchmarked starting tiers (catalog.js/govs.js) pending direct vendor onboarding."
+    },
+    {
+      "pid": 1014,
+      "serviceKey": "cakes",
+      "governorateKey": "giza",
+      "name": "My Chocolate",
+      "district": "كفر نصار",
+      "maps": "https://www.google.com/maps/search/?api=1&query=My%20Chocolate%2C%20%D9%83%D9%81%D8%B1%20%D9%86%D8%B5%D8%A7%D8%B1%2C%20Giza%2C%20Egypt",
+      "capacity": 100,
+      "packages": [
+        {
+          "label": "Essential",
+          "price": 3500
+        },
+        {
+          "label": "Signature",
+          "price": 6000
+        },
+        {
+          "label": "Luxury",
+          "price": 9100
+        }
+      ],
+      "blocked": [],
+      "photos": [
+        "/img/cakes-3.jpg",
+        "/img/cakes-4.jpg",
+        "/img/cakes-1.jpg",
+        "/img/cakes-2.jpg"
+      ],
+      "pricingNote": "Regional market-benchmarked starting tiers (catalog.js/govs.js) pending direct vendor onboarding.",
+      "sourceType": "osm_odbl",
+      "sourceRef": "https://www.openstreetmap.org/node/6485764569",
+      "collectedAt": "2026-12-10",
+      "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors); Regional market-benchmarked starting tiers (catalog.js/govs.js) pending direct vendor onboarding."
+    },
+    {
+      "pid": 1015,
+      "serviceKey": "cakes",
+      "governorateKey": "alex",
+      "name": "Saad Zaghloul",
+      "district": "Al Attarin",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Saad%20Zaghloul%2C%20Al%20Attarin%2C%20Alexandria%2C%20Egypt",
+      "capacity": 100,
+      "packages": [
+        {
+          "label": "Essential",
+          "price": 3300
+        },
+        {
+          "label": "Signature",
+          "price": 5700
+        },
+        {
+          "label": "Luxury",
+          "price": 8600
+        }
+      ],
+      "blocked": [],
+      "photos": [
+        "/img/cakes-4.jpg",
+        "/img/cakes-1.jpg",
+        "/img/cakes-2.jpg",
+        "/img/cakes-3.jpg"
+      ],
+      "pricingNote": "Regional market-benchmarked starting tiers (catalog.js/govs.js) pending direct vendor onboarding.",
+      "sourceType": "osm_odbl",
+      "sourceRef": "https://www.openstreetmap.org/node/9629067154",
+      "collectedAt": "2026-12-10",
+      "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors); ADM2 district via geoBoundaries (CC BY 3.0 IGO); Regional market-benchmarked starting tiers (catalog.js/govs.js) pending direct vendor onboarding."
+    },
+    {
+      "pid": 1016,
+      "serviceKey": "cakes",
+      "governorateKey": "cairo",
+      "name": "Groppi",
+      "district": "Cairo",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Groppi%2C%20Cairo%2C%20Cairo%2C%20Egypt",
+      "capacity": 100,
+      "packages": [
+        {
+          "label": "Essential",
+          "price": 3500
+        },
+        {
+          "label": "Signature",
+          "price": 6000
+        },
+        {
+          "label": "Luxury",
+          "price": 9100
+        }
+      ],
+      "blocked": [],
+      "photos": [
+        "/img/cakes-1.jpg",
+        "/img/cakes-2.jpg",
+        "/img/cakes-3.jpg",
+        "/img/cakes-4.jpg"
+      ],
+      "pricingNote": "Regional market-benchmarked starting tiers (catalog.js/govs.js) pending direct vendor onboarding.",
+      "sourceType": "osm_odbl",
+      "sourceRef": "https://www.openstreetmap.org/node/1262216226",
+      "collectedAt": "2026-12-10",
+      "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors); Regional market-benchmarked starting tiers (catalog.js/govs.js) pending direct vendor onboarding."
+    },
+    {
+      "pid": 1017,
+      "serviceKey": "hair",
+      "governorateKey": "cairo",
+      "name": "Hamada Salon",
+      "district": "شارع 6",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Hamada%20Salon%2C%20%D8%B4%D8%A7%D8%B1%D8%B9%206%2C%20Cairo%2C%20Egypt",
+      "capacity": 100,
+      "packages": [
+        {
+          "label": "Essential",
+          "price": 1500
+        },
+        {
+          "label": "Signature",
+          "price": 2600
+        },
+        {
+          "label": "Luxury",
+          "price": 3900
+        }
+      ],
+      "blocked": [],
+      "photos": [
+        "/img/hair-2.jpg",
+        "/img/hair-3.jpg",
+        "/img/hair-4.jpg",
+        "/img/hair-1.jpg"
+      ],
+      "pricingNote": "Regional market-benchmarked starting tiers (catalog.js/govs.js) pending direct vendor onboarding.",
+      "sourceType": "osm_odbl",
+      "sourceRef": "https://www.openstreetmap.org/node/11257108017",
+      "collectedAt": "2026-12-10",
+      "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors); Regional market-benchmarked starting tiers (catalog.js/govs.js) pending direct vendor onboarding."
+    },
+    {
+      "pid": 1018,
+      "serviceKey": "hair",
+      "governorateKey": "qalyubia",
+      "name": "Barber Shop",
+      "district": "شارع عباس العقاد",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Barber%20Shop%2C%20%D8%B4%D8%A7%D8%B1%D8%B9%20%D8%B9%D8%A8%D8%A7%D8%B3%20%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%AF%2C%20Qalyubia%2C%20Egypt",
+      "capacity": 100,
+      "packages": [
+        {
+          "label": "Essential",
+          "price": 1300
+        },
+        {
+          "label": "Signature",
+          "price": 2200
+        },
+        {
+          "label": "Luxury",
+          "price": 3300
+        }
+      ],
+      "blocked": [],
+      "photos": [
+        "/img/hair-3.jpg",
+        "/img/hair-4.jpg",
+        "/img/hair-1.jpg",
+        "/img/hair-2.jpg"
+      ],
+      "pricingNote": "Regional market-benchmarked starting tiers (catalog.js/govs.js) pending direct vendor onboarding.",
+      "sourceType": "osm_odbl",
+      "sourceRef": "https://www.openstreetmap.org/node/8476146520",
+      "collectedAt": "2026-12-10",
+      "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors); Regional market-benchmarked starting tiers (catalog.js/govs.js) pending direct vendor onboarding."
+    },
+    {
+      "pid": 1019,
+      "serviceKey": "hair",
+      "governorateKey": "giza",
+      "name": "Al Mashaheer Hairdresser for Men",
+      "district": "Imbaba",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Al%20Mashaheer%20Hairdresser%20for%20Men%2C%20Imbaba%2C%20Giza%2C%20Egypt",
+      "capacity": 100,
+      "packages": [
+        {
+          "label": "Essential",
+          "price": 1500
+        },
+        {
+          "label": "Signature",
+          "price": 2600
+        },
+        {
+          "label": "Luxury",
+          "price": 3900
+        }
+      ],
+      "blocked": [],
+      "photos": [
+        "/img/hair-4.jpg",
+        "/img/hair-1.jpg",
+        "/img/hair-2.jpg",
+        "/img/hair-3.jpg"
+      ],
+      "pricingNote": "Regional market-benchmarked starting tiers (catalog.js/govs.js) pending direct vendor onboarding.",
+      "sourceType": "osm_odbl",
+      "sourceRef": "https://www.openstreetmap.org/node/9077775284",
+      "collectedAt": "2026-12-10",
+      "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors); ADM2 district via geoBoundaries (CC BY 3.0 IGO); Regional market-benchmarked starting tiers (catalog.js/govs.js) pending direct vendor onboarding."
+    },
+    {
+      "pid": 1020,
+      "serviceKey": "hair",
+      "governorateKey": "cairo",
+      "name": "الراوي | ElRawy",
+      "district": "البساتين",
+      "maps": "https://www.google.com/maps/search/?api=1&query=%D8%A7%D9%84%D8%B1%D8%A7%D9%88%D9%8A%20%7C%20ElRawy%2C%20%D8%A7%D9%84%D8%A8%D8%B3%D8%A7%D8%AA%D9%8A%D9%86%2C%20Cairo%2C%20Egypt",
+      "capacity": 100,
+      "packages": [
+        {
+          "label": "Essential",
+          "price": 1500
+        },
+        {
+          "label": "Signature",
+          "price": 2600
+        },
+        {
+          "label": "Luxury",
+          "price": 3900
+        }
+      ],
+      "blocked": [],
+      "photos": [
+        "/img/hair-1.jpg",
+        "/img/hair-2.jpg",
+        "/img/hair-3.jpg",
+        "/img/hair-4.jpg"
+      ],
+      "pricingNote": "Regional market-benchmarked starting tiers (catalog.js/govs.js) pending direct vendor onboarding.",
+      "sourceType": "osm_odbl",
+      "sourceRef": "https://www.openstreetmap.org/node/6620815598",
+      "collectedAt": "2026-12-10",
+      "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors); Regional market-benchmarked starting tiers (catalog.js/govs.js) pending direct vendor onboarding."
+    },
+    {
+      "pid": 1021,
+      "serviceKey": "catering",
+      "governorateKey": "cairo",
+      "name": "Nile Table Catering (Benchmark)",
+      "district": "Maadi",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Maadi%2C%20Cairo%2C%20Egypt",
+      "capacity": 300,
+      "packages": [
+        { "label": "Buffet", "price": 220 },
+        { "label": "Plated 3-course", "price": 370 },
+        { "label": "Live stations", "price": 570 }
+      ],
+      "blocked": [],
+      "photos": ["/img/catering-1.jpg", "/img/catering-2.jpg", "/img/catering-3.jpg", "/img/catering-4.jpg"],
+      "sourceType": "preliminary_benchmark",
+      "sourceRef": "preliminary-benchmark:catering-01",
+      "collectedAt": "2026-12-10",
+      "consentOrLicense": "preliminary_demo_fixture_pending_partner_onboarding"
+    },
+    {
+      "pid": 1022,
+      "serviceKey": "catering",
+      "governorateKey": "alex",
+      "name": "Mediterranean Feast Catering (Benchmark)",
+      "district": "Smouha",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Smouha%2C%20Alexandria%2C%20Egypt",
+      "capacity": 250,
+      "packages": [
+        { "label": "Buffet", "price": 210 },
+        { "label": "Plated 3-course", "price": 350 },
+        { "label": "Live stations", "price": 540 }
+      ],
+      "blocked": [],
+      "photos": ["/img/catering-3.jpg", "/img/catering-4.jpg", "/img/catering-1.jpg", "/img/catering-2.jpg"],
+      "sourceType": "preliminary_benchmark",
+      "sourceRef": "preliminary-benchmark:catering-02",
+      "collectedAt": "2026-12-10",
+      "consentOrLicense": "preliminary_demo_fixture_pending_partner_onboarding"
+    },
+    {
+      "pid": 1023,
+      "serviceKey": "photo",
+      "governorateKey": "cairo",
+      "name": "Golden Hour Studio Cairo (Benchmark)",
+      "district": "Zamalek",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Zamalek%2C%20Cairo%2C%20Egypt",
+      "capacity": 100,
+      "packages": [
+        { "label": "3 hours", "price": 9000 },
+        { "label": "6 hours + album", "price": 15300 },
+        { "label": "Full day + film", "price": 23400 }
+      ],
+      "blocked": [],
+      "photos": ["/img/photo-1.jpg", "/img/photo-2.jpg", "/img/photo-3.jpg", "/img/photo-4.jpg"],
+      "sourceType": "preliminary_benchmark",
+      "sourceRef": "preliminary-benchmark:photo-01",
+      "collectedAt": "2026-12-10",
+      "consentOrLicense": "preliminary_demo_fixture_pending_partner_onboarding"
+    },
+    {
+      "pid": 1024,
+      "serviceKey": "photo",
+      "governorateKey": "giza",
+      "name": "Frame Story Giza (Benchmark)",
+      "district": "Sheikh Zayed",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Sheikh%20Zayed%2C%20Giza%2C%20Egypt",
+      "capacity": 100,
+      "packages": [
+        { "label": "3 hours", "price": 9000 },
+        { "label": "6 hours + album", "price": 15300 },
+        { "label": "Full day + film", "price": 23400 }
+      ],
+      "blocked": [],
+      "photos": ["/img/photo-2.jpg", "/img/photo-3.jpg", "/img/photo-4.jpg", "/img/photo-1.jpg"],
+      "sourceType": "preliminary_benchmark",
+      "sourceRef": "preliminary-benchmark:photo-02",
+      "collectedAt": "2026-12-10",
+      "consentOrLicense": "preliminary_demo_fixture_pending_partner_onboarding"
+    },
+    {
+      "pid": 1025,
+      "serviceKey": "photo",
+      "governorateKey": "alex",
+      "name": "Corniche Lens Photography (Benchmark)",
+      "district": "Stanley",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Stanley%2C%20Alexandria%2C%20Egypt",
+      "capacity": 100,
+      "packages": [
+        { "label": "3 hours", "price": 8600 },
+        { "label": "6 hours + album", "price": 14500 },
+        { "label": "Full day + film", "price": 22200 }
+      ],
+      "blocked": [],
+      "photos": ["/img/photo-3.jpg", "/img/photo-4.jpg", "/img/photo-1.jpg", "/img/photo-2.jpg"],
+      "sourceType": "preliminary_benchmark",
+      "sourceRef": "preliminary-benchmark:photo-03",
+      "collectedAt": "2026-12-10",
+      "consentOrLicense": "preliminary_demo_fixture_pending_partner_onboarding"
+    },
+    {
+      "pid": 1026,
+      "serviceKey": "video",
+      "governorateKey": "cairo",
+      "name": "Reel Cairo Films (Benchmark)",
+      "district": "New Cairo",
+      "maps": "https://www.google.com/maps/search/?api=1&query=New%20Cairo%2C%20Cairo%2C%20Egypt",
+      "capacity": 100,
+      "packages": [
+        { "label": "Highlight reel", "price": 14000 },
+        { "label": "Full coverage", "price": 23800 },
+        { "label": "Cinematic + drone", "price": 36400 }
+      ],
+      "blocked": [],
+      "photos": ["/img/video-1.jpg", "/img/video-2.jpg", "/img/video-3.jpg", "/img/video-4.jpg"],
+      "sourceType": "preliminary_benchmark",
+      "sourceRef": "preliminary-benchmark:video-01",
+      "collectedAt": "2026-12-10",
+      "consentOrLicense": "preliminary_demo_fixture_pending_partner_onboarding"
+    },
+    {
+      "pid": 1027,
+      "serviceKey": "video",
+      "governorateKey": "giza",
+      "name": "Motion House Videography (Benchmark)",
+      "district": "Dokki",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Dokki%2C%20Giza%2C%20Egypt",
+      "capacity": 100,
+      "packages": [
+        { "label": "Highlight reel", "price": 14000 },
+        { "label": "Full coverage", "price": 23800 },
+        { "label": "Cinematic + drone", "price": 36400 }
+      ],
+      "blocked": [],
+      "photos": ["/img/video-2.jpg", "/img/video-3.jpg", "/img/video-4.jpg", "/img/video-1.jpg"],
+      "sourceType": "preliminary_benchmark",
+      "sourceRef": "preliminary-benchmark:video-02",
+      "collectedAt": "2026-12-10",
+      "consentOrLicense": "preliminary_demo_fixture_pending_partner_onboarding"
+    },
+    {
+      "pid": 1028,
+      "serviceKey": "video",
+      "governorateKey": "alex",
+      "name": "Alexandria Cinema Studio (Benchmark)",
+      "district": "Gleem",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Gleem%2C%20Alexandria%2C%20Egypt",
+      "capacity": 100,
+      "packages": [
+        { "label": "Highlight reel", "price": 13300 },
+        { "label": "Full coverage", "price": 22600 },
+        { "label": "Cinematic + drone", "price": 34600 }
+      ],
+      "blocked": [],
+      "photos": ["/img/video-3.jpg", "/img/video-4.jpg", "/img/video-1.jpg", "/img/video-2.jpg"],
+      "sourceType": "preliminary_benchmark",
+      "sourceRef": "preliminary-benchmark:video-03",
+      "collectedAt": "2026-12-10",
+      "consentOrLicense": "preliminary_demo_fixture_pending_partner_onboarding"
+    },
+    {
+      "pid": 1029,
+      "serviceKey": "makeup",
+      "governorateKey": "cairo",
+      "name": "Atelier Nour Makeup (Benchmark)",
+      "district": "Heliopolis",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Heliopolis%2C%20Cairo%2C%20Egypt",
+      "capacity": 100,
+      "packages": [
+        { "label": "Soft glam", "price": 2500 },
+        { "label": "Full glam + hair", "price": 4300 },
+        { "label": "Group of 4", "price": 6500 }
+      ],
+      "blocked": [],
+      "photos": ["/img/makeup-1.jpg", "/img/makeup-2.jpg", "/img/makeup-3.jpg", "/img/makeup-4.jpg"],
+      "sourceType": "preliminary_benchmark",
+      "sourceRef": "preliminary-benchmark:makeup-01",
+      "collectedAt": "2026-12-10",
+      "consentOrLicense": "preliminary_demo_fixture_pending_partner_onboarding"
+    },
+    {
+      "pid": 1030,
+      "serviceKey": "makeup",
+      "governorateKey": "giza",
+      "name": "Studio Jouri Beauty (Benchmark)",
+      "district": "Mohandessin",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Mohandessin%2C%20Giza%2C%20Egypt",
+      "capacity": 100,
+      "packages": [
+        { "label": "Soft glam", "price": 2500 },
+        { "label": "Full glam + hair", "price": 4300 },
+        { "label": "Group of 4", "price": 6500 }
+      ],
+      "blocked": [],
+      "photos": ["/img/makeup-2.jpg", "/img/makeup-3.jpg", "/img/makeup-4.jpg", "/img/makeup-1.jpg"],
+      "sourceType": "preliminary_benchmark",
+      "sourceRef": "preliminary-benchmark:makeup-02",
+      "collectedAt": "2026-12-10",
+      "consentOrLicense": "preliminary_demo_fixture_pending_partner_onboarding"
+    },
+    {
+      "pid": 1031,
+      "serviceKey": "makeup",
+      "governorateKey": "alex",
+      "name": "Glow Studio Alexandria (Benchmark)",
+      "district": "Kafr Abdo",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Kafr%20Abdo%2C%20Alexandria%2C%20Egypt",
+      "capacity": 100,
+      "packages": [
+        { "label": "Soft glam", "price": 2400 },
+        { "label": "Full glam + hair", "price": 4000 },
+        { "label": "Group of 4", "price": 6200 }
+      ],
+      "blocked": [],
+      "photos": ["/img/makeup-3.jpg", "/img/makeup-4.jpg", "/img/makeup-1.jpg", "/img/makeup-2.jpg"],
+      "sourceType": "preliminary_benchmark",
+      "sourceRef": "preliminary-benchmark:makeup-03",
+      "collectedAt": "2026-12-10",
+      "consentOrLicense": "preliminary_demo_fixture_pending_partner_onboarding"
+    },
+    {
+      "pid": 1032,
+      "serviceKey": "planner",
+      "governorateKey": "cairo",
+      "name": "Aura Event Planning (Benchmark)",
+      "district": "New Cairo",
+      "maps": "https://www.google.com/maps/search/?api=1&query=New%20Cairo%2C%20Cairo%2C%20Egypt",
+      "capacity": 100,
+      "packages": [
+        { "label": "Day-of coordination", "price": 25000 },
+        { "label": "Partial planning", "price": 42500 },
+        { "label": "Full planning", "price": 65000 }
+      ],
+      "blocked": [],
+      "photos": ["/img/planner-1.jpg", "/img/planner-2.jpg", "/img/planner-3.jpg", "/img/planner-4.jpg"],
+      "sourceType": "preliminary_benchmark",
+      "sourceRef": "preliminary-benchmark:planner-01",
+      "collectedAt": "2026-12-10",
+      "consentOrLicense": "preliminary_demo_fixture_pending_partner_onboarding"
+    },
+    {
+      "pid": 1033,
+      "serviceKey": "planner",
+      "governorateKey": "giza",
+      "name": "Moments Co. Planners (Benchmark)",
+      "district": "Sheikh Zayed",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Sheikh%20Zayed%2C%20Giza%2C%20Egypt",
+      "capacity": 100,
+      "packages": [
+        { "label": "Day-of coordination", "price": 25000 },
+        { "label": "Partial planning", "price": 42500 },
+        { "label": "Full planning", "price": 65000 }
+      ],
+      "blocked": [],
+      "photos": ["/img/planner-2.jpg", "/img/planner-3.jpg", "/img/planner-4.jpg", "/img/planner-1.jpg"],
+      "sourceType": "preliminary_benchmark",
+      "sourceRef": "preliminary-benchmark:planner-02",
+      "collectedAt": "2026-12-10",
+      "consentOrLicense": "preliminary_demo_fixture_pending_partner_onboarding"
+    },
+    {
+      "pid": 1034,
+      "serviceKey": "planner",
+      "governorateKey": "alex",
+      "name": "Alexandria Event House (Benchmark)",
+      "district": "San Stefano",
+      "maps": "https://www.google.com/maps/search/?api=1&query=San%20Stefano%2C%20Alexandria%2C%20Egypt",
+      "capacity": 100,
+      "packages": [
+        { "label": "Day-of coordination", "price": 23800 },
+        { "label": "Partial planning", "price": 40400 },
+        { "label": "Full planning", "price": 61800 }
+      ],
+      "blocked": [],
+      "photos": ["/img/planner-3.jpg", "/img/planner-4.jpg", "/img/planner-1.jpg", "/img/planner-2.jpg"],
+      "sourceType": "preliminary_benchmark",
+      "sourceRef": "preliminary-benchmark:planner-03",
+      "collectedAt": "2026-12-10",
+      "consentOrLicense": "preliminary_demo_fixture_pending_partner_onboarding"
+    },
+    {
+      "pid": 1035,
+      "serviceKey": "dj",
+      "governorateKey": "cairo",
+      "name": "Cairo Night Sound DJs (Benchmark)",
+      "district": "Maadi",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Maadi%2C%20Cairo%2C%20Egypt",
+      "capacity": 100,
+      "packages": [
+        { "label": "3 hours", "price": 9000 },
+        { "label": "5 hours + lights", "price": 15300 },
+        { "label": "Live band + DJ", "price": 23400 }
+      ],
+      "blocked": [],
+      "photos": ["/img/dj-1.jpg", "/img/dj-2.jpg", "/img/dj-3.jpg", "/img/dj-4.jpg"],
+      "sourceType": "preliminary_benchmark",
+      "sourceRef": "preliminary-benchmark:dj-01",
+      "collectedAt": "2026-12-10",
+      "consentOrLicense": "preliminary_demo_fixture_pending_partner_onboarding"
+    },
+    {
+      "pid": 1036,
+      "serviceKey": "dj",
+      "governorateKey": "giza",
+      "name": "Nile Beats & Lighting (Benchmark)",
+      "district": "6th of October",
+      "maps": "https://www.google.com/maps/search/?api=1&query=6th%20of%20October%2C%20Giza%2C%20Egypt",
+      "capacity": 100,
+      "packages": [
+        { "label": "3 hours", "price": 9000 },
+        { "label": "5 hours + lights", "price": 15300 },
+        { "label": "Live band + DJ", "price": 23400 }
+      ],
+      "blocked": [],
+      "photos": ["/img/dj-2.jpg", "/img/dj-3.jpg", "/img/dj-4.jpg", "/img/dj-1.jpg"],
+      "sourceType": "preliminary_benchmark",
+      "sourceRef": "preliminary-benchmark:dj-02",
+      "collectedAt": "2026-12-10",
+      "consentOrLicense": "preliminary_demo_fixture_pending_partner_onboarding"
+    },
+    {
+      "pid": 1037,
+      "serviceKey": "dj",
+      "governorateKey": "alex",
+      "name": "Alexandria Rhythm Collective (Benchmark)",
+      "district": "Sidi Gaber",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Sidi%20Gaber%2C%20Alexandria%2C%20Egypt",
+      "capacity": 100,
+      "packages": [
+        { "label": "3 hours", "price": 8600 },
+        { "label": "5 hours + lights", "price": 14500 },
+        { "label": "Live band + DJ", "price": 22200 }
+      ],
+      "blocked": [],
+      "photos": ["/img/dj-3.jpg", "/img/dj-4.jpg", "/img/dj-1.jpg", "/img/dj-2.jpg"],
+      "sourceType": "preliminary_benchmark",
+      "sourceRef": "preliminary-benchmark:dj-03",
+      "collectedAt": "2026-12-10",
+      "consentOrLicense": "preliminary_demo_fixture_pending_partner_onboarding"
+    },
+    {
+      "pid": 1038,
+      "serviceKey": "entertainment",
+      "governorateKey": "cairo",
+      "name": "Show Time Cairo (Benchmark)",
+      "district": "Nasr City",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Nasr%20City%2C%20Cairo%2C%20Egypt",
+      "capacity": 100,
+      "packages": [
+        { "label": "Kids animator", "price": 4000 },
+        { "label": "Show + games", "price": 6800 },
+        { "label": "Full team", "price": 10400 }
+      ],
+      "blocked": [],
+      "photos": ["/img/entertainment-1.jpg", "/img/entertainment-2.jpg", "/img/entertainment-3.jpg", "/img/entertainment-4.jpg"],
+      "sourceType": "preliminary_benchmark",
+      "sourceRef": "preliminary-benchmark:entertainment-01",
+      "collectedAt": "2026-12-10",
+      "consentOrLicense": "preliminary_demo_fixture_pending_partner_onboarding"
+    },
+    {
+      "pid": 1039,
+      "serviceKey": "entertainment",
+      "governorateKey": "giza",
+      "name": "Fun Factory Giza (Benchmark)",
+      "district": "Haram",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Haram%2C%20Giza%2C%20Egypt",
+      "capacity": 100,
+      "packages": [
+        { "label": "Kids animator", "price": 4000 },
+        { "label": "Show + games", "price": 6800 },
+        { "label": "Full team", "price": 10400 }
+      ],
+      "blocked": [],
+      "photos": ["/img/entertainment-2.jpg", "/img/entertainment-3.jpg", "/img/entertainment-4.jpg", "/img/entertainment-1.jpg"],
+      "sourceType": "preliminary_benchmark",
+      "sourceRef": "preliminary-benchmark:entertainment-02",
+      "collectedAt": "2026-12-10",
+      "consentOrLicense": "preliminary_demo_fixture_pending_partner_onboarding"
+    },
+    {
+      "pid": 1040,
+      "serviceKey": "entertainment",
+      "governorateKey": "alex",
+      "name": "Happy Days Alexandria (Benchmark)",
+      "district": "Miami",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Miami%2C%20Alexandria%2C%20Egypt",
+      "capacity": 100,
+      "packages": [
+        { "label": "Kids animator", "price": 3800 },
+        { "label": "Show + games", "price": 6500 },
+        { "label": "Full team", "price": 9900 }
+      ],
+      "blocked": [],
+      "photos": ["/img/entertainment-3.jpg", "/img/entertainment-4.jpg", "/img/entertainment-1.jpg", "/img/entertainment-2.jpg"],
+      "sourceType": "preliminary_benchmark",
+      "sourceRef": "preliminary-benchmark:entertainment-03",
+      "collectedAt": "2026-12-10",
+      "consentOrLicense": "preliminary_demo_fixture_pending_partner_onboarding"
+    },
+    {
+      "pid": 1041,
+      "serviceKey": "supplies",
+      "governorateKey": "cairo",
+      "name": "Confetti Corner Cairo (Benchmark)",
+      "district": "Heliopolis",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Heliopolis%2C%20Cairo%2C%20Egypt",
+      "capacity": 100,
+      "packages": [
+        { "label": "Starter kit", "price": 1500 },
+        { "label": "Themed set", "price": 2600 },
+        { "label": "Complete pack", "price": 3900 }
+      ],
+      "blocked": [],
+      "photos": ["/img/supplies-1.jpg", "/img/supplies-2.jpg", "/img/supplies-3.jpg", "/img/supplies-4.jpg"],
+      "sourceType": "preliminary_benchmark",
+      "sourceRef": "preliminary-benchmark:supplies-01",
+      "collectedAt": "2026-12-10",
+      "consentOrLicense": "preliminary_demo_fixture_pending_partner_onboarding"
+    },
+    {
+      "pid": 1042,
+      "serviceKey": "supplies",
+      "governorateKey": "giza",
+      "name": "Balloon Bazaar Giza (Benchmark)",
+      "district": "Dokki",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Dokki%2C%20Giza%2C%20Egypt",
+      "capacity": 100,
+      "packages": [
+        { "label": "Starter kit", "price": 1500 },
+        { "label": "Themed set", "price": 2600 },
+        { "label": "Complete pack", "price": 3900 }
+      ],
+      "blocked": [],
+      "photos": ["/img/supplies-2.jpg", "/img/supplies-3.jpg", "/img/supplies-4.jpg", "/img/supplies-1.jpg"],
+      "sourceType": "preliminary_benchmark",
+      "sourceRef": "preliminary-benchmark:supplies-02",
+      "collectedAt": "2026-12-10",
+      "consentOrLicense": "preliminary_demo_fixture_pending_partner_onboarding"
+    },
+    {
+      "pid": 1043,
+      "serviceKey": "supplies",
+      "governorateKey": "alex",
+      "name": "Party Box Alexandria (Benchmark)",
+      "district": "Roushdy",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Roushdy%2C%20Alexandria%2C%20Egypt",
+      "capacity": 100,
+      "packages": [
+        { "label": "Starter kit", "price": 1400 },
+        { "label": "Themed set", "price": 2400 },
+        { "label": "Complete pack", "price": 3700 }
+      ],
+      "blocked": [],
+      "photos": ["/img/supplies-3.jpg", "/img/supplies-4.jpg", "/img/supplies-1.jpg", "/img/supplies-2.jpg"],
+      "sourceType": "preliminary_benchmark",
+      "sourceRef": "preliminary-benchmark:supplies-03",
+      "collectedAt": "2026-12-10",
+      "consentOrLicense": "preliminary_demo_fixture_pending_partner_onboarding"
+    }
+  ]
+}

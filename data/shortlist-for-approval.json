@@ -1,0 +1,834 @@
+{
+  "_instructions": "REVIEW SHORTLIST — Top 20 clearest real open-data candidates across categories and governorates. No prices or reviews have been fabricated. To promote an entry into data/providers.real.json: (1) confirm the business details & consent, (2) fill verified EGP package labels and numeric prices in packages[], (3) optionally set capacity/photos, and (4) run `npm run audit-data` before `npm run seed`.",
+  "_generatedAt": "2026-12-10T05:30:12.936Z",
+  "_license": "POI records © OpenStreetMap contributors (ODbL 1.0); ADM1 boundaries via geoBoundaries (ODbL 1.0); ADM2 district enrichment via geoBoundaries (CC BY 3.0 IGO).",
+  "summary": {
+    "totalShortlisted": 20,
+    "approvedCount": 0,
+    "pendingPricingCount": 20,
+    "byService": {
+      "catering": 1,
+      "venue": 6,
+      "decor": 5,
+      "cakes": 4,
+      "hair": 4
+    },
+    "byGovernorate": {
+      "damietta": 2,
+      "cairo": 8,
+      "giza": 5,
+      "ismailia": 1,
+      "aswan": 1,
+      "alex": 2,
+      "qalyubia": 1
+    }
+  },
+  "shortlist": [
+    {
+      "shortlistRank": 1,
+      "candidateId": "osm:node/8909209517",
+      "approvalStatus": "pending_pricing_and_consent",
+      "serviceKey": "catering",
+      "governorateKey": "damietta",
+      "district": "Dumyat Al-Gadida",
+      "districtSource": "geoboundaries_adm2",
+      "name": "قاعة السرايا",
+      "nameAr": null,
+      "maps": "https://www.google.com/maps/search/?api=1&query=%D9%82%D8%A7%D8%B9%D8%A9%20%D8%A7%D9%84%D8%B3%D8%B1%D8%A7%D9%8A%D8%A7%2C%20Dumyat%20Al-Gadida%2C%20Damietta%2C%20Egypt",
+      "osmUrl": "https://www.openstreetmap.org/node/8909209517",
+      "coordinates": {
+        "lat": 31.437236,
+        "lon": 31.666226
+      },
+      "website": null,
+      "openingHours": null,
+      "osmTags": {
+        "craft": "caterer"
+      },
+      "capacity": null,
+      "packages": [
+        {
+          "label": "",
+          "price": null
+        }
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/8909209517",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors); ADM2 district via geoBoundaries (CC BY 3.0 IGO)"
+      },
+      "missingBeforePromotion": [
+        "packages (fill verified EGP package label and numeric price)",
+        "direct partner/listing confirmation"
+      ]
+    },
+    {
+      "shortlistRank": 2,
+      "candidateId": "osm:node/12909108173",
+      "approvalStatus": "pending_pricing_and_consent",
+      "serviceKey": "venue",
+      "governorateKey": "cairo",
+      "district": "مدينة الشروق",
+      "districtSource": "osm_addr",
+      "name": "91 North Wedding Venue",
+      "nameAr": "91 نورث للأفراح",
+      "maps": "https://www.google.com/maps/search/?api=1&query=91%20North%20Wedding%20Venue%2C%20%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%D8%A7%D9%84%D8%B4%D8%B1%D9%88%D9%82%2C%20Cairo%2C%20Egypt",
+      "osmUrl": "https://www.openstreetmap.org/node/12909108173",
+      "coordinates": {
+        "lat": 30.108299,
+        "lon": 31.584412
+      },
+      "website": "https://www.instagram.com/91northevents/",
+      "openingHours": null,
+      "osmTags": {
+        "amenity": "events_venue",
+        "website": "https://www.instagram.com/91northevents/",
+        "addr:city": "مدينة الشروق",
+        "addr:street": "الطريق الدائري الأوسطى"
+      },
+      "capacity": null,
+      "packages": [
+        {
+          "label": "",
+          "price": null
+        }
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/12909108173",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "missingBeforePromotion": [
+        "packages (fill verified EGP package label and numeric price)",
+        "direct partner/listing confirmation"
+      ]
+    },
+    {
+      "shortlistRank": 3,
+      "candidateId": "osm:node/840774493",
+      "approvalStatus": "pending_pricing_and_consent",
+      "serviceKey": "venue",
+      "governorateKey": "giza",
+      "district": "Al-Aguza",
+      "districtSource": "geoboundaries_adm2",
+      "name": "Swiss Club",
+      "nameAr": null,
+      "maps": "https://www.google.com/maps/search/?api=1&query=Swiss%20Club%2C%20Al-Aguza%2C%20Giza%2C%20Egypt",
+      "osmUrl": "https://www.openstreetmap.org/node/840774493",
+      "coordinates": {
+        "lat": 30.069297,
+        "lon": 31.21095
+      },
+      "website": "https://swissclubcairo.com/",
+      "openingHours": null,
+      "osmTags": {
+        "amenity": "events_venue",
+        "website": "https://swissclubcairo.com/"
+      },
+      "capacity": null,
+      "packages": [
+        {
+          "label": "",
+          "price": null
+        }
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/840774493",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors); ADM2 district via geoBoundaries (CC BY 3.0 IGO)"
+      },
+      "missingBeforePromotion": [
+        "packages (fill verified EGP package label and numeric price)",
+        "direct partner/listing confirmation"
+      ]
+    },
+    {
+      "shortlistRank": 4,
+      "candidateId": "osm:node/5923216493",
+      "approvalStatus": "pending_pricing_and_consent",
+      "serviceKey": "venue",
+      "governorateKey": "ismailia",
+      "district": "alismaillia",
+      "districtSource": "osm_addr",
+      "name": "eventsia",
+      "nameAr": null,
+      "maps": "https://www.google.com/maps/search/?api=1&query=eventsia%2C%20alismaillia%2C%20Ismailia%2C%20Egypt",
+      "osmUrl": "https://www.openstreetmap.org/node/5923216493",
+      "coordinates": {
+        "lat": 30.592782,
+        "lon": 32.278019
+      },
+      "website": null,
+      "openingHours": null,
+      "osmTags": {
+        "amenity": "events_venue",
+        "addr:city": "alismaillia",
+        "addr:street": "ismaillia"
+      },
+      "capacity": null,
+      "packages": [
+        {
+          "label": "",
+          "price": null
+        }
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/5923216493",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "missingBeforePromotion": [
+        "packages (fill verified EGP package label and numeric price)",
+        "direct partner/listing confirmation"
+      ]
+    },
+    {
+      "shortlistRank": 5,
+      "candidateId": "osm:way/1192145969",
+      "approvalStatus": "pending_pricing_and_consent",
+      "serviceKey": "venue",
+      "governorateKey": "aswan",
+      "district": "Kum Umbu",
+      "districtSource": "geoboundaries_adm2",
+      "name": "Al Mouhandiseen Hall",
+      "nameAr": "قاعه المهندسين",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Al%20Mouhandiseen%20Hall%2C%20Kum%20Umbu%2C%20Aswan%2C%20Egypt",
+      "osmUrl": "https://www.openstreetmap.org/way/1192145969",
+      "coordinates": {
+        "lat": 24.469833,
+        "lon": 32.937222
+      },
+      "website": null,
+      "openingHours": null,
+      "osmTags": {
+        "amenity": "events_venue"
+      },
+      "capacity": null,
+      "packages": [
+        {
+          "label": "",
+          "price": null
+        }
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/way/1192145969",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors); ADM2 district via geoBoundaries (CC BY 3.0 IGO)"
+      },
+      "missingBeforePromotion": [
+        "packages (fill verified EGP package label and numeric price)",
+        "direct partner/listing confirmation"
+      ]
+    },
+    {
+      "shortlistRank": 6,
+      "candidateId": "osm:node/14111573971",
+      "approvalStatus": "pending_pricing_and_consent",
+      "serviceKey": "venue",
+      "governorateKey": "alex",
+      "district": "Karmuz",
+      "districtSource": "geoboundaries_adm2",
+      "name": "Al Yasmine",
+      "nameAr": "قاعة مناسبات الياسمين",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Al%20Yasmine%2C%20Karmuz%2C%20Alexandria%2C%20Egypt",
+      "osmUrl": "https://www.openstreetmap.org/node/14111573971",
+      "coordinates": {
+        "lat": 31.176784,
+        "lon": 29.903225
+      },
+      "website": null,
+      "openingHours": null,
+      "osmTags": {
+        "amenity": "events_venue"
+      },
+      "capacity": null,
+      "packages": [
+        {
+          "label": "",
+          "price": null
+        }
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/14111573971",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors); ADM2 district via geoBoundaries (CC BY 3.0 IGO)"
+      },
+      "missingBeforePromotion": [
+        "packages (fill verified EGP package label and numeric price)",
+        "direct partner/listing confirmation"
+      ]
+    },
+    {
+      "shortlistRank": 7,
+      "candidateId": "osm:node/8994069741",
+      "approvalStatus": "pending_pricing_and_consent",
+      "serviceKey": "venue",
+      "governorateKey": "damietta",
+      "district": "Kafr Sad",
+      "districtSource": "geoboundaries_adm2",
+      "name": "El-Nade Banquet Hall",
+      "nameAr": "قاعة الندي للحفلات",
+      "maps": "https://www.google.com/maps/search/?api=1&query=El-Nade%20Banquet%20Hall%2C%20Kafr%20Sad%2C%20Damietta%2C%20Egypt",
+      "osmUrl": "https://www.openstreetmap.org/node/8994069741",
+      "coordinates": {
+        "lat": 31.348733,
+        "lon": 31.713452
+      },
+      "website": null,
+      "openingHours": null,
+      "osmTags": {
+        "amenity": "events_venue"
+      },
+      "capacity": null,
+      "packages": [
+        {
+          "label": "",
+          "price": null
+        }
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/8994069741",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors); ADM2 district via geoBoundaries (CC BY 3.0 IGO)"
+      },
+      "missingBeforePromotion": [
+        "packages (fill verified EGP package label and numeric price)",
+        "direct partner/listing confirmation"
+      ]
+    },
+    {
+      "shortlistRank": 8,
+      "candidateId": "osm:node/1376032574",
+      "approvalStatus": "pending_pricing_and_consent",
+      "serviceKey": "decor",
+      "governorateKey": "cairo",
+      "district": "مدينة نصر",
+      "districtSource": "osm_addr",
+      "name": "Lotus Flowers",
+      "nameAr": "زهور اللوتس",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Lotus%20Flowers%2C%20%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%D9%86%D8%B5%D8%B1%2C%20Cairo%2C%20Egypt",
+      "osmUrl": "https://www.openstreetmap.org/node/1376032574",
+      "coordinates": {
+        "lat": 30.067522,
+        "lon": 31.323846
+      },
+      "website": null,
+      "openingHours": null,
+      "osmTags": {
+        "shop": "florist",
+        "addr:city": "مدينة نصر",
+        "addr:street": "طريق النصر"
+      },
+      "capacity": null,
+      "packages": [
+        {
+          "label": "",
+          "price": null
+        }
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/1376032574",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "missingBeforePromotion": [
+        "packages (fill verified EGP package label and numeric price)",
+        "direct partner/listing confirmation"
+      ]
+    },
+    {
+      "shortlistRank": 9,
+      "candidateId": "osm:node/5188655826",
+      "approvalStatus": "pending_pricing_and_consent",
+      "serviceKey": "decor",
+      "governorateKey": "giza",
+      "district": "القاهرة",
+      "districtSource": "osm_addr",
+      "name": "La Florista",
+      "nameAr": null,
+      "maps": "https://www.google.com/maps/search/?api=1&query=La%20Florista%2C%20%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9%2C%20Giza%2C%20Egypt",
+      "osmUrl": "https://www.openstreetmap.org/node/5188655826",
+      "coordinates": {
+        "lat": 30.065685,
+        "lon": 31.215485
+      },
+      "website": null,
+      "openingHours": null,
+      "osmTags": {
+        "shop": "florist",
+        "addr:city": "القاهرة"
+      },
+      "capacity": null,
+      "packages": [
+        {
+          "label": "",
+          "price": null
+        }
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/5188655826",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "missingBeforePromotion": [
+        "packages (fill verified EGP package label and numeric price)",
+        "direct partner/listing confirmation"
+      ]
+    },
+    {
+      "shortlistRank": 10,
+      "candidateId": "osm:node/14190686992",
+      "approvalStatus": "pending_pricing_and_consent",
+      "serviceKey": "decor",
+      "governorateKey": "cairo",
+      "district": "Cairo",
+      "districtSource": "osm_addr",
+      "name": "Nour flowers زهور نور",
+      "nameAr": null,
+      "maps": "https://www.google.com/maps/search/?api=1&query=Nour%20flowers%20%D8%B2%D9%87%D9%88%D8%B1%20%D9%86%D9%88%D8%B1%2C%20Cairo%2C%20Cairo%2C%20Egypt",
+      "osmUrl": "https://www.openstreetmap.org/node/14190686992",
+      "coordinates": {
+        "lat": 29.979028,
+        "lon": 31.323586
+      },
+      "website": null,
+      "openingHours": "Mo-Su 08:00-24:00,00:00-02:00",
+      "osmTags": {
+        "shop": "florist",
+        "opening_hours": "Mo-Su 08:00-24:00,00:00-02:00",
+        "addr:city": "Cairo",
+        "addr:street": "محور حسب الله الكفراوى"
+      },
+      "capacity": null,
+      "packages": [
+        {
+          "label": "",
+          "price": null
+        }
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/14190686992",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "missingBeforePromotion": [
+        "packages (fill verified EGP package label and numeric price)",
+        "direct partner/listing confirmation"
+      ]
+    },
+    {
+      "shortlistRank": 11,
+      "candidateId": "osm:node/2864798671",
+      "approvalStatus": "pending_pricing_and_consent",
+      "serviceKey": "decor",
+      "governorateKey": "cairo",
+      "district": "Basatin",
+      "districtSource": "geoboundaries_adm2",
+      "name": "Beauty Flower",
+      "nameAr": "بيوتى فلاور",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Beauty%20Flower%2C%20Basatin%2C%20Cairo%2C%20Egypt",
+      "osmUrl": "https://www.openstreetmap.org/node/2864798671",
+      "coordinates": {
+        "lat": 29.97397,
+        "lon": 31.276789
+      },
+      "website": null,
+      "openingHours": null,
+      "osmTags": {
+        "shop": "florist"
+      },
+      "capacity": null,
+      "packages": [
+        {
+          "label": "",
+          "price": null
+        }
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/2864798671",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors); ADM2 district via geoBoundaries (CC BY 3.0 IGO)"
+      },
+      "missingBeforePromotion": [
+        "packages (fill verified EGP package label and numeric price)",
+        "direct partner/listing confirmation"
+      ]
+    },
+    {
+      "shortlistRank": 12,
+      "candidateId": "osm:node/2111382419",
+      "approvalStatus": "pending_pricing_and_consent",
+      "serviceKey": "decor",
+      "governorateKey": "giza",
+      "district": "DuqqI",
+      "districtSource": "geoboundaries_adm2",
+      "name": "Cheers",
+      "nameAr": "تشيرز",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Cheers%2C%20DuqqI%2C%20Giza%2C%20Egypt",
+      "osmUrl": "https://www.openstreetmap.org/node/2111382419",
+      "coordinates": {
+        "lat": 30.039642,
+        "lon": 31.203237
+      },
+      "website": null,
+      "openingHours": null,
+      "osmTags": {
+        "shop": "florist"
+      },
+      "capacity": null,
+      "packages": [
+        {
+          "label": "",
+          "price": null
+        }
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/2111382419",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors); ADM2 district via geoBoundaries (CC BY 3.0 IGO)"
+      },
+      "missingBeforePromotion": [
+        "packages (fill verified EGP package label and numeric price)",
+        "direct partner/listing confirmation"
+      ]
+    },
+    {
+      "shortlistRank": 13,
+      "candidateId": "osm:node/13133079411",
+      "approvalStatus": "pending_pricing_and_consent",
+      "serviceKey": "cakes",
+      "governorateKey": "cairo",
+      "district": "Cairo",
+      "districtSource": "osm_addr",
+      "name": "La Poire",
+      "nameAr": "لابوار",
+      "maps": "https://www.google.com/maps/search/?api=1&query=La%20Poire%2C%20Cairo%2C%20Cairo%2C%20Egypt",
+      "osmUrl": "https://www.openstreetmap.org/node/13133079411",
+      "coordinates": {
+        "lat": 29.962169,
+        "lon": 31.278523
+      },
+      "website": "https://www.lapoire.online/",
+      "openingHours": null,
+      "osmTags": {
+        "shop": "pastry",
+        "website": "https://www.lapoire.online/",
+        "addr:city": "Cairo",
+        "addr:street": "شارع 233"
+      },
+      "capacity": null,
+      "packages": [
+        {
+          "label": "",
+          "price": null
+        }
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/13133079411",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "missingBeforePromotion": [
+        "packages (fill verified EGP package label and numeric price)",
+        "direct partner/listing confirmation"
+      ]
+    },
+    {
+      "shortlistRank": 14,
+      "candidateId": "osm:node/6485764569",
+      "approvalStatus": "pending_pricing_and_consent",
+      "serviceKey": "cakes",
+      "governorateKey": "giza",
+      "district": "كفر نصار",
+      "districtSource": "osm_addr",
+      "name": "My Chocolate",
+      "nameAr": null,
+      "maps": "https://www.google.com/maps/search/?api=1&query=My%20Chocolate%2C%20%D9%83%D9%81%D8%B1%20%D9%86%D8%B5%D8%A7%D8%B1%2C%20Giza%2C%20Egypt",
+      "osmUrl": "https://www.openstreetmap.org/node/6485764569",
+      "coordinates": {
+        "lat": 29.982979,
+        "lon": 31.108515
+      },
+      "website": null,
+      "openingHours": "10:00-22:00",
+      "osmTags": {
+        "shop": "pastry",
+        "opening_hours": "10:00-22:00",
+        "addr:district": "كفر نصار",
+        "addr:street": "شارع 3"
+      },
+      "capacity": null,
+      "packages": [
+        {
+          "label": "",
+          "price": null
+        }
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/6485764569",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "missingBeforePromotion": [
+        "packages (fill verified EGP package label and numeric price)",
+        "direct partner/listing confirmation"
+      ]
+    },
+    {
+      "shortlistRank": 15,
+      "candidateId": "osm:node/9629067154",
+      "approvalStatus": "pending_pricing_and_consent",
+      "serviceKey": "cakes",
+      "governorateKey": "alex",
+      "district": "Al Attarin",
+      "districtSource": "geoboundaries_adm2",
+      "name": "Saad Zaghloul",
+      "nameAr": "سعد زغلول",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Saad%20Zaghloul%2C%20Al%20Attarin%2C%20Alexandria%2C%20Egypt",
+      "osmUrl": "https://www.openstreetmap.org/node/9629067154",
+      "coordinates": {
+        "lat": 31.19837,
+        "lon": 29.898239
+      },
+      "website": null,
+      "openingHours": "24/7",
+      "osmTags": {
+        "shop": "bakery",
+        "opening_hours": "24/7"
+      },
+      "capacity": null,
+      "packages": [
+        {
+          "label": "",
+          "price": null
+        }
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/9629067154",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors); ADM2 district via geoBoundaries (CC BY 3.0 IGO)"
+      },
+      "missingBeforePromotion": [
+        "packages (fill verified EGP package label and numeric price)",
+        "direct partner/listing confirmation"
+      ]
+    },
+    {
+      "shortlistRank": 16,
+      "candidateId": "osm:node/1262216226",
+      "approvalStatus": "pending_pricing_and_consent",
+      "serviceKey": "cakes",
+      "governorateKey": "cairo",
+      "district": "Cairo",
+      "districtSource": "osm_addr",
+      "name": "Groppi",
+      "nameAr": "جروبي",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Groppi%2C%20Cairo%2C%20Cairo%2C%20Egypt",
+      "osmUrl": "https://www.openstreetmap.org/node/1262216226",
+      "coordinates": {
+        "lat": 30.047602,
+        "lon": 31.238069
+      },
+      "website": null,
+      "openingHours": "Mo-Su 07:00-01:00",
+      "osmTags": {
+        "amenity": "cafe",
+        "shop": "bakery",
+        "opening_hours": "Mo-Su 07:00-01:00",
+        "addr:city": "Cairo"
+      },
+      "capacity": null,
+      "packages": [
+        {
+          "label": "",
+          "price": null
+        }
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/1262216226",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "missingBeforePromotion": [
+        "packages (fill verified EGP package label and numeric price)",
+        "direct partner/listing confirmation"
+      ]
+    },
+    {
+      "shortlistRank": 17,
+      "candidateId": "osm:node/11257108017",
+      "approvalStatus": "pending_pricing_and_consent",
+      "serviceKey": "hair",
+      "governorateKey": "cairo",
+      "district": "شارع 6",
+      "districtSource": "osm_addr",
+      "name": "Hamada Salon",
+      "nameAr": "صالون حمادة",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Hamada%20Salon%2C%20%D8%B4%D8%A7%D8%B1%D8%B9%206%2C%20Cairo%2C%20Egypt",
+      "osmUrl": "https://www.openstreetmap.org/node/11257108017",
+      "coordinates": {
+        "lat": 29.957079,
+        "lon": 31.258581
+      },
+      "website": null,
+      "openingHours": null,
+      "osmTags": {
+        "shop": "hairdresser",
+        "addr:street": "شارع 6"
+      },
+      "capacity": null,
+      "packages": [
+        {
+          "label": "",
+          "price": null
+        }
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/11257108017",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "missingBeforePromotion": [
+        "packages (fill verified EGP package label and numeric price)",
+        "direct partner/listing confirmation"
+      ]
+    },
+    {
+      "shortlistRank": 18,
+      "candidateId": "osm:node/8476146520",
+      "approvalStatus": "pending_pricing_and_consent",
+      "serviceKey": "hair",
+      "governorateKey": "qalyubia",
+      "district": "شارع عباس العقاد",
+      "districtSource": "osm_addr",
+      "name": "Barber Shop",
+      "nameAr": null,
+      "maps": "https://www.google.com/maps/search/?api=1&query=Barber%20Shop%2C%20%D8%B4%D8%A7%D8%B1%D8%B9%20%D8%B9%D8%A8%D8%A7%D8%B3%20%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%AF%2C%20Qalyubia%2C%20Egypt",
+      "osmUrl": "https://www.openstreetmap.org/node/8476146520",
+      "coordinates": {
+        "lat": 30.216309,
+        "lon": 31.451081
+      },
+      "website": null,
+      "openingHours": null,
+      "osmTags": {
+        "shop": "hairdresser",
+        "addr:street": "شارع عباس العقاد"
+      },
+      "capacity": null,
+      "packages": [
+        {
+          "label": "",
+          "price": null
+        }
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/8476146520",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "missingBeforePromotion": [
+        "packages (fill verified EGP package label and numeric price)",
+        "direct partner/listing confirmation"
+      ]
+    },
+    {
+      "shortlistRank": 19,
+      "candidateId": "osm:node/9077775284",
+      "approvalStatus": "pending_pricing_and_consent",
+      "serviceKey": "hair",
+      "governorateKey": "giza",
+      "district": "Imbaba",
+      "districtSource": "geoboundaries_adm2",
+      "name": "Al Mashaheer Hairdresser for Men",
+      "nameAr": "كوافير المشاهير للرجال",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Al%20Mashaheer%20Hairdresser%20for%20Men%2C%20Imbaba%2C%20Giza%2C%20Egypt",
+      "osmUrl": "https://www.openstreetmap.org/node/9077775284",
+      "coordinates": {
+        "lat": 30.081698,
+        "lon": 31.193745
+      },
+      "website": null,
+      "openingHours": null,
+      "osmTags": {
+        "shop": "hairdresser"
+      },
+      "capacity": null,
+      "packages": [
+        {
+          "label": "",
+          "price": null
+        }
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/9077775284",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors); ADM2 district via geoBoundaries (CC BY 3.0 IGO)"
+      },
+      "missingBeforePromotion": [
+        "packages (fill verified EGP package label and numeric price)",
+        "direct partner/listing confirmation"
+      ]
+    },
+    {
+      "shortlistRank": 20,
+      "candidateId": "osm:node/6620815598",
+      "approvalStatus": "pending_pricing_and_consent",
+      "serviceKey": "hair",
+      "governorateKey": "cairo",
+      "district": "البساتين",
+      "districtSource": "osm_addr",
+      "name": "الراوي | ElRawy",
+      "nameAr": "الراوي | ElRawy",
+      "maps": "https://www.google.com/maps/search/?api=1&query=%D8%A7%D9%84%D8%B1%D8%A7%D9%88%D9%8A%20%7C%20ElRawy%2C%20%D8%A7%D9%84%D8%A8%D8%B3%D8%A7%D8%AA%D9%8A%D9%86%2C%20Cairo%2C%20Egypt",
+      "osmUrl": "https://www.openstreetmap.org/node/6620815598",
+      "coordinates": {
+        "lat": 29.98262,
+        "lon": 31.258503
+      },
+      "website": null,
+      "openingHours": null,
+      "osmTags": {
+        "shop": "hairdresser",
+        "addr:district": "البساتين",
+        "addr:street": "شارع احمد محمد عزام"
+      },
+      "capacity": null,
+      "packages": [
+        {
+          "label": "",
+          "price": null
+        }
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/6620815598",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "missingBeforePromotion": [
+        "packages (fill verified EGP package label and numeric price)",
+        "direct partner/listing confirmation"
+      ]
+    }
+  ]
+}

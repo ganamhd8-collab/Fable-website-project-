@@ -11,6 +11,9 @@
     "start": "node server.js",
     "dev": "node --watch server.js",
     "seed": "node seed.js",
+    "audit-data": "node scripts/audit-data.js",
+    "fetch-candidates": "node scripts/fetch-osm-candidates.js",
+    "shortlist": "node scripts/enrich-and-shortlist.js",
     "export-db": "node scripts/export-db.js",
     "test": "node --test tests/test_capstone.js"
   },

@@ -9,7 +9,7 @@ const DEMO_ACCOUNTS = [
   { name: 'Demo User', email: 'user@fable.eg', password: 'User123!', role: 'user' }
 ];
 
-function buildDemoUsers() {
+function buildDemoUsers(defaultProviderPids = []) {
   const now = new Date();
   return DEMO_ACCOUNTS.map((acc, idx) => {
     const salt = crypto.randomBytes(16).toString('hex');
@@ -18,6 +18,7 @@ function buildDemoUsers() {
       name: acc.name,
       email: acc.email,
       role: acc.role,
+      providerPids: acc.role === 'provider' ? defaultProviderPids.slice() : [],
       salt,
       hash: hashPw(acc.password, salt),
       tokens: [],
@@ -26,12 +27,20 @@ function buildDemoUsers() {
   });
 }
 
-function buildSampleBookings(catalog, today) {
+function buildSampleBookings(catalog, today, defaultProviderPids = []) {
   const iso = n => new Date(n * 864e5).toISOString().slice(0, 10);
+  const byPid = pid => catalog.providers.find(p => p.pid === pid) || null;
   const bySvcGov = (service, gov) =>
     catalog.providers.find(p => p.service === service && p.gov === gov) ||
     catalog.providers.find(p => p.service === service);
   const svcUnit = key => (catalog.services.find(s => s.key === key) || {}).unit || '';
+
+  const ownedProviders = (defaultProviderPids.length
+    ? defaultProviderPids.map(byPid).filter(Boolean)
+    : catalog.providers.slice(0, 3));
+  const own0 = ownedProviders[0] || catalog.providers[0];
+  const own1 = ownedProviders[1] || own0;
+  const own2 = ownedProviders[2] || own1 || own0;
 
   const makeItem = (provider, pkgIdx, guests) => {
     const pk = provider.packages[pkgIdx] || provider.packages[0];
@@ -50,10 +59,15 @@ function buildSampleBookings(catalog, today) {
     {
       ref: 'FBL-100001',
       event: 'wedding',
-      date: iso(today + 30),
+      date: iso(today + 28),
       guests: 200,
       customer: { name: 'Youssef & Mariam El-Sayed', phone: '+201001234567' },
-      picks: [['venue', 'cairo', 1], ['catering', 'cairo', 1], ['photo', 'cairo', 2], ['decor', 'cairo', 2]],
+      picks: [
+        { provider: own1, pkgIdx: 1 },
+        { svc: 'catering', gov: 'cairo', pkgIdx: 1 },
+        { svc: 'photo', gov: 'cairo', pkgIdx: 1 },
+        { svc: 'decor', gov: 'cairo', pkgIdx: 1 }
+      ],
       status: 'confirmed',
       depositPaid: true,
       paymentMethod: 'insta',
@@ -63,10 +77,14 @@ function buildSampleBookings(catalog, today) {
     {
       ref: 'FBL-100002',
       event: 'engagement',
-      date: iso(today + 45),
+      date: iso(today + 42),
       guests: 120,
       customer: { name: 'Nourhan Adel', phone: '+201112345678' },
-      picks: [['venue', 'alex', 0], ['decor', 'alex', 1], ['cakes', 'alex', 1]],
+      picks: [
+        { provider: own2, pkgIdx: 0 },
+        { svc: 'decor', gov: 'giza', pkgIdx: 1 },
+        { svc: 'cakes', gov: 'giza', pkgIdx: 1 }
+      ],
       status: 'pending',
       depositPaid: false,
       paymentMethod: '',
@@ -76,23 +94,46 @@ function buildSampleBookings(catalog, today) {
     {
       ref: 'FBL-100003',
       event: 'corporate',
-      date: iso(today + 60),
+      date: iso(today + 58),
       guests: 150,
       customer: { name: 'Nile Tech Summit', phone: '+201223456789' },
-      picks: [['venue', 'giza', 2], ['catering', 'giza', 0], ['video', 'giza', 1], ['planner', 'giza', 1]],
+      picks: [
+        { provider: own0, pkgIdx: 1 },
+        { svc: 'video', gov: 'cairo', pkgIdx: 1 },
+        { svc: 'planner', gov: 'cairo', pkgIdx: 0 }
+      ],
       status: 'confirmed',
       depositPaid: true,
       paymentMethod: 'card',
       paymentRef: 'PAY-739201',
       createdAt: new Date(now - 1 * 86400000)
+    },
+    {
+      ref: 'FBL-100004',
+      event: 'wedding',
+      date: iso(today - 14),
+      guests: 180,
+      customer: { name: 'Hana & Karim Mansour', phone: '+201098765432' },
+      picks: [
+        { provider: own1, pkgIdx: 2 },
+        { svc: 'makeup', gov: 'cairo', pkgIdx: 1 }
+      ],
+      status: 'completed',
+      depositPaid: true,
+      paymentMethod: 'fawry',
+      paymentRef: 'PAY-319842',
+      createdAt: new Date(now - 21 * 86400000)
     }
   ];
 
   return specs.map(sp => {
+    const usedPids = new Set();
     const items = sp.picks
-      .map(([svc, gov, idx]) => {
-        const p = bySvcGov(svc, gov);
-        return p ? makeItem(p, idx, sp.guests) : null;
+      .map(pk => {
+        const p = pk.provider || bySvcGov(pk.svc, pk.gov);
+        if (!p || usedPids.has(p.pid)) return null;
+        usedPids.add(p.pid);
+        return makeItem(p, pk.pkgIdx, sp.guests);
       })
       .filter(Boolean);
     const total = items.reduce((s, it) => s + it.price, 0);
@@ -191,7 +232,7 @@ function computeAdminStats({ eventsCount, servicesCount, providersCount, reviews
   let totalRev = 0;
   let depositsPaid = 0;
   const bookingsByEvent = {};
-  const bookingsByStatus = { pending: 0, confirmed: 0, cancelled: 0 };
+  const bookingsByStatus = { pending: 0, confirmed: 0, completed: 0, cancelled: 0 };
   const provMap = new Map();
 
   for (const bk of bookings) {
@@ -247,16 +288,51 @@ function createMemStore() {
   const today = Math.floor(Date.now() / 864e5);
   const catalog = buildCatalog(today);
   const { events, services, providers, reviews } = catalog;
+  const defaultProviderPids = providers.slice(0, 3).map(p => p.pid);
   const bookings = new Map();
-  buildSampleBookings(catalog, today).forEach(bk => bookings.set(bk.ref, bk));
-  const users = buildDemoUsers();
+  buildSampleBookings(catalog, today, defaultProviderPids).forEach(bk => bookings.set(bk.ref, bk));
+  const users = buildDemoUsers(defaultProviderPids);
   const feedbacks = buildSampleFeedback();
 
   return {
     getCatalogData: async () => [events, services, providers, reviews],
     queryProviders: async params => queryListProviders(providers, params),
     findProvider: async pid => providers.find(p => p.pid === pid) || null,
+    listProvidersByPids: async pids => {
+      if (!Array.isArray(pids)) return providers.slice(0, 20);
+      const set = new Set(pids);
+      return providers.filter(p => set.has(p.pid));
+    },
+    getDefaultProviderPids: async () => defaultProviderPids.slice(),
+    updateProviderListing: async (pid, patch) => {
+      const p = providers.find(x => x.pid === pid);
+      if (!p) return null;
+      if (patch.name !== undefined) p.name = patch.name;
+      if (patch.area !== undefined) p.area = patch.area;
+      if (patch.capacity !== undefined) p.capacity = patch.capacity;
+      if (patch.packages !== undefined) p.packages = patch.packages;
+      return { ...p };
+    },
+    updateProviderAvailability: async (pid, { add = [], remove = [] }) => {
+      const p = providers.find(x => x.pid === pid);
+      if (!p) return null;
+      const set = new Set(p.blocked || []);
+      remove.forEach(d => set.delete(d));
+      add.forEach(d => set.add(d));
+      p.blocked = Array.from(set).sort();
+      return { pid: p.pid, blocked: p.blocked.slice() };
+    },
     findReviewsByPid: async pid => reviews.filter(r => r.pid === pid),
+    createReview: async ({ pid, author, rating, text }) => {
+      const p = providers.find(x => x.pid === pid);
+      if (!p) return null;
+      const rev = { pid, author, rating, text, createdAt: new Date() };
+      reviews.unshift(rev);
+      const linked = reviews.filter(r => r.pid === pid);
+      p.reviewCount = linked.length;
+      p.rating = +(linked.reduce((s, r) => s + Number(r.rating || 5), 0) / linked.length).toFixed(1);
+      return { review: rev, rating: p.rating, reviewCount: p.reviewCount };
+    },
     findEvent: async key => events.find(e => e.key === key) || null,
     findService: async key => services.find(s => s.key === key) || null,
     reserveProviderDate: async (pid, date) => {
@@ -279,6 +355,9 @@ function createMemStore() {
     findBooking: async ref => bookings.get(ref) || null,
     saveBooking: async bk => { bookings.set(bk.ref, bk); return bk; },
     listBookings: async () => Array.from(bookings.values()).sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)),
+    listBookingsByUser: async email => Array.from(bookings.values())
+      .filter(b => b.userEmail && b.userEmail.toLowerCase() === String(email || '').toLowerCase())
+      .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)),
     findUserByToken: async tk => users.find(u => u.tokens.includes(tk)) || null,
     findUserByEmail: async email => users.find(u => u.email === email) || null,
     createUser: async data => {

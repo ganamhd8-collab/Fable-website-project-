@@ -9,22 +9,11 @@
     en: {
       backHome: '← Home',
       langToggle: 'عربي',
-      footerCopy: 'FABLE · Egypt’s curated event marketplace',
-      footerExplore: 'Explore marketplace',
-      edBadge: 'Curated in Egypt',
-      edQuote: 'Plan it. Book it. <em>Throw it.</em>',
-      edCopy: 'Compare verified venues, photographers, caterers, and planners with transparent EGP packages and live availability.',
-      hl1: 'Event types',
-      hl2: 'Service categories',
-      hl3: 'Deposit hold',
       signedInAs: 'Signed in as {name}',
       goMarketplace: 'Continue to Marketplace →',
       goDashboard: 'Continue to Dashboard →',
       tabLogin: 'Log in',
       tabSignup: 'Sign up',
-      eyebrowLogin: 'Welcome back',
-      eyebrowSignup: 'Get started',
-      eyebrowForgot: 'Account recovery',
       titleLogin: 'Log in to FABLE',
       subLogin: 'Access your saved events, favorites, and bookings in one place.',
       titleSignup: 'Create your account',
@@ -48,11 +37,6 @@
       signupLoading: 'Creating account…',
       forgotBtn: 'Send reset instructions',
       forgotLoading: 'Sending…',
-      demoTitle: 'Demo Accounts',
-      demoSub: 'Click any role to fill credentials',
-      roleAdmin: 'Admin',
-      roleProvider: 'Provider',
-      roleUser: 'User',
       noAccount: 'New to FABLE?',
       createOne: 'Create an account',
       haveAccount: 'Already have an account?',
@@ -74,22 +58,11 @@
     ar: {
       backHome: 'الرئيسية →',
       langToggle: 'EN',
-      footerCopy: 'FABLE · منصة تنظيم الحفلات في مصر',
-      footerExplore: 'تصفح المنصة',
-      edBadge: 'مختارات مميزة في مصر',
-      edQuote: 'خطط لها. احجزها. <em>واحتفظ بها.</em>',
-      edCopy: 'قارن بين القاعات والمصورين ومقدمي الطعام والمنظمين بأسعار واضحة بالجنيه المصري وتوافر فوري.',
-      hl1: 'أنواع الأحداث',
-      hl2: 'فئات الخدمات',
-      hl3: 'مقدم الحجز',
       signedInAs: 'مسجّل الدخول باسم {name}',
       goMarketplace: 'الانتقال إلى المنصة ←',
       goDashboard: 'الانتقال إلى لوحة التحكم ←',
       tabLogin: 'تسجيل الدخول',
       tabSignup: 'إنشاء حساب',
-      eyebrowLogin: 'أهلًا بعودتك',
-      eyebrowSignup: 'ابدأ الآن',
-      eyebrowForgot: 'استعادة الحساب',
       titleLogin: 'سجّل الدخول إلى FABLE',
       subLogin: 'تابع أحداثك ومفضلتك وحجوزاتك في مكان واحد.',
       titleSignup: 'أنشئ حسابك الجديد',
@@ -113,11 +86,6 @@
       signupLoading: 'جارٍ إنشاء الحساب…',
       forgotBtn: 'إرسال تعليمات الاستعادة',
       forgotLoading: 'جارٍ الإرسال…',
-      demoTitle: 'حسابات تجريبية',
-      demoSub: 'اضغط على أي دور لتعبئة البيانات',
-      roleAdmin: 'مدير',
-      roleProvider: 'مقدم خدمة',
-      roleUser: 'مستخدم',
       noAccount: 'جديد في FABLE؟',
       createOne: 'أنشئ حسابًا',
       haveAccount: 'لديك حساب بالفعل؟',
@@ -137,12 +105,6 @@
       pageTitleForgot: 'FABLE · إعادة تعيين كلمة المرور'
     }
   };
-
-  const DEMO_ACCOUNTS = [
-    { role: 'admin', labelKey: 'roleAdmin', email: 'admin@fable.eg', pass: 'Admin123!' },
-    { role: 'provider', labelKey: 'roleProvider', email: 'provider@fable.eg', pass: 'Provider123!' },
-    { role: 'user', labelKey: 'roleUser', email: 'user@fable.eg', pass: 'User123!' }
-  ];
 
   const esc = str => String(str).replace(/[&<>"']/g, ch => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -251,26 +213,9 @@
       const el = document.getElementById(id);
       if (el) el.textContent = val;
     };
-    const setHtml = (id, val) => {
-      const el = document.getElementById(id);
-      if (el) el.innerHTML = val;
-    };
 
     setText('auth-back-home', t('backHome'));
     setText('auth-lang-btn', t('langToggle'));
-    setText('auth-footer-copy', t('footerCopy'));
-    setText('auth-footer-explore', t('footerExplore'));
-    setText('auth-ed-badge', t('edBadge'));
-    setHtml('auth-ed-quote', t('edQuote'));
-    setText('auth-ed-copy', t('edCopy'));
-    setText('auth-hl-1', t('hl1'));
-    setText('auth-hl-2', t('hl2'));
-    setText('auth-hl-3', t('hl3'));
-
-    const frame = document.getElementById('auth-editorial-frame');
-    if (frame) {
-      frame.classList.toggle('is-signup', ui.mode === 'signup');
-    }
 
     const st = readState();
     const banner = document.getElementById('auth-session-banner');
@@ -328,31 +273,10 @@
     `;
   };
 
-  const renderDemoAccounts = () => {
-    if (ui.mode !== 'login') return '';
-    const buttons = DEMO_ACCOUNTS.map(acc => `
-      <button type="button" class="auth-demo-btn" data-demo-email="${esc(acc.email)}" data-demo-pass="${esc(acc.pass)}">
-        <span class="auth-role-pill ${esc(acc.role)}">${esc(t(acc.labelKey))}</span>
-        <span class="auth-demo-cred">${esc(acc.email)} / ${esc(acc.pass)}</span>
-      </button>
-    `).join('');
-
-    return `
-      <div class="auth-demo">
-        <div class="auth-demo-head">
-          <span class="auth-demo-title">${esc(t('demoTitle'))}</span>
-          <span class="auth-demo-sub">${esc(t('demoSub'))}</span>
-        </div>
-        <div class="auth-demo-list">${buttons}</div>
-      </div>
-    `;
-  };
-
   const renderForgotSuccess = () => {
     const suffix = getNextQuerySuffix();
     const msg = ui.lang === 'ar' ? t('forgotDoneFallback') : (ui.forgotMessage || t('forgotDoneFallback'));
     return `
-      <div class="auth-eyebrow"><span class="auth-eyebrow-dot"></span>${esc(t('eyebrowForgot'))}</div>
       <div class="auth-success-box" role="status">
         <div class="auth-success-icon" aria-hidden="true">✓</div>
         <h2>${esc(t('forgotDoneTitle'))}</h2>
@@ -378,7 +302,6 @@
     }
 
     const suffix = getNextQuerySuffix();
-    const eyebrow = ui.mode === 'signup' ? t('eyebrowSignup') : ui.mode === 'forgot' ? t('eyebrowForgot') : t('eyebrowLogin');
     const title = ui.mode === 'signup' ? t('titleSignup') : ui.mode === 'forgot' ? t('titleForgot') : t('titleLogin');
     const subtitle = ui.mode === 'signup' ? t('subSignup') : ui.mode === 'forgot' ? t('subForgot') : t('subLogin');
 
@@ -415,7 +338,6 @@
 
     root.innerHTML = `
       ${renderTabs()}
-      <div class="auth-eyebrow"><span class="auth-eyebrow-dot"></span>${esc(eyebrow)}</div>
       <h1 class="auth-title">${esc(title)}</h1>
       <p class="auth-subtitle">${esc(subtitle)}</p>
 
@@ -432,8 +354,6 @@
           <span>${esc(submitLabel)}</span>
         </button>
       </form>
-
-      ${renderDemoAccounts()}
 
       <div class="auth-switch">${switchHtml}</div>
     `;
@@ -564,23 +484,6 @@
         e.preventDefault();
         const target = link.getAttribute('data-nav');
         if (target) setMode(target, true);
-      });
-    });
-
-    document.querySelectorAll('[data-demo-email]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const email = btn.getAttribute('data-demo-email') || '';
-        const pass = btn.getAttribute('data-demo-pass') || '';
-        ui.values.email = email;
-        ui.values.password = pass;
-        ui.error = '';
-        const emailInput = document.getElementById('auth-email');
-        const passInput = document.getElementById('auth-password');
-        const errEl = document.getElementById('auth-error');
-        if (emailInput) emailInput.value = email;
-        if (passInput) passInput.value = pass;
-        if (errEl) errEl.hidden = true;
-        document.getElementById('auth-submit')?.focus();
       });
     });
 

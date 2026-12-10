@@ -27,6 +27,8 @@ const Review = m.model('Review', new Schema({
 
 const Booking = m.model('Booking', new Schema({
   ref: { type: String, unique: true }, event: String, date: String, guests: Number,
+  userId: { type: Schema.Types.ObjectId, ref: 'User', default: null },
+  userEmail: { type: String, default: '', lowercase: true, trim: true, index: true },
   customer: { name: String, phone: String },
   items: [{ _id: false, pid: Number, service: String, providerName: String, packageLabel: String, price: Number }],
   depositPaid: {type:Boolean, default:false}, paymentMethod: String, paymentRef: String,
@@ -39,6 +41,7 @@ const Booking = m.model('Booking', new Schema({
 const User = m.model('User', new Schema({
   name: String, email: { type: String, unique: true, lowercase: true, trim: true },
   role: { type: String, enum: ['admin', 'provider', 'user'], default: 'user' },
+  providerPids: { type: [Number], default: [] },
   salt: String, hash: String, tokens: [String]
 }, { timestamps: true }));
 

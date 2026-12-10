@@ -73,7 +73,7 @@ describe('FABLE Capstone API, RBAC, Booking & Static Assets Suite', () => {
     baseUrl = `http://127.0.0.1:${port}`;
     serverProc = spawn(process.execPath, [path.join(ROOT, 'server.js')], {
       cwd: ROOT,
-      env: { ...process.env, PORT: String(port), NO_DB: '1', RATE_LIMIT_MAX: '500' },
+      env: { ...process.env, PORT: String(port), NO_DB: '1', USE_SYNTHETIC_SEED: '1', RATE_LIMIT_MAX: '500' },
       stdio: ['ignore', 'pipe', 'pipe']
     });
     await waitForServer(baseUrl);
@@ -292,6 +292,17 @@ describe('FABLE Capstone API, RBAC, Booking & Static Assets Suite', () => {
 
     const users = await apiFetch('/api/v1/admin/users', { token: providerToken });
     assert.equal(users.status, 403);
+
+    const listings = await apiFetch('/api/v1/provider/listings', { token: providerToken });
+    assert.equal(listings.status, 200);
+    assert.ok(Array.isArray(listings.json.items) && listings.json.items.length >= 1);
+    assert.ok(listings.json.profileSummary, 'Expected enriched profileSummary on /api/v1/provider/listings');
+    assert.equal(listings.json.profileSummary.account.email, 'provider@fable.eg');
+    assert.ok(listings.json.profileSummary.activePackagesCount >= 1);
+    assert.ok(listings.json.profileSummary.financials.linkedBookingsCount >= 3);
+    assert.ok(listings.json.profileSummary.financials.completedEarnings > 0);
+    assert.ok(listings.json.profileSummary.financials.totalBookedValue > 0);
+    assert.ok(listings.json.profileSummary.rating >= 1 && listings.json.profileSummary.rating <= 5);
   });
 
   it('RBAC: admin gets 200 on all admin endpoints and users never leak secrets', async () => {
@@ -455,7 +466,7 @@ describe('FABLE Capstone API, RBAC, Booking & Static Assets Suite', () => {
   it('GET / serves the Public Marketing Landing Page with required headlines, logo, and links', async () => {
     const res = await apiFetch('/');
     assert.equal(res.status, 200);
-    assert.ok(res.text.includes('Every great story starts with a'), 'Missing Scene 01 hero headline');
+    assert.ok(res.text.includes('Every Great Story Starts With a Moment.'), 'Missing Scene 01 hero headline');
     assert.ok(res.text.includes('Your next story'), 'Missing Scene 06 final reveal headline');
     assert.ok(res.text.includes('/login'), 'Missing /login link');
     assert.ok(res.text.includes('/signup'), 'Missing /signup link');

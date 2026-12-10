@@ -1,0 +1,125 @@
+{
+  "_note": "Contains customer reviews linked via 'pid' to data/providers.real.json with explicit provenance metadata (sourceType, sourceRef, collectedAt, consentOrLicense). Temporary UI/rating test fixtures are explicitly labeled with sourceType 'preliminary_sample' and consentOrLicense 'preliminary_test_fixture_pending_consented_reviews' so they can be replaced cleanly with verified, consented customer reviews.",
+  "_schema": {
+    "pid": "number (required; must match a provider pid in data/providers.real.json)",
+    "author": "string (required; reviewer display name or initials)",
+    "rating": "number (required; integer 1..5)",
+    "text": "string (required; review text)",
+    "sourceType": "string (required; one of: verified_booking_review, partner_testimonial_consent, direct_consent, preliminary_sample)",
+    "sourceRef": "string (required; booking reference FBL-..., signed testimonial consent ID, or preliminary fixture ID)",
+    "collectedAt": "string (required; ISO 8601 date YYYY-MM-DD when the review was collected/verified)",
+    "consentOrLicense": "string (required; explicit publication consent record, e.g. 'Post-booking review consent (FBL-100001)' or 'preliminary_test_fixture_pending_consented_reviews')"
+  },
+  "_example_template_do_not_use_as_live": {
+    "pid": 1000,
+    "author": "REPLACE_WITH_CONSENTED_REVIEWER_NAME",
+    "rating": 5,
+    "text": "REPLACE_WITH_VERIFIED_REVIEW_TEXT",
+    "sourceType": "verified_booking_review",
+    "sourceRef": "booking:FBL-000000",
+    "collectedAt": "2026-12-10",
+    "consentOrLicense": "Customer review publication consent"
+  },
+  "reviews": [
+    {
+      "pid": 1002,
+      "author": "Salma M.",
+      "rating": 5,
+      "text": "Spacious outdoor setup in El Shorouk and smooth coordination from site visit to event night.",
+      "sourceType": "preliminary_sample",
+      "sourceRef": "preliminary-fixture:rev-001",
+      "collectedAt": "2026-12-10",
+      "consentOrLicense": "preliminary_test_fixture_pending_consented_reviews"
+    },
+    {
+      "pid": 1002,
+      "author": "Karim A.",
+      "rating": 4,
+      "text": "Great venue lighting and layout; parking guidance for guests could be clearer near the main gate.",
+      "sourceType": "preliminary_sample",
+      "sourceRef": "preliminary-fixture:rev-002",
+      "collectedAt": "2026-12-10",
+      "consentOrLicense": "preliminary_test_fixture_pending_consented_reviews"
+    },
+    {
+      "pid": 1002,
+      "author": "Nourhan T.",
+      "rating": 5,
+      "text": "Everything matched our floor plan and the staff kept the timeline right on schedule.",
+      "sourceType": "preliminary_sample",
+      "sourceRef": "preliminary-fixture:rev-003",
+      "collectedAt": "2026-12-10",
+      "consentOrLicense": "preliminary_test_fixture_pending_consented_reviews"
+    },
+    {
+      "pid": 1003,
+      "author": "Omar H.",
+      "rating": 5,
+      "text": "Classic garden atmosphere in Agouza and very attentive hospitality throughout our reception.",
+      "sourceType": "preliminary_sample",
+      "sourceRef": "preliminary-fixture:rev-004",
+      "collectedAt": "2026-12-10",
+      "consentOrLicense": "preliminary_test_fixture_pending_consented_reviews"
+    },
+    {
+      "pid": 1003,
+      "author": "Dina S.",
+      "rating": 4,
+      "text": "Lovely venue with comfortable seating for family guests; setup window was a bit tight.",
+      "sourceType": "preliminary_sample",
+      "sourceRef": "preliminary-fixture:rev-005",
+      "collectedAt": "2026-12-10",
+      "consentOrLicense": "preliminary_test_fixture_pending_consented_reviews"
+    },
+    {
+      "pid": 1008,
+      "author": "Mariam E.",
+      "rating": 5,
+      "text": "Fresh floral arrangements and clean stage styling that stayed vibrant all evening.",
+      "sourceType": "preliminary_sample",
+      "sourceRef": "preliminary-fixture:rev-006",
+      "collectedAt": "2026-12-10",
+      "consentOrLicense": "preliminary_test_fixture_pending_consented_reviews"
+    },
+    {
+      "pid": 1008,
+      "author": "Youssef N.",
+      "rating": 5,
+      "text": "Matched our color palette accurately and delivered setup ahead of time in Nasr City.",
+      "sourceType": "preliminary_sample",
+      "sourceRef": "preliminary-fixture:rev-007",
+      "collectedAt": "2026-12-10",
+      "consentOrLicense": "preliminary_test_fixture_pending_consented_reviews"
+    },
+    {
+      "pid": 1013,
+      "author": "Farah K.",
+      "rating": 4,
+      "text": "Consistent dessert quality and neat packaging for our engagement dessert table.",
+      "sourceType": "preliminary_sample",
+      "sourceRef": "preliminary-fixture:rev-008",
+      "collectedAt": "2026-12-10",
+      "consentOrLicense": "preliminary_test_fixture_pending_consented_reviews"
+    },
+    {
+      "pid": 1001,
+      "author": "Hassan R.",
+      "rating": 5,
+      "text": "Warm service in New Damietta and generous portions served hot on schedule.",
+      "sourceType": "preliminary_sample",
+      "sourceRef": "preliminary-fixture:rev-009",
+      "collectedAt": "2026-12-10",
+      "consentOrLicense": "preliminary_test_fixture_pending_consented_reviews"
+    },
+    {
+      "pid": 1017,
+      "author": "Tarek M.",
+      "rating": 4,
+      "text": "Punctual appointment and clean finish for the groom party styling.",
+      "sourceType": "preliminary_sample",
+      "sourceRef": "preliminary-fixture:rev-010",
+      "collectedAt": "2026-12-10",
+      "consentOrLicense": "preliminary_test_fixture_pending_consented_reviews"
+    }
+  ]
+}

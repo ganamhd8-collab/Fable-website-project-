@@ -1,0 +1,4755 @@
+{
+  "_warning": "STAGING ONLY — Unverified open-source candidates gathered from OpenStreetMap (ODbL 1.0) and geoBoundaries. Do NOT copy directly into data/providers.real.json without verified EGP packages, district confirmation, and direct consent/verification.",
+  "_generatedAt": "2026-12-10T01:48:12.398Z",
+  "_sources": [
+    {
+      "name": "OpenStreetMap via Overpass API",
+      "endpoint": "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+      "license": "ODbL-1.0 (OpenStreetMap contributors)",
+      "attribution": "© OpenStreetMap contributors"
+    },
+    {
+      "name": "geoBoundaries EGY ADM1 (27 Governorates)",
+      "endpoint": "https://www.geoboundaries.org/api/current/gbOpen/EGY/ADM1/",
+      "admUnitCount": 27,
+      "license": "Open Data Commons Open Database License 1.0",
+      "source": "geoBoundaries"
+    },
+    {
+      "name": "geoBoundaries EGY ADM2 (365 Districts)",
+      "endpoint": "https://www.geoboundaries.org/api/current/gbOpen/EGY/ADM2/",
+      "admUnitCount": 365,
+      "license": "Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO)",
+      "source": "geoBoundaries"
+    }
+  ],
+  "summary": {
+    "totalCandidates": 137,
+    "verifiedForLiveSeed": 0,
+    "withResolvedGovernorate": 137,
+    "withResolvedDistrict": 134,
+    "byService": {
+      "venue": 53,
+      "catering": 1,
+      "decor": 20,
+      "cakes": 43,
+      "hair": 20
+    },
+    "byGovernorate": {
+      "giza": 32,
+      "dakahlia": 1,
+      "ismailia": 2,
+      "damietta": 2,
+      "qalyubia": 5,
+      "cairo": 65,
+      "redsea": 5,
+      "alex": 20,
+      "sharqia": 1,
+      "southsinai": 1,
+      "aswan": 2,
+      "kafr": 1
+    },
+    "byDistrictSource": {
+      "osm_addr": 18,
+      "geoboundaries_adm2": 116,
+      "unresolved": 3
+    }
+  },
+  "candidates": [
+    {
+      "candidateId": "osm:node/840774493",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "venue",
+      "governorateKey": "giza",
+      "iso3166_2": "EG-GZ",
+      "name": "Swiss Club",
+      "nameAr": null,
+      "district": "Al-Aguza",
+      "coordinates": {
+        "lat": 30.069297,
+        "lon": 31.21095
+      },
+      "osmTags": {
+        "amenity": "events_venue",
+        "website": "https://swissclubcairo.com/"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/840774493",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Al-Aguza",
+      "adm2ShapeID": "37247803B56780050438943"
+    },
+    {
+      "candidateId": "osm:node/5550153509",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "venue",
+      "governorateKey": "dakahlia",
+      "iso3166_2": "EG-DK",
+      "name": "Half Moon",
+      "nameAr": "قاعة أفراح هاف مون",
+      "district": "El Mansora",
+      "coordinates": {
+        "lat": 31.044525,
+        "lon": 31.34448
+      },
+      "osmTags": {
+        "amenity": "events_venue"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/5550153509",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "El Mansora",
+      "adm2ShapeID": "37247803B83073428854351"
+    },
+    {
+      "candidateId": "osm:node/5923216493",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "venue",
+      "governorateKey": "ismailia",
+      "iso3166_2": "EG-IS",
+      "name": "eventsia",
+      "nameAr": null,
+      "district": "alismaillia",
+      "coordinates": {
+        "lat": 30.592782,
+        "lon": 32.278019
+      },
+      "osmTags": {
+        "amenity": "events_venue",
+        "addr:city": "alismaillia",
+        "addr:street": "ismaillia"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/5923216493",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "osm_addr",
+      "adm2District": "Ismailiyya 1",
+      "adm2ShapeID": "37247803B86792300989473"
+    },
+    {
+      "candidateId": "osm:node/8994069741",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "venue",
+      "governorateKey": "damietta",
+      "iso3166_2": "EG-DT",
+      "name": "El-Nade Banquet Hall",
+      "nameAr": "قاعة الندي للحفلات",
+      "district": "Kafr Sad",
+      "coordinates": {
+        "lat": 31.348733,
+        "lon": 31.713452
+      },
+      "osmTags": {
+        "amenity": "events_venue"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/8994069741",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Kafr Sad",
+      "adm2ShapeID": "37247803B5447548481781"
+    },
+    {
+      "candidateId": "osm:node/9297002604",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "venue",
+      "governorateKey": "qalyubia",
+      "iso3166_2": "EG-KB",
+      "name": "Za'arab Events Complex",
+      "nameAr": "مجمع زعرب للحفلات",
+      "district": "Shibin al-Qanatir",
+      "coordinates": {
+        "lat": 30.295281,
+        "lon": 31.348819
+      },
+      "osmTags": {
+        "amenity": "events_venue"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/9297002604",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Shibin al-Qanatir",
+      "adm2ShapeID": "37247803B12662956160688"
+    },
+    {
+      "candidateId": "osm:node/9308755792",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "venue",
+      "governorateKey": "giza",
+      "iso3166_2": "EG-GZ",
+      "name": "Golden Nile",
+      "nameAr": "قاعات جولدن نايل",
+      "district": "Giza",
+      "coordinates": {
+        "lat": 30.007978,
+        "lon": 31.218814
+      },
+      "osmTags": {
+        "amenity": "events_venue"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/9308755792",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Giza",
+      "adm2ShapeID": "37247803B55829024150134"
+    },
+    {
+      "candidateId": "osm:node/11395157296",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "venue",
+      "governorateKey": "cairo",
+      "iso3166_2": "EG-C",
+      "name": "قاعه جمعية الرابطة العامة لأبناء بنجا",
+      "nameAr": "قاعه جمعية الرابطة العامة لأبناء بنجا",
+      "district": "Minshat Nasir",
+      "coordinates": {
+        "lat": 30.049423,
+        "lon": 31.279706
+      },
+      "osmTags": {
+        "amenity": "events_venue"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/11395157296",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Minshat Nasir",
+      "adm2ShapeID": "37247803B62139513677683"
+    },
+    {
+      "candidateId": "osm:node/12909108173",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "venue",
+      "governorateKey": "cairo",
+      "iso3166_2": "EG-C",
+      "name": "91 North Wedding Venue",
+      "nameAr": "91 نورث للأفراح",
+      "district": "مدينة الشروق",
+      "coordinates": {
+        "lat": 30.108299,
+        "lon": 31.584412
+      },
+      "osmTags": {
+        "amenity": "events_venue",
+        "website": "https://www.instagram.com/91northevents/",
+        "addr:city": "مدينة الشروق",
+        "addr:street": "الطريق الدائري الأوسطى"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/12909108173",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "osm_addr",
+      "adm2District": "Shroq",
+      "adm2ShapeID": "37247803B54771343993886"
+    },
+    {
+      "candidateId": "osm:node/13073349192",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "venue",
+      "governorateKey": "qalyubia",
+      "iso3166_2": "EG-KB",
+      "name": "دار سنابل للحفلات",
+      "nameAr": "قاعة سنابل للحفلات",
+      "district": "Al Salam",
+      "coordinates": {
+        "lat": 30.141625,
+        "lon": 31.340753
+      },
+      "osmTags": {
+        "amenity": "events_venue"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/13073349192",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Al Salam",
+      "adm2ShapeID": "37247803B59541002076203"
+    },
+    {
+      "candidateId": "osm:node/13172377901",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "venue",
+      "governorateKey": "giza",
+      "iso3166_2": "EG-GZ",
+      "name": "المخبز اللبناني",
+      "nameAr": null,
+      "district": "Shaykh Zayed",
+      "coordinates": {
+        "lat": 30.043788,
+        "lon": 30.988688
+      },
+      "osmTags": {
+        "amenity": "events_venue"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/13172377901",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Shaykh Zayed",
+      "adm2ShapeID": "37247803B86158206640686"
+    },
+    {
+      "candidateId": "osm:node/13197488601",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "venue",
+      "governorateKey": "redsea",
+      "iso3166_2": "EG-BA",
+      "name": "El Teatro",
+      "nameAr": null,
+      "district": "Safaga",
+      "coordinates": {
+        "lat": 26.827839,
+        "lon": 33.941062
+      },
+      "osmTags": {
+        "amenity": "events_venue"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/13197488601",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Safaga",
+      "adm2ShapeID": "37247803B18851026884182"
+    },
+    {
+      "candidateId": "osm:node/13257155479",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "venue",
+      "governorateKey": "redsea",
+      "iso3166_2": "EG-BA",
+      "name": "Alchemy",
+      "nameAr": null,
+      "district": "Hurghada 1",
+      "coordinates": {
+        "lat": 27.190724,
+        "lon": 33.830959
+      },
+      "osmTags": {
+        "amenity": "events_venue"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/13257155479",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Hurghada 1",
+      "adm2ShapeID": "37247803B61358518780197"
+    },
+    {
+      "candidateId": "osm:node/13720629913",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "venue",
+      "governorateKey": "redsea",
+      "iso3166_2": "EG-BA",
+      "name": "Piazza Arena",
+      "nameAr": null,
+      "district": "Hurghada 1",
+      "coordinates": {
+        "lat": 27.144838,
+        "lon": 33.830605
+      },
+      "osmTags": {
+        "amenity": "events_venue"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/13720629913",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Hurghada 1",
+      "adm2ShapeID": "37247803B61358518780197"
+    },
+    {
+      "candidateId": "osm:node/13887033483",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "venue",
+      "governorateKey": "redsea",
+      "iso3166_2": "EG-BA",
+      "name": "SIA",
+      "nameAr": null,
+      "district": "El Gouna",
+      "coordinates": {
+        "lat": 27.434918,
+        "lon": 33.657668
+      },
+      "osmTags": {
+        "amenity": "events_venue",
+        "website": "https://www.instagram.com/siaelgouna/",
+        "addr:city": "El Gouna",
+        "addr:state": "Red Sea Governorate"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/13887033483",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "osm_addr",
+      "adm2District": "Hurghada 2",
+      "adm2ShapeID": "37247803B98457599359411"
+    },
+    {
+      "candidateId": "osm:node/14070630814",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "venue",
+      "governorateKey": "cairo",
+      "iso3166_2": "EG-C",
+      "name": "The Western Hall",
+      "nameAr": "القاعة الغربية",
+      "district": "Zemam Out",
+      "coordinates": {
+        "lat": 30.000847,
+        "lon": 31.753908
+      },
+      "osmTags": {
+        "amenity": "events_venue"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/14070630814",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Zemam Out",
+      "adm2ShapeID": "37247803B46264859714526"
+    },
+    {
+      "candidateId": "osm:node/14070637163",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "venue",
+      "governorateKey": "cairo",
+      "iso3166_2": "EG-C",
+      "name": "Events Hall 1",
+      "nameAr": "قاعة رئيسية 1",
+      "district": "Zemam Out",
+      "coordinates": {
+        "lat": 30.000883,
+        "lon": 31.755451
+      },
+      "osmTags": {
+        "amenity": "events_venue"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/14070637163",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Zemam Out",
+      "adm2ShapeID": "37247803B46264859714526"
+    },
+    {
+      "candidateId": "osm:node/14070639435",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "venue",
+      "governorateKey": "cairo",
+      "iso3166_2": "EG-C",
+      "name": "The Eastern Hall",
+      "nameAr": "القاعة الشرقية",
+      "district": "Zemam Out",
+      "coordinates": {
+        "lat": 30.000847,
+        "lon": 31.755672
+      },
+      "osmTags": {
+        "amenity": "events_venue"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/14070639435",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Zemam Out",
+      "adm2ShapeID": "37247803B46264859714526"
+    },
+    {
+      "candidateId": "osm:node/14070664410",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "venue",
+      "governorateKey": "cairo",
+      "iso3166_2": "EG-C",
+      "name": "Presidential Lounge 2",
+      "nameAr": "صالون رئاسي 2",
+      "district": "Zemam Out",
+      "coordinates": {
+        "lat": 30.000684,
+        "lon": 31.753881
+      },
+      "osmTags": {
+        "amenity": "events_venue"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/14070664410",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Zemam Out",
+      "adm2ShapeID": "37247803B46264859714526"
+    },
+    {
+      "candidateId": "osm:node/14070669978",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "venue",
+      "governorateKey": "cairo",
+      "iso3166_2": "EG-C",
+      "name": "Presidential Lounge 1",
+      "nameAr": "صالون رئاسي 1",
+      "district": "Zemam Out",
+      "coordinates": {
+        "lat": 30.000791,
+        "lon": 31.753742
+      },
+      "osmTags": {
+        "amenity": "events_venue"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/14070669978",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Zemam Out",
+      "adm2ShapeID": "37247803B46264859714526"
+    },
+    {
+      "candidateId": "osm:node/14070679922",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "venue",
+      "governorateKey": "cairo",
+      "iso3166_2": "EG-C",
+      "name": "Events Hall 2",
+      "nameAr": "قاعة رئيسية 2",
+      "district": "Zemam Out",
+      "coordinates": {
+        "lat": 30.000783,
+        "lon": 31.755575
+      },
+      "osmTags": {
+        "amenity": "events_venue"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/14070679922",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Zemam Out",
+      "adm2ShapeID": "37247803B46264859714526"
+    },
+    {
+      "candidateId": "osm:node/14070689577",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "venue",
+      "governorateKey": "cairo",
+      "iso3166_2": "EG-C",
+      "name": "Events Hall 3",
+      "nameAr": "قاعة رئيسية 3",
+      "district": "Zemam Out",
+      "coordinates": {
+        "lat": 30.000682,
+        "lon": 31.755708
+      },
+      "osmTags": {
+        "amenity": "events_venue"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/14070689577",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Zemam Out",
+      "adm2ShapeID": "37247803B46264859714526"
+    },
+    {
+      "candidateId": "osm:node/14070692645",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "venue",
+      "governorateKey": "cairo",
+      "iso3166_2": "EG-C",
+      "name": "The East Service Building",
+      "nameAr": "المبنى الخدمي الشرقي",
+      "district": "Zemam Out",
+      "coordinates": {
+        "lat": 30.001581,
+        "lon": 31.756392
+      },
+      "osmTags": {
+        "amenity": "events_venue"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/14070692645",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Zemam Out",
+      "adm2ShapeID": "37247803B46264859714526"
+    },
+    {
+      "candidateId": "osm:node/14070722831",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "venue",
+      "governorateKey": "cairo",
+      "iso3166_2": "EG-C",
+      "name": "The West Service Building",
+      "nameAr": "المبنى الخدمي الغربي",
+      "district": "Zemam Out",
+      "coordinates": {
+        "lat": 30.001648,
+        "lon": 31.753146
+      },
+      "osmTags": {
+        "amenity": "events_venue"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/14070722831",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Zemam Out",
+      "adm2ShapeID": "37247803B46264859714526"
+    },
+    {
+      "candidateId": "osm:node/14070932448",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "venue",
+      "governorateKey": "cairo",
+      "iso3166_2": "EG-C",
+      "name": "The Grand Misr Mosque Events Hall",
+      "nameAr": "قاعة مناسبات مسجد مصر الكبير",
+      "district": "Zemam Out",
+      "coordinates": {
+        "lat": 30.001503,
+        "lon": 31.756398
+      },
+      "osmTags": {
+        "amenity": "events_venue"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/14070932448",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Zemam Out",
+      "adm2ShapeID": "37247803B46264859714526"
+    },
+    {
+      "candidateId": "osm:node/14111487900",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "venue",
+      "governorateKey": "alex",
+      "iso3166_2": "EG-ALX",
+      "name": "La Carina",
+      "nameAr": "قاعة مناسبات لا كارينا",
+      "district": "Karmuz",
+      "coordinates": {
+        "lat": 31.175739,
+        "lon": 29.900483
+      },
+      "osmTags": {
+        "amenity": "events_venue"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/14111487900",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Karmuz",
+      "adm2ShapeID": "37247803B60489712487225"
+    },
+    {
+      "candidateId": "osm:node/14111573971",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "venue",
+      "governorateKey": "alex",
+      "iso3166_2": "EG-ALX",
+      "name": "Al Yasmine",
+      "nameAr": "قاعة مناسبات الياسمين",
+      "district": "Karmuz",
+      "coordinates": {
+        "lat": 31.176784,
+        "lon": 29.903225
+      },
+      "osmTags": {
+        "amenity": "events_venue"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/14111573971",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Karmuz",
+      "adm2ShapeID": "37247803B60489712487225"
+    },
+    {
+      "candidateId": "osm:node/14111600779",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "venue",
+      "governorateKey": "alex",
+      "iso3166_2": "EG-ALX",
+      "name": "Royal Garden",
+      "nameAr": "قاعة مناسبات رويال جاردن",
+      "district": "Karmuz",
+      "coordinates": {
+        "lat": 31.176693,
+        "lon": 29.903265
+      },
+      "osmTags": {
+        "amenity": "events_venue"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/14111600779",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Karmuz",
+      "adm2ShapeID": "37247803B60489712487225"
+    },
+    {
+      "candidateId": "osm:node/14111613148",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "venue",
+      "governorateKey": "alex",
+      "iso3166_2": "EG-ALX",
+      "name": "Zomoroda",
+      "nameAr": "قاعة مناسبات زمردة",
+      "district": "Karmuz",
+      "coordinates": {
+        "lat": 31.176475,
+        "lon": 29.903403
+      },
+      "osmTags": {
+        "amenity": "events_venue"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/14111613148",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Karmuz",
+      "adm2ShapeID": "37247803B60489712487225"
+    },
+    {
+      "candidateId": "osm:node/14111619122",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "venue",
+      "governorateKey": "alex",
+      "iso3166_2": "EG-ALX",
+      "name": "Bashayer al Khair Courts Complex",
+      "nameAr": "قاعات مناسبات مجمع ساحات بشاير الخير",
+      "district": "Karmuz",
+      "coordinates": {
+        "lat": 31.176654,
+        "lon": 29.903505
+      },
+      "osmTags": {
+        "amenity": "events_venue"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/14111619122",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Karmuz",
+      "adm2ShapeID": "37247803B60489712487225"
+    },
+    {
+      "candidateId": "osm:node/14181040252",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "venue",
+      "governorateKey": "alex",
+      "iso3166_2": "EG-ALX",
+      "name": "Jumanji Pool",
+      "nameAr": "بلياردو جومانجي",
+      "district": "Karmuz",
+      "coordinates": {
+        "lat": 31.176264,
+        "lon": 29.901241
+      },
+      "osmTags": {
+        "amenity": "events_venue"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/14181040252",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Karmuz",
+      "adm2ShapeID": "37247803B60489712487225"
+    },
+    {
+      "candidateId": "osm:node/14181956350",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "venue",
+      "governorateKey": "alex",
+      "iso3166_2": "EG-ALX",
+      "name": "Varanda Pool",
+      "nameAr": "بلياردو فراندا",
+      "district": "Karmuz",
+      "coordinates": {
+        "lat": 31.175484,
+        "lon": 29.900297
+      },
+      "osmTags": {
+        "amenity": "events_venue"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/14181956350",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Karmuz",
+      "adm2ShapeID": "37247803B60489712487225"
+    },
+    {
+      "candidateId": "osm:way/973625592",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "venue",
+      "governorateKey": "sharqia",
+      "iso3166_2": "EG-SHR",
+      "name": "La Bella Hall",
+      "nameAr": "قاعه لابيلا",
+      "district": "Hihya",
+      "coordinates": {
+        "lat": 30.66317,
+        "lon": 31.591278
+      },
+      "osmTags": {
+        "amenity": "events_venue"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/way/973625592",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Hihya",
+      "adm2ShapeID": "37247803B80618316463204"
+    },
+    {
+      "candidateId": "osm:way/1006128584",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "venue",
+      "governorateKey": "southsinai",
+      "iso3166_2": "EG-JS",
+      "name": "Rixos Diamond Hall",
+      "nameAr": "قاعة ريكسوس الماسية",
+      "district": "Sharm el-Sheikh",
+      "coordinates": {
+        "lat": 28.037618,
+        "lon": 34.431093
+      },
+      "osmTags": {
+        "amenity": "events_venue"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/way/1006128584",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Sharm el-Sheikh",
+      "adm2ShapeID": "37247803B39887765706268"
+    },
+    {
+      "candidateId": "osm:way/1021548233",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "venue",
+      "governorateKey": "redsea",
+      "iso3166_2": "EG-BA",
+      "name": "El Gouna Conference and Culture Center",
+      "nameAr": null,
+      "district": "Hurghada 2",
+      "coordinates": {
+        "lat": 27.403721,
+        "lon": 33.668494
+      },
+      "osmTags": {
+        "amenity": "events_venue"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/way/1021548233",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Hurghada 2",
+      "adm2ShapeID": "37247803B98457599359411"
+    },
+    {
+      "candidateId": "osm:way/1192145969",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "venue",
+      "governorateKey": "aswan",
+      "iso3166_2": "EG-ASN",
+      "name": "Al Mouhandiseen Hall",
+      "nameAr": "قاعه المهندسين",
+      "district": "Kum Umbu",
+      "coordinates": {
+        "lat": 24.469833,
+        "lon": 32.937222
+      },
+      "osmTags": {
+        "amenity": "events_venue"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/way/1192145969",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Kum Umbu",
+      "adm2ShapeID": "37247803B5042289926655"
+    },
+    {
+      "candidateId": "osm:way/1225916686",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "venue",
+      "governorateKey": "cairo",
+      "iso3166_2": "EG-C",
+      "name": "Hawaii",
+      "nameAr": "هاواى",
+      "district": null,
+      "coordinates": {
+        "lat": 29.962916,
+        "lon": 31.240667
+      },
+      "osmTags": {
+        "amenity": "events_venue"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation",
+        "district (no OSM addr:* suburb/city tag)"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/way/1225916686",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "unresolved"
+    },
+    {
+      "candidateId": "osm:way/1225916701",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "venue",
+      "governorateKey": "cairo",
+      "iso3166_2": "EG-C",
+      "name": "Algawhra",
+      "nameAr": "الجوهرة",
+      "district": "Basatin",
+      "coordinates": {
+        "lat": 29.964191,
+        "lon": 31.239974
+      },
+      "osmTags": {
+        "amenity": "events_venue"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/way/1225916701",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Basatin",
+      "adm2ShapeID": "37247803B92056872151518"
+    },
+    {
+      "candidateId": "osm:way/1227111553",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "venue",
+      "governorateKey": "cairo",
+      "iso3166_2": "EG-C",
+      "name": "Al Massa Hall",
+      "nameAr": "قاعة الماسة",
+      "district": "Nasr City",
+      "coordinates": {
+        "lat": 30.048371,
+        "lon": 31.335766
+      },
+      "osmTags": {
+        "amenity": "events_venue"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/way/1227111553",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Nasr City",
+      "adm2ShapeID": "37247803B64528254011318"
+    },
+    {
+      "candidateId": "osm:way/1231031155",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "venue",
+      "governorateKey": "cairo",
+      "iso3166_2": "EG-C",
+      "name": "Garden Plaza",
+      "nameAr": "جاردن بلازا",
+      "district": null,
+      "coordinates": {
+        "lat": 29.963798,
+        "lon": 31.239392
+      },
+      "osmTags": {
+        "amenity": "events_venue"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation",
+        "district (no OSM addr:* suburb/city tag)"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/way/1231031155",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "unresolved"
+    },
+    {
+      "candidateId": "osm:way/1236916281",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "venue",
+      "governorateKey": "ismailia",
+      "iso3166_2": "EG-IS",
+      "name": "La Villa Wedding Hall",
+      "nameAr": null,
+      "district": "Ismailiyya 1",
+      "coordinates": {
+        "lat": 30.595158,
+        "lon": 32.293734
+      },
+      "osmTags": {
+        "amenity": "events_venue"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/way/1236916281",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Ismailiyya 1",
+      "adm2ShapeID": "37247803B86792300989473"
+    },
+    {
+      "candidateId": "osm:way/1377744752",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "venue",
+      "governorateKey": "giza",
+      "iso3166_2": "EG-GZ",
+      "name": "goiden group",
+      "nameAr": null,
+      "district": "طريق الواحات",
+      "coordinates": {
+        "lat": 29.931409,
+        "lon": 30.949213
+      },
+      "osmTags": {
+        "amenity": "events_venue",
+        "addr:street": "طريق الواحات"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/way/1377744752",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "osm_addr",
+      "adm2District": "Zemam Out",
+      "adm2ShapeID": "37247803B81980397210132"
+    },
+    {
+      "candidateId": "osm:way/1379026682",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "venue",
+      "governorateKey": "cairo",
+      "iso3166_2": "EG-C",
+      "name": "قاعة ليلتى",
+      "nameAr": null,
+      "district": "Sayyida Zainab",
+      "coordinates": {
+        "lat": 30.034667,
+        "lon": 31.236356
+      },
+      "osmTags": {
+        "amenity": "events_venue"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/way/1379026682",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Sayyida Zainab",
+      "adm2ShapeID": "37247803B41278628102289"
+    },
+    {
+      "candidateId": "osm:way/1426828098",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "venue",
+      "governorateKey": "kafr",
+      "iso3166_2": "EG-KFS",
+      "name": "Latino Hall",
+      "nameAr": "قاعة لاتينو",
+      "district": "Kafr Al-Shaykh",
+      "coordinates": {
+        "lat": 31.112309,
+        "lon": 30.940635
+      },
+      "osmTags": {
+        "amenity": "events_venue"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/way/1426828098",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Kafr Al-Shaykh",
+      "adm2ShapeID": "37247803B88656028982840"
+    },
+    {
+      "candidateId": "osm:way/1464753829",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "venue",
+      "governorateKey": "cairo",
+      "iso3166_2": "EG-C",
+      "name": "Al Andalusia Hall",
+      "nameAr": "قاعة الاندلسية",
+      "district": "Madinat Nasr-2",
+      "coordinates": {
+        "lat": 30.061241,
+        "lon": 31.299905
+      },
+      "osmTags": {
+        "amenity": "events_venue"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/way/1464753829",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Madinat Nasr-2",
+      "adm2ShapeID": "37247803B60267904610722"
+    },
+    {
+      "candidateId": "osm:way/1464753830",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "venue",
+      "governorateKey": "cairo",
+      "iso3166_2": "EG-C",
+      "name": "Bella Rose Hall",
+      "nameAr": "قاعة بيلا روز",
+      "district": "Madinat Nasr-2",
+      "coordinates": {
+        "lat": 30.0608,
+        "lon": 31.300378
+      },
+      "osmTags": {
+        "amenity": "events_venue"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/way/1464753830",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Madinat Nasr-2",
+      "adm2ShapeID": "37247803B60267904610722"
+    },
+    {
+      "candidateId": "osm:way/1464753847",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "venue",
+      "governorateKey": "cairo",
+      "iso3166_2": "EG-C",
+      "name": "La Perla Hall",
+      "nameAr": "قاعة لا بيرلا",
+      "district": "Madinat Nasr-2",
+      "coordinates": {
+        "lat": 30.061552,
+        "lon": 31.300284
+      },
+      "osmTags": {
+        "amenity": "events_venue"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/way/1464753847",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Madinat Nasr-2",
+      "adm2ShapeID": "37247803B60267904610722"
+    },
+    {
+      "candidateId": "osm:way/1467068126",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "venue",
+      "governorateKey": "cairo",
+      "iso3166_2": "EG-C",
+      "name": "Al Masa",
+      "nameAr": "الماسة",
+      "district": "Al Salam",
+      "coordinates": {
+        "lat": 30.129468,
+        "lon": 31.367549
+      },
+      "osmTags": {
+        "amenity": "events_venue"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/way/1467068126",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Al Salam",
+      "adm2ShapeID": "37247803B59541002076203"
+    },
+    {
+      "candidateId": "osm:way/1467068127",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "venue",
+      "governorateKey": "cairo",
+      "iso3166_2": "EG-C",
+      "name": "Al Malika",
+      "nameAr": "الملكة",
+      "district": "Al Salam",
+      "coordinates": {
+        "lat": 30.130083,
+        "lon": 31.367824
+      },
+      "osmTags": {
+        "amenity": "events_venue"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/way/1467068127",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Al Salam",
+      "adm2ShapeID": "37247803B59541002076203"
+    },
+    {
+      "candidateId": "osm:way/1470191427",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "venue",
+      "governorateKey": "cairo",
+      "iso3166_2": "EG-C",
+      "name": "Golden Palace Hall",
+      "nameAr": "قاعة جولدن بلاس",
+      "district": "Basatin",
+      "coordinates": {
+        "lat": 29.989694,
+        "lon": 31.288117
+      },
+      "osmTags": {
+        "amenity": "events_venue"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/way/1470191427",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Basatin",
+      "adm2ShapeID": "37247803B92056872151518"
+    },
+    {
+      "candidateId": "osm:way/1470242582",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "venue",
+      "governorateKey": "cairo",
+      "iso3166_2": "EG-C",
+      "name": "Princesses Palace",
+      "nameAr": "قصر الاميرات",
+      "district": "Madinat Nasr-2",
+      "coordinates": {
+        "lat": 30.051756,
+        "lon": 31.325672
+      },
+      "osmTags": {
+        "amenity": "events_venue"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/way/1470242582",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Madinat Nasr-2",
+      "adm2ShapeID": "37247803B60267904610722"
+    },
+    {
+      "candidateId": "osm:way/1474432455",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "venue",
+      "governorateKey": "alex",
+      "iso3166_2": "EG-ALX",
+      "name": "Pestro Acacia Hall",
+      "nameAr": "قاعة بسترو اكاسيا",
+      "district": "Muharam Bik",
+      "coordinates": {
+        "lat": 31.175499,
+        "lon": 29.934956
+      },
+      "osmTags": {
+        "amenity": "events_venue"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/way/1474432455",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Muharam Bik",
+      "adm2ShapeID": "37247803B18141858630320"
+    },
+    {
+      "candidateId": "osm:way/1489759180",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "venue",
+      "governorateKey": "cairo",
+      "iso3166_2": "EG-C",
+      "name": "Lucinda",
+      "nameAr": "لوسيندا",
+      "district": "New Cairo-2",
+      "coordinates": {
+        "lat": 30.081121,
+        "lon": 31.502649
+      },
+      "osmTags": {
+        "amenity": "events_venue"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/way/1489759180",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "New Cairo-2",
+      "adm2ShapeID": "37247803B58056872224952"
+    },
+    {
+      "candidateId": "osm:way/1581261400",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "venue",
+      "governorateKey": "aswan",
+      "iso3166_2": "EG-ASN",
+      "name": "دار المناسبات - كشتمنة غرب",
+      "nameAr": null,
+      "district": "Nasr",
+      "coordinates": {
+        "lat": 24.592908,
+        "lon": 32.945418
+      },
+      "osmTags": {
+        "amenity": "events_venue"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/way/1581261400",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Nasr",
+      "adm2ShapeID": "37247803B32135052764998"
+    },
+    {
+      "candidateId": "osm:node/8909209517",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "catering",
+      "governorateKey": "damietta",
+      "iso3166_2": "EG-DT",
+      "name": "قاعة السرايا",
+      "nameAr": null,
+      "district": "Dumyat Al-Gadida",
+      "coordinates": {
+        "lat": 31.437236,
+        "lon": 31.666226
+      },
+      "osmTags": {
+        "craft": "caterer"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/8909209517",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Dumyat Al-Gadida",
+      "adm2ShapeID": "37247803B6997097478011"
+    },
+    {
+      "candidateId": "osm:node/1376032574",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "decor",
+      "governorateKey": "cairo",
+      "iso3166_2": "EG-C",
+      "name": "Lotus Flowers",
+      "nameAr": "زهور اللوتس",
+      "district": "مدينة نصر",
+      "coordinates": {
+        "lat": 30.067522,
+        "lon": 31.323846
+      },
+      "osmTags": {
+        "shop": "florist",
+        "addr:city": "مدينة نصر",
+        "addr:street": "طريق النصر"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/1376032574",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "osm_addr",
+      "adm2District": "Nasr City",
+      "adm2ShapeID": "37247803B64528254011318"
+    },
+    {
+      "candidateId": "osm:node/2111382419",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "decor",
+      "governorateKey": "giza",
+      "iso3166_2": "EG-GZ",
+      "name": "Cheers",
+      "nameAr": "تشيرز",
+      "district": "DuqqI",
+      "coordinates": {
+        "lat": 30.039642,
+        "lon": 31.203237
+      },
+      "osmTags": {
+        "shop": "florist"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/2111382419",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "DuqqI",
+      "adm2ShapeID": "37247803B46347292779018"
+    },
+    {
+      "candidateId": "osm:node/2116839298",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "decor",
+      "governorateKey": "giza",
+      "iso3166_2": "EG-GZ",
+      "name": "Flower Basket",
+      "nameAr": null,
+      "district": "DuqqI",
+      "coordinates": {
+        "lat": 30.042986,
+        "lon": 31.200142
+      },
+      "osmTags": {
+        "shop": "florist"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/2116839298",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "DuqqI",
+      "adm2ShapeID": "37247803B46347292779018"
+    },
+    {
+      "candidateId": "osm:node/2191588901",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "decor",
+      "governorateKey": "cairo",
+      "iso3166_2": "EG-C",
+      "name": "Bellissimo",
+      "nameAr": null,
+      "district": "Maadi",
+      "coordinates": {
+        "lat": 29.95565,
+        "lon": 31.271538
+      },
+      "osmTags": {
+        "shop": "florist"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/2191588901",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Maadi",
+      "adm2ShapeID": "37247803B90563077233192"
+    },
+    {
+      "candidateId": "osm:node/2195596900",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "decor",
+      "governorateKey": "cairo",
+      "iso3166_2": "EG-C",
+      "name": "Green House",
+      "nameAr": null,
+      "district": "Maadi",
+      "coordinates": {
+        "lat": 29.95636,
+        "lon": 31.267763
+      },
+      "osmTags": {
+        "shop": "florist"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/2195596900",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Maadi",
+      "adm2ShapeID": "37247803B90563077233192"
+    },
+    {
+      "candidateId": "osm:node/2196938416",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "decor",
+      "governorateKey": "cairo",
+      "iso3166_2": "EG-C",
+      "name": "Pharaonic Flowers",
+      "nameAr": null,
+      "district": "Maadi",
+      "coordinates": {
+        "lat": 29.956881,
+        "lon": 31.260593
+      },
+      "osmTags": {
+        "shop": "florist"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/2196938416",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Maadi",
+      "adm2ShapeID": "37247803B90563077233192"
+    },
+    {
+      "candidateId": "osm:node/2196979762",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "decor",
+      "governorateKey": "cairo",
+      "iso3166_2": "EG-C",
+      "name": "Orchidee Flower",
+      "nameAr": "زهور أوركيدي",
+      "district": "Maadi",
+      "coordinates": {
+        "lat": 29.958676,
+        "lon": 31.259604
+      },
+      "osmTags": {
+        "shop": "florist"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/2196979762",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Maadi",
+      "adm2ShapeID": "37247803B90563077233192"
+    },
+    {
+      "candidateId": "osm:node/2208167247",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "decor",
+      "governorateKey": "cairo",
+      "iso3166_2": "EG-C",
+      "name": "Atlantis Flower",
+      "nameAr": null,
+      "district": "Maadi",
+      "coordinates": {
+        "lat": 29.959292,
+        "lon": 31.26998
+      },
+      "osmTags": {
+        "shop": "florist"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/2208167247",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Maadi",
+      "adm2ShapeID": "37247803B90563077233192"
+    },
+    {
+      "candidateId": "osm:node/2208167249",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "decor",
+      "governorateKey": "cairo",
+      "iso3166_2": "EG-C",
+      "name": "Peace Flowers & Landscaping Ammar",
+      "nameAr": null,
+      "district": "Maadi",
+      "coordinates": {
+        "lat": 29.956157,
+        "lon": 31.270588
+      },
+      "osmTags": {
+        "shop": "florist"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/2208167249",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Maadi",
+      "adm2ShapeID": "37247803B90563077233192"
+    },
+    {
+      "candidateId": "osm:node/2228432585",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "decor",
+      "governorateKey": "cairo",
+      "iso3166_2": "EG-C",
+      "name": "Mohamed Said For Flower",
+      "nameAr": null,
+      "district": "Maadi",
+      "coordinates": {
+        "lat": 29.955763,
+        "lon": 31.271485
+      },
+      "osmTags": {
+        "shop": "florist"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/2228432585",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Maadi",
+      "adm2ShapeID": "37247803B90563077233192"
+    },
+    {
+      "candidateId": "osm:node/2864798671",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "decor",
+      "governorateKey": "cairo",
+      "iso3166_2": "EG-C",
+      "name": "Beauty Flower",
+      "nameAr": "بيوتى فلاور",
+      "district": "Basatin",
+      "coordinates": {
+        "lat": 29.97397,
+        "lon": 31.276789
+      },
+      "osmTags": {
+        "shop": "florist"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/2864798671",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Basatin",
+      "adm2ShapeID": "37247803B92056872151518"
+    },
+    {
+      "candidateId": "osm:node/3323245672",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "decor",
+      "governorateKey": "giza",
+      "iso3166_2": "EG-GZ",
+      "name": "The Flower Kushk",
+      "nameAr": null,
+      "district": "Zamalik",
+      "coordinates": {
+        "lat": 30.060629,
+        "lon": 31.220328
+      },
+      "osmTags": {
+        "shop": "florist"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/3323245672",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Zamalik",
+      "adm2ShapeID": "37247803B72756565577460"
+    },
+    {
+      "candidateId": "osm:node/5188655826",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "decor",
+      "governorateKey": "giza",
+      "iso3166_2": "EG-GZ",
+      "name": "La Florista",
+      "nameAr": null,
+      "district": "القاهرة",
+      "coordinates": {
+        "lat": 30.065685,
+        "lon": 31.215485
+      },
+      "osmTags": {
+        "shop": "florist",
+        "addr:city": "القاهرة"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/5188655826",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "osm_addr",
+      "adm2District": "Al-Aguza",
+      "adm2ShapeID": "37247803B56780050438943"
+    },
+    {
+      "candidateId": "osm:node/5817986014",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "decor",
+      "governorateKey": "cairo",
+      "iso3166_2": "EG-C",
+      "name": "La Fleur",
+      "nameAr": "لا فلور",
+      "district": "New Cairo-1",
+      "coordinates": {
+        "lat": 30.013966,
+        "lon": 31.417592
+      },
+      "osmTags": {
+        "shop": "florist"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/5817986014",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "New Cairo-1",
+      "adm2ShapeID": "37247803B99181648743437"
+    },
+    {
+      "candidateId": "osm:node/11215391483",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "decor",
+      "governorateKey": "cairo",
+      "iso3166_2": "EG-C",
+      "name": "Atlantis Rose",
+      "nameAr": null,
+      "district": "Maadi",
+      "coordinates": {
+        "lat": 29.959633,
+        "lon": 31.26983
+      },
+      "osmTags": {
+        "shop": "florist"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/11215391483",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Maadi",
+      "adm2ShapeID": "37247803B90563077233192"
+    },
+    {
+      "candidateId": "osm:node/11524815289",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "decor",
+      "governorateKey": "cairo",
+      "iso3166_2": "EG-C",
+      "name": "Victoria Flowers",
+      "nameAr": "زهور فكتوريا",
+      "district": "Maadi",
+      "coordinates": {
+        "lat": 29.95947,
+        "lon": 31.270425
+      },
+      "osmTags": {
+        "shop": "florist"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/11524815289",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Maadi",
+      "adm2ShapeID": "37247803B90563077233192"
+    },
+    {
+      "candidateId": "osm:node/14110215976",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "decor",
+      "governorateKey": "cairo",
+      "iso3166_2": "EG-C",
+      "name": "زهور الحرية",
+      "nameAr": null,
+      "district": "Maadi",
+      "coordinates": {
+        "lat": 29.958465,
+        "lon": 31.253752
+      },
+      "osmTags": {
+        "shop": "florist"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/14110215976",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Maadi",
+      "adm2ShapeID": "37247803B90563077233192"
+    },
+    {
+      "candidateId": "osm:node/14122496101",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "decor",
+      "governorateKey": "giza",
+      "iso3166_2": "EG-GZ",
+      "name": "Naglaa Flowers",
+      "nameAr": "زهور نجلاء",
+      "district": "Al-Ahram",
+      "coordinates": {
+        "lat": 29.989491,
+        "lon": 31.136194
+      },
+      "osmTags": {
+        "shop": "florist"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/14122496101",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Al-Ahram",
+      "adm2ShapeID": "37247803B9687639154335"
+    },
+    {
+      "candidateId": "osm:node/14190686992",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "decor",
+      "governorateKey": "cairo",
+      "iso3166_2": "EG-C",
+      "name": "Nour flowers زهور نور",
+      "nameAr": null,
+      "district": "Cairo",
+      "coordinates": {
+        "lat": 29.979028,
+        "lon": 31.323586
+      },
+      "osmTags": {
+        "shop": "florist",
+        "opening_hours": "Mo-Su 08:00-24:00,00:00-02:00",
+        "addr:city": "Cairo",
+        "addr:street": "محور حسب الله الكفراوى"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/14190686992",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "osm_addr",
+      "adm2District": "Basatin",
+      "adm2ShapeID": "37247803B92056872151518"
+    },
+    {
+      "candidateId": "osm:node/14296831265",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "decor",
+      "governorateKey": "giza",
+      "iso3166_2": "EG-GZ",
+      "name": "Zohour Dalida Flowers",
+      "nameAr": "زهور داليدا",
+      "district": "Al-Ahram",
+      "coordinates": {
+        "lat": 29.99149,
+        "lon": 31.137867
+      },
+      "osmTags": {
+        "shop": "florist"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/14296831265",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Al-Ahram",
+      "adm2ShapeID": "37247803B9687639154335"
+    },
+    {
+      "candidateId": "osm:node/1262216226",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "cakes",
+      "governorateKey": "cairo",
+      "iso3166_2": "EG-C",
+      "name": "Groppi",
+      "nameAr": "جروبي",
+      "district": "Cairo",
+      "coordinates": {
+        "lat": 30.047602,
+        "lon": 31.238069
+      },
+      "osmTags": {
+        "amenity": "cafe",
+        "shop": "bakery",
+        "opening_hours": "Mo-Su 07:00-01:00",
+        "addr:city": "Cairo"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/1262216226",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "osm_addr",
+      "adm2District": "Qasr Al-Nile",
+      "adm2ShapeID": "37247803B52731964573716"
+    },
+    {
+      "candidateId": "osm:node/1922176937",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "cakes",
+      "governorateKey": "giza",
+      "iso3166_2": "EG-GZ",
+      "name": "Al-Farouk Bakery",
+      "nameAr": "مخبز الفاروق",
+      "district": "Kardasa",
+      "coordinates": {
+        "lat": 30.05454,
+        "lon": 31.185375
+      },
+      "osmTags": {
+        "shop": "bakery"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/1922176937",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Kardasa",
+      "adm2ShapeID": "37247803B74669546915316"
+    },
+    {
+      "candidateId": "osm:node/1930277498",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "cakes",
+      "governorateKey": "giza",
+      "iso3166_2": "EG-GZ",
+      "name": "TBS",
+      "nameAr": null,
+      "district": "DuqqI",
+      "coordinates": {
+        "lat": 30.048558,
+        "lon": 31.203328
+      },
+      "osmTags": {
+        "shop": "bakery"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/1930277498",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "DuqqI",
+      "adm2ShapeID": "37247803B46347292779018"
+    },
+    {
+      "candidateId": "osm:node/1935332304",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "cakes",
+      "governorateKey": "giza",
+      "iso3166_2": "EG-GZ",
+      "name": "Touristic Bakery",
+      "nameAr": "مخبز خبز سياحى",
+      "district": "Giza",
+      "coordinates": {
+        "lat": 29.994988,
+        "lon": 31.209434
+      },
+      "osmTags": {
+        "shop": "bakery"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/1935332304",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Giza",
+      "adm2ShapeID": "37247803B55829024150134"
+    },
+    {
+      "candidateId": "osm:node/1935333221",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "cakes",
+      "governorateKey": "giza",
+      "iso3166_2": "EG-GZ",
+      "name": "Bakery for subsidised bread",
+      "nameAr": "مخبز خبز مدعم",
+      "district": "Giza",
+      "coordinates": {
+        "lat": 29.99506,
+        "lon": 31.210252
+      },
+      "osmTags": {
+        "shop": "bakery"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/1935333221",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Giza",
+      "adm2ShapeID": "37247803B55829024150134"
+    },
+    {
+      "candidateId": "osm:node/2061900396",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "cakes",
+      "governorateKey": "cairo",
+      "iso3166_2": "EG-C",
+      "name": "Al-Domiaty Sweets",
+      "nameAr": "حلويات الدمياطي",
+      "district": "Misr Al-Qadima",
+      "coordinates": {
+        "lat": 30.020878,
+        "lon": 31.225813
+      },
+      "osmTags": {
+        "shop": "bakery"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/2061900396",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Misr Al-Qadima",
+      "adm2ShapeID": "37247803B34541492244214"
+    },
+    {
+      "candidateId": "osm:node/2189903521",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "cakes",
+      "governorateKey": "cairo",
+      "iso3166_2": "EG-C",
+      "name": "The Bread Basket - German Bread & Sweets",
+      "nameAr": null,
+      "district": "Maadi",
+      "coordinates": {
+        "lat": 29.95892,
+        "lon": 31.26076
+      },
+      "osmTags": {
+        "shop": "bakery",
+        "website": "https://breadbasketegypt.com/"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/2189903521",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Maadi",
+      "adm2ShapeID": "37247803B90563077233192"
+    },
+    {
+      "candidateId": "osm:node/2195644531",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "cakes",
+      "governorateKey": "cairo",
+      "iso3166_2": "EG-C",
+      "name": "Elsayad Bakery",
+      "nameAr": "مخبز السيد",
+      "district": "Maadi",
+      "coordinates": {
+        "lat": 29.952536,
+        "lon": 31.264234
+      },
+      "osmTags": {
+        "shop": "bakery",
+        "opening_hours": "24/7"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/2195644531",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Maadi",
+      "adm2ShapeID": "37247803B90563077233192"
+    },
+    {
+      "candidateId": "osm:node/2196979767",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "cakes",
+      "governorateKey": "cairo",
+      "iso3166_2": "EG-C",
+      "name": "Sawy Bakery & Sweet",
+      "nameAr": null,
+      "district": "Maadi",
+      "coordinates": {
+        "lat": 29.958433,
+        "lon": 31.259853
+      },
+      "osmTags": {
+        "shop": "bakery"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/2196979767",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Maadi",
+      "adm2ShapeID": "37247803B90563077233192"
+    },
+    {
+      "candidateId": "osm:node/2229263085",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "cakes",
+      "governorateKey": "giza",
+      "iso3166_2": "EG-GZ",
+      "name": "Mandarine Koueider",
+      "nameAr": null,
+      "district": "Shagaret El Dor",
+      "coordinates": {
+        "lat": 30.062536,
+        "lon": 31.219901
+      },
+      "osmTags": {
+        "amenity": "cafe",
+        "shop": "bakery",
+        "addr:street": "Shagaret El Dor"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/2229263085",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "osm_addr",
+      "adm2District": "Zamalik",
+      "adm2ShapeID": "37247803B72756565577460"
+    },
+    {
+      "candidateId": "osm:node/2523455428",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "cakes",
+      "governorateKey": "giza",
+      "iso3166_2": "EG-GZ",
+      "name": "لؤلؤة الميدان",
+      "nameAr": "لؤلؤة الميدان",
+      "district": "Kardasa",
+      "coordinates": {
+        "lat": 30.054605,
+        "lon": 31.189344
+      },
+      "osmTags": {
+        "shop": "bakery"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/2523455428",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Kardasa",
+      "adm2ShapeID": "37247803B74669546915316"
+    },
+    {
+      "candidateId": "osm:node/3323245682",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "cakes",
+      "governorateKey": "giza",
+      "iso3166_2": "EG-GZ",
+      "name": "The Bread Basket Bakery",
+      "nameAr": null,
+      "district": "Zamalik",
+      "coordinates": {
+        "lat": 30.061152,
+        "lon": 31.218954
+      },
+      "osmTags": {
+        "shop": "bakery"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/3323245682",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Zamalik",
+      "adm2ShapeID": "37247803B72756565577460"
+    },
+    {
+      "candidateId": "osm:node/3441485656",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "cakes",
+      "governorateKey": "cairo",
+      "iso3166_2": "EG-C",
+      "name": "مخبز قراقيش",
+      "nameAr": "مخبز قراقيش",
+      "district": "Maadi",
+      "coordinates": {
+        "lat": 29.964349,
+        "lon": 31.306288
+      },
+      "osmTags": {
+        "shop": "bakery"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/3441485656",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Maadi",
+      "adm2ShapeID": "37247803B90563077233192"
+    },
+    {
+      "candidateId": "osm:node/3687053258",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "cakes",
+      "governorateKey": "cairo",
+      "iso3166_2": "EG-C",
+      "name": "Paul",
+      "nameAr": null,
+      "district": "New Cairo-1",
+      "coordinates": {
+        "lat": 30.0288,
+        "lon": 31.409372
+      },
+      "osmTags": {
+        "shop": "bakery"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/3687053258",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "New Cairo-1",
+      "adm2ShapeID": "37247803B99181648743437"
+    },
+    {
+      "candidateId": "osm:node/4335013207",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "cakes",
+      "governorateKey": "cairo",
+      "iso3166_2": "EG-C",
+      "name": "Happy Day",
+      "nameAr": null,
+      "district": "Nasr City",
+      "coordinates": {
+        "lat": 30.049246,
+        "lon": 31.328947
+      },
+      "osmTags": {
+        "shop": "bakery"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/4335013207",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Nasr City",
+      "adm2ShapeID": "37247803B64528254011318"
+    },
+    {
+      "candidateId": "osm:node/4435956292",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "cakes",
+      "governorateKey": "cairo",
+      "iso3166_2": "EG-C",
+      "name": "La Baguette",
+      "nameAr": "لا بيجت",
+      "district": "Nasr City",
+      "coordinates": {
+        "lat": 30.065469,
+        "lon": 31.337687
+      },
+      "osmTags": {
+        "shop": "bakery"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/4435956292",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Nasr City",
+      "adm2ShapeID": "37247803B64528254011318"
+    },
+    {
+      "candidateId": "osm:node/4539892094",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "cakes",
+      "governorateKey": "cairo",
+      "iso3166_2": "EG-C",
+      "name": "El Abd",
+      "nameAr": null,
+      "district": "Talat Harb",
+      "coordinates": {
+        "lat": 30.051625,
+        "lon": 31.24134
+      },
+      "osmTags": {
+        "shop": "bakery",
+        "addr:street": "Talat Harb"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/4539892094",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "osm_addr",
+      "adm2District": "Qasr Al-Nile",
+      "adm2ShapeID": "37247803B52731964573716"
+    },
+    {
+      "candidateId": "osm:node/4657745890",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "cakes",
+      "governorateKey": "cairo",
+      "iso3166_2": "EG-C",
+      "name": "El Ekhlas",
+      "nameAr": "الاخلاص",
+      "district": "Misr Al-Qadima",
+      "coordinates": {
+        "lat": 30.016641,
+        "lon": 31.224968
+      },
+      "osmTags": {
+        "shop": "bakery"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/4657745890",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Misr Al-Qadima",
+      "adm2ShapeID": "37247803B34541492244214"
+    },
+    {
+      "candidateId": "osm:node/4814031122",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "cakes",
+      "governorateKey": "giza",
+      "iso3166_2": "EG-GZ",
+      "name": "ئمائماد",
+      "nameAr": "ئمائماد",
+      "district": "Giza",
+      "coordinates": {
+        "lat": 30.003657,
+        "lon": 31.216295
+      },
+      "osmTags": {
+        "shop": "bakery"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/4814031122",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Giza",
+      "adm2ShapeID": "37247803B55829024150134"
+    },
+    {
+      "candidateId": "osm:node/4815413721",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "cakes",
+      "governorateKey": "giza",
+      "iso3166_2": "EG-GZ",
+      "name": "Teba",
+      "nameAr": "طيبه",
+      "district": "132 كاف عند جمعيه لمسه امل",
+      "coordinates": {
+        "lat": 29.95947,
+        "lon": 31.101071
+      },
+      "osmTags": {
+        "shop": "bakery",
+        "addr:street": "132 كاف عند جمعيه لمسه امل"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/4815413721",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "osm_addr",
+      "adm2District": "Zemam Out",
+      "adm2ShapeID": "37247803B81980397210132"
+    },
+    {
+      "candidateId": "osm:node/2284019164",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "cakes",
+      "governorateKey": "alex",
+      "iso3166_2": "EG-ALX",
+      "name": "Houda",
+      "nameAr": "جولدك حودة",
+      "district": "الجامع حارة",
+      "coordinates": {
+        "lat": 31.204476,
+        "lon": 29.908682
+      },
+      "osmTags": {
+        "shop": "bakery",
+        "addr:street": "الجامع حارة"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/2284019164",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "osm_addr",
+      "adm2District": "Bab Sharqi",
+      "adm2ShapeID": "37247803B50327552497363"
+    },
+    {
+      "candidateId": "osm:node/4064428693",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "cakes",
+      "governorateKey": "alex",
+      "iso3166_2": "EG-ALX",
+      "name": "حلواني برنيس",
+      "nameAr": "حلواني برنيس",
+      "district": "Muntazah",
+      "coordinates": {
+        "lat": 31.258739,
+        "lon": 29.984191
+      },
+      "osmTags": {
+        "shop": "bakery"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/4064428693",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Muntazah",
+      "adm2ShapeID": "37247803B90463856595624"
+    },
+    {
+      "candidateId": "osm:node/4064428694",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "cakes",
+      "governorateKey": "alex",
+      "iso3166_2": "EG-ALX",
+      "name": "حلواني برنيس",
+      "nameAr": "حلواني برنيس",
+      "district": "Muntazah",
+      "coordinates": {
+        "lat": 31.258226,
+        "lon": 29.982295
+      },
+      "osmTags": {
+        "shop": "bakery"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/4064428694",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Muntazah",
+      "adm2ShapeID": "37247803B90463856595624"
+    },
+    {
+      "candidateId": "osm:node/4064428695",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "cakes",
+      "governorateKey": "alex",
+      "iso3166_2": "EG-ALX",
+      "name": "هريسة أحمد حسنين",
+      "nameAr": "هريسة أحمد حسنين",
+      "district": "Muntazah",
+      "coordinates": {
+        "lat": 31.258211,
+        "lon": 29.980458
+      },
+      "osmTags": {
+        "shop": "bakery"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/4064428695",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Muntazah",
+      "adm2ShapeID": "37247803B90463856595624"
+    },
+    {
+      "candidateId": "osm:node/4363771991",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "cakes",
+      "governorateKey": "alex",
+      "iso3166_2": "EG-ALX",
+      "name": "La Poire",
+      "nameAr": "لابوار",
+      "district": "Al Raml",
+      "coordinates": {
+        "lat": 31.253042,
+        "lon": 29.973137
+      },
+      "osmTags": {
+        "shop": "bakery"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/4363771991",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Al Raml",
+      "adm2ShapeID": "37247803B98787115048764"
+    },
+    {
+      "candidateId": "osm:node/5169626724",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "cakes",
+      "governorateKey": "alex",
+      "iso3166_2": "EG-ALX",
+      "name": "Shahd Almaleka",
+      "nameAr": "شهد الملكة",
+      "district": "Muntazah",
+      "coordinates": {
+        "lat": 31.264029,
+        "lon": 29.996466
+      },
+      "osmTags": {
+        "shop": "bakery"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/5169626724",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Muntazah",
+      "adm2ShapeID": "37247803B90463856595624"
+    },
+    {
+      "candidateId": "osm:node/5170742231",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "cakes",
+      "governorateKey": "alex",
+      "iso3166_2": "EG-ALX",
+      "name": "Classique",
+      "nameAr": "كلاسيك",
+      "district": "Muntazah",
+      "coordinates": {
+        "lat": 31.26351,
+        "lon": 29.995511
+      },
+      "osmTags": {
+        "shop": "bakery"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/5170742231",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Muntazah",
+      "adm2ShapeID": "37247803B90463856595624"
+    },
+    {
+      "candidateId": "osm:node/5170745022",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "cakes",
+      "governorateKey": "alex",
+      "iso3166_2": "EG-ALX",
+      "name": "حلواني طلعت",
+      "nameAr": "حلواني طلعت",
+      "district": "Muntazah",
+      "coordinates": {
+        "lat": 31.265729,
+        "lon": 29.997283
+      },
+      "osmTags": {
+        "shop": "bakery"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/5170745022",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Muntazah",
+      "adm2ShapeID": "37247803B90463856595624"
+    },
+    {
+      "candidateId": "osm:node/5559828524",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "cakes",
+      "governorateKey": "alex",
+      "iso3166_2": "EG-ALX",
+      "name": "حلواني برنيس",
+      "nameAr": "حلواني برنيس",
+      "district": "Muntazah",
+      "coordinates": {
+        "lat": 31.249464,
+        "lon": 29.981927
+      },
+      "osmTags": {
+        "shop": "bakery"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/5559828524",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Muntazah",
+      "adm2ShapeID": "37247803B90463856595624"
+    },
+    {
+      "candidateId": "osm:node/6259947340",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "cakes",
+      "governorateKey": "alex",
+      "iso3166_2": "EG-ALX",
+      "name": "مخبوزات قصر عابدين",
+      "nameAr": "مخبوزات قصر عابدين",
+      "district": "Muntazah",
+      "coordinates": {
+        "lat": 31.242197,
+        "lon": 30.000409
+      },
+      "osmTags": {
+        "shop": "bakery"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/6259947340",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Muntazah",
+      "adm2ShapeID": "37247803B90463856595624"
+    },
+    {
+      "candidateId": "osm:node/7232728493",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "cakes",
+      "governorateKey": "alex",
+      "iso3166_2": "EG-ALX",
+      "name": "كيزر",
+      "nameAr": "كيزر",
+      "district": "Al Dikhila",
+      "coordinates": {
+        "lat": 31.118041,
+        "lon": 29.787856
+      },
+      "osmTags": {
+        "shop": "bakery"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/7232728493",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Al Dikhila",
+      "adm2ShapeID": "37247803B81947016112808"
+    },
+    {
+      "candidateId": "osm:node/9629067154",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "cakes",
+      "governorateKey": "alex",
+      "iso3166_2": "EG-ALX",
+      "name": "Saad Zaghloul",
+      "nameAr": "سعد زغلول",
+      "district": "Al Attarin",
+      "coordinates": {
+        "lat": 31.19837,
+        "lon": 29.898239
+      },
+      "osmTags": {
+        "shop": "bakery",
+        "opening_hours": "24/7"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/9629067154",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Al Attarin",
+      "adm2ShapeID": "37247803B2309887607754"
+    },
+    {
+      "candidateId": "osm:node/4949884608",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "cakes",
+      "governorateKey": "cairo",
+      "iso3166_2": "EG-C",
+      "name": "Al-'Abd",
+      "nameAr": null,
+      "district": "Qasr Al-Nile",
+      "coordinates": {
+        "lat": 30.05249,
+        "lon": 31.242342
+      },
+      "osmTags": {
+        "shop": "pastry"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/4949884608",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Qasr Al-Nile",
+      "adm2ShapeID": "37247803B52731964573716"
+    },
+    {
+      "candidateId": "osm:node/5292045048",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "cakes",
+      "governorateKey": "giza",
+      "iso3166_2": "EG-GZ",
+      "name": "Mongini's",
+      "nameAr": null,
+      "district": "Zemam Out",
+      "coordinates": {
+        "lat": 29.957524,
+        "lon": 31.089189
+      },
+      "osmTags": {
+        "shop": "pastry"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/5292045048",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Zemam Out",
+      "adm2ShapeID": "37247803B81980397210132"
+    },
+    {
+      "candidateId": "osm:node/5292045055",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "cakes",
+      "governorateKey": "giza",
+      "iso3166_2": "EG-GZ",
+      "name": "La Poire",
+      "nameAr": null,
+      "district": "Zemam Out",
+      "coordinates": {
+        "lat": 29.957729,
+        "lon": 31.089198
+      },
+      "osmTags": {
+        "shop": "pastry"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/5292045055",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Zemam Out",
+      "adm2ShapeID": "37247803B81980397210132"
+    },
+    {
+      "candidateId": "osm:node/6029987133",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "cakes",
+      "governorateKey": "giza",
+      "iso3166_2": "EG-GZ",
+      "name": "Dukes",
+      "nameAr": null,
+      "district": "Cairo",
+      "coordinates": {
+        "lat": 30.038887,
+        "lon": 31.203609
+      },
+      "osmTags": {
+        "shop": "pastry",
+        "opening_hours": "Su-Th 09:00-23:00",
+        "addr:city": "Cairo"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/6029987133",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "osm_addr",
+      "adm2District": "DuqqI",
+      "adm2ShapeID": "37247803B46347292779018"
+    },
+    {
+      "candidateId": "osm:node/6485764569",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "cakes",
+      "governorateKey": "giza",
+      "iso3166_2": "EG-GZ",
+      "name": "My Chocolate",
+      "nameAr": null,
+      "district": "كفر نصار",
+      "coordinates": {
+        "lat": 29.982979,
+        "lon": 31.108515
+      },
+      "osmTags": {
+        "shop": "pastry",
+        "opening_hours": "10:00-22:00",
+        "addr:district": "كفر نصار",
+        "addr:street": "شارع 3"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/6485764569",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "osm_addr",
+      "adm2District": "Zemam Out",
+      "adm2ShapeID": "37247803B81980397210132"
+    },
+    {
+      "candidateId": "osm:node/11215391508",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "cakes",
+      "governorateKey": "cairo",
+      "iso3166_2": "EG-C",
+      "name": "Abdel Rahim Koueider",
+      "nameAr": "عبد الرحيم قويدر",
+      "district": "Maadi",
+      "coordinates": {
+        "lat": 29.95688,
+        "lon": 31.26088
+      },
+      "osmTags": {
+        "shop": "pastry"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/11215391508",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Maadi",
+      "adm2ShapeID": "37247803B90563077233192"
+    },
+    {
+      "candidateId": "osm:node/12273181494",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "cakes",
+      "governorateKey": "giza",
+      "iso3166_2": "EG-GZ",
+      "name": "La Patisserie",
+      "nameAr": null,
+      "district": "Zamalik",
+      "coordinates": {
+        "lat": 30.056088,
+        "lon": 31.220615
+      },
+      "osmTags": {
+        "shop": "pastry"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/12273181494",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Zamalik",
+      "adm2ShapeID": "37247803B72756565577460"
+    },
+    {
+      "candidateId": "osm:node/12273480092",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "cakes",
+      "governorateKey": "giza",
+      "iso3166_2": "EG-GZ",
+      "name": "Soufflé",
+      "nameAr": null,
+      "district": null,
+      "coordinates": {
+        "lat": 30.054683,
+        "lon": 31.21913
+      },
+      "osmTags": {
+        "shop": "pastry"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation",
+        "district (no OSM addr:* suburb/city tag)"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/12273480092",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "unresolved"
+    },
+    {
+      "candidateId": "osm:node/12278505756",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "cakes",
+      "governorateKey": "giza",
+      "iso3166_2": "EG-GZ",
+      "name": "Pain des Rois",
+      "nameAr": null,
+      "district": "Zamalik",
+      "coordinates": {
+        "lat": 30.061754,
+        "lon": 31.223244
+      },
+      "osmTags": {
+        "shop": "pastry"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/12278505756",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Zamalik",
+      "adm2ShapeID": "37247803B72756565577460"
+    },
+    {
+      "candidateId": "osm:node/13133079411",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "cakes",
+      "governorateKey": "cairo",
+      "iso3166_2": "EG-C",
+      "name": "La Poire",
+      "nameAr": "لابوار",
+      "district": "Cairo",
+      "coordinates": {
+        "lat": 29.962169,
+        "lon": 31.278523
+      },
+      "osmTags": {
+        "shop": "pastry",
+        "website": "https://www.lapoire.online/",
+        "addr:city": "Cairo",
+        "addr:street": "شارع 233"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/13133079411",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "osm_addr",
+      "adm2District": "Maadi",
+      "adm2ShapeID": "37247803B90563077233192"
+    },
+    {
+      "candidateId": "osm:node/14096994398",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "cakes",
+      "governorateKey": "cairo",
+      "iso3166_2": "EG-C",
+      "name": "Al Tahrir",
+      "nameAr": "فطاطري التحرير",
+      "district": "Qasr Al-Nile",
+      "coordinates": {
+        "lat": 30.0445,
+        "lon": 31.237347
+      },
+      "osmTags": {
+        "shop": "pastry"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/14096994398",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Qasr Al-Nile",
+      "adm2ShapeID": "37247803B52731964573716"
+    },
+    {
+      "candidateId": "osm:node/442337970",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "hair",
+      "governorateKey": "cairo",
+      "iso3166_2": "EG-C",
+      "name": "El Khateb",
+      "nameAr": "الخطيب",
+      "district": "Nasr City",
+      "coordinates": {
+        "lat": 30.063885,
+        "lon": 31.344182
+      },
+      "osmTags": {
+        "shop": "hairdresser"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/442337970",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Nasr City",
+      "adm2ShapeID": "37247803B64528254011318"
+    },
+    {
+      "candidateId": "osm:node/452399021",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "hair",
+      "governorateKey": "cairo",
+      "iso3166_2": "EG-C",
+      "name": "Amir",
+      "nameAr": "أمير",
+      "district": "Nasr City",
+      "coordinates": {
+        "lat": 30.066457,
+        "lon": 31.333032
+      },
+      "osmTags": {
+        "shop": "hairdresser"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/452399021",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Nasr City",
+      "adm2ShapeID": "37247803B64528254011318"
+    },
+    {
+      "candidateId": "osm:node/2191620190",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "hair",
+      "governorateKey": "cairo",
+      "iso3166_2": "EG-C",
+      "name": "Butterfly",
+      "nameAr": null,
+      "district": "Maadi",
+      "coordinates": {
+        "lat": 29.957748,
+        "lon": 31.276317
+      },
+      "osmTags": {
+        "shop": "hairdresser"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/2191620190",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Maadi",
+      "adm2ShapeID": "37247803B90563077233192"
+    },
+    {
+      "candidateId": "osm:node/2195644538",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "hair",
+      "governorateKey": "cairo",
+      "iso3166_2": "EG-C",
+      "name": "Ahmed El Wassime Beauty Salon",
+      "nameAr": "صالون أحمد الوسيم",
+      "district": "Maadi",
+      "coordinates": {
+        "lat": 29.952676,
+        "lon": 31.264052
+      },
+      "osmTags": {
+        "shop": "hairdresser"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/2195644538",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Maadi",
+      "adm2ShapeID": "37247803B90563077233192"
+    },
+    {
+      "candidateId": "osm:node/3311965782",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "hair",
+      "governorateKey": "giza",
+      "iso3166_2": "EG-GZ",
+      "name": "Karim El Masry",
+      "nameAr": null,
+      "district": "Al-Aguza",
+      "coordinates": {
+        "lat": 30.064437,
+        "lon": 31.205061
+      },
+      "osmTags": {
+        "shop": "hairdresser"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/3311965782",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Al-Aguza",
+      "adm2ShapeID": "37247803B56780050438943"
+    },
+    {
+      "candidateId": "osm:node/4335013402",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "hair",
+      "governorateKey": "cairo",
+      "iso3166_2": "EG-C",
+      "name": "Alaa",
+      "nameAr": null,
+      "district": "Nasr City",
+      "coordinates": {
+        "lat": 30.0495,
+        "lon": 31.330983
+      },
+      "osmTags": {
+        "shop": "hairdresser"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/4335013402",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Nasr City",
+      "adm2ShapeID": "37247803B64528254011318"
+    },
+    {
+      "candidateId": "osm:node/5292045054",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "hair",
+      "governorateKey": "giza",
+      "iso3166_2": "EG-GZ",
+      "name": "Adam",
+      "nameAr": null,
+      "district": "Zemam Out",
+      "coordinates": {
+        "lat": 29.957648,
+        "lon": 31.089188
+      },
+      "osmTags": {
+        "shop": "hairdresser"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/5292045054",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Zemam Out",
+      "adm2ShapeID": "37247803B81980397210132"
+    },
+    {
+      "candidateId": "osm:node/6620815598",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "hair",
+      "governorateKey": "cairo",
+      "iso3166_2": "EG-C",
+      "name": "الراوي | ElRawy",
+      "nameAr": "الراوي | ElRawy",
+      "district": "البساتين",
+      "coordinates": {
+        "lat": 29.98262,
+        "lon": 31.258503
+      },
+      "osmTags": {
+        "shop": "hairdresser",
+        "addr:district": "البساتين",
+        "addr:street": "شارع احمد محمد عزام"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/6620815598",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "osm_addr",
+      "adm2District": "Basatin",
+      "adm2ShapeID": "37247803B92056872151518"
+    },
+    {
+      "candidateId": "osm:node/8476146520",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "hair",
+      "governorateKey": "qalyubia",
+      "iso3166_2": "EG-KB",
+      "name": "Barber Shop",
+      "nameAr": null,
+      "district": "شارع عباس العقاد",
+      "coordinates": {
+        "lat": 30.216309,
+        "lon": 31.451081
+      },
+      "osmTags": {
+        "shop": "hairdresser",
+        "addr:street": "شارع عباس العقاد"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/8476146520",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "osm_addr",
+      "adm2District": "Abour",
+      "adm2ShapeID": "37247803B53826434992934"
+    },
+    {
+      "candidateId": "osm:node/9077775284",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "hair",
+      "governorateKey": "giza",
+      "iso3166_2": "EG-GZ",
+      "name": "Al Mashaheer Hairdresser for Men",
+      "nameAr": "كوافير المشاهير للرجال",
+      "district": "Imbaba",
+      "coordinates": {
+        "lat": 30.081698,
+        "lon": 31.193745
+      },
+      "osmTags": {
+        "shop": "hairdresser"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/9077775284",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Imbaba",
+      "adm2ShapeID": "37247803B14597497558400"
+    },
+    {
+      "candidateId": "osm:node/9379812763",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "hair",
+      "governorateKey": "cairo",
+      "iso3166_2": "EG-C",
+      "name": "Wadie Salon",
+      "nameAr": "صالون وديع",
+      "district": "Misr al-Gadida",
+      "coordinates": {
+        "lat": 30.086997,
+        "lon": 31.337854
+      },
+      "osmTags": {
+        "shop": "hairdresser"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/9379812763",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Misr al-Gadida",
+      "adm2ShapeID": "37247803B70915432571750"
+    },
+    {
+      "candidateId": "osm:node/9566502681",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "hair",
+      "governorateKey": "qalyubia",
+      "iso3166_2": "EG-KB",
+      "name": "Hakim",
+      "nameAr": null,
+      "district": "Al Salam",
+      "coordinates": {
+        "lat": 30.184068,
+        "lon": 31.412342
+      },
+      "osmTags": {
+        "shop": "hairdresser"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/9566502681",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Al Salam",
+      "adm2ShapeID": "37247803B59541002076203"
+    },
+    {
+      "candidateId": "osm:node/9571725706",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "hair",
+      "governorateKey": "giza",
+      "iso3166_2": "EG-GZ",
+      "name": "كوافير البستان للرجال",
+      "nameAr": null,
+      "district": "Bulaq Al-DakrUr",
+      "coordinates": {
+        "lat": 30.015693,
+        "lon": 31.185966
+      },
+      "osmTags": {
+        "shop": "hairdresser"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/9571725706",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Bulaq Al-DakrUr",
+      "adm2ShapeID": "37247803B34210539192827"
+    },
+    {
+      "candidateId": "osm:node/10586931150",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "hair",
+      "governorateKey": "cairo",
+      "iso3166_2": "EG-C",
+      "name": "Salon Bronze",
+      "nameAr": "صالون برونزي",
+      "district": "Nasr City",
+      "coordinates": {
+        "lat": 30.068396,
+        "lon": 31.347713
+      },
+      "osmTags": {
+        "shop": "hairdresser"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/10586931150",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Nasr City",
+      "adm2ShapeID": "37247803B64528254011318"
+    },
+    {
+      "candidateId": "osm:node/10837311941",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "hair",
+      "governorateKey": "giza",
+      "iso3166_2": "EG-GZ",
+      "name": "Salon Sherif Reda",
+      "nameAr": "صالون شريف رضا",
+      "district": "Zemam Out",
+      "coordinates": {
+        "lat": 29.968918,
+        "lon": 31.094319
+      },
+      "osmTags": {
+        "shop": "hairdresser"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/10837311941",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Zemam Out",
+      "adm2ShapeID": "37247803B81980397210132"
+    },
+    {
+      "candidateId": "osm:node/10870925299",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "hair",
+      "governorateKey": "qalyubia",
+      "iso3166_2": "EG-KB",
+      "name": "Be One",
+      "nameAr": null,
+      "district": "Qalyub",
+      "coordinates": {
+        "lat": 30.142197,
+        "lon": 31.240032
+      },
+      "osmTags": {
+        "shop": "hairdresser"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/10870925299",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Qalyub",
+      "adm2ShapeID": "37247803B25886032732937"
+    },
+    {
+      "candidateId": "osm:node/11215391465",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "hair",
+      "governorateKey": "cairo",
+      "iso3166_2": "EG-C",
+      "name": "Saleh",
+      "nameAr": "صالون صالح",
+      "district": "Maadi",
+      "coordinates": {
+        "lat": 29.957124,
+        "lon": 31.258575
+      },
+      "osmTags": {
+        "shop": "hairdresser"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/11215391465",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Maadi",
+      "adm2ShapeID": "37247803B90563077233192"
+    },
+    {
+      "candidateId": "osm:node/11239620219",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "hair",
+      "governorateKey": "giza",
+      "iso3166_2": "EG-GZ",
+      "name": "A.Shoeb",
+      "nameAr": null,
+      "district": "Umraniyya",
+      "coordinates": {
+        "lat": 29.987,
+        "lon": 31.167376
+      },
+      "osmTags": {
+        "shop": "hairdresser"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/11239620219",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Umraniyya",
+      "adm2ShapeID": "37247803B30889137034133"
+    },
+    {
+      "candidateId": "osm:node/11257108017",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "hair",
+      "governorateKey": "cairo",
+      "iso3166_2": "EG-C",
+      "name": "Hamada Salon",
+      "nameAr": "صالون حمادة",
+      "district": "شارع 6",
+      "coordinates": {
+        "lat": 29.957079,
+        "lon": 31.258581
+      },
+      "osmTags": {
+        "shop": "hairdresser",
+        "addr:street": "شارع 6"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/11257108017",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "osm_addr",
+      "adm2District": "Maadi",
+      "adm2ShapeID": "37247803B90563077233192"
+    },
+    {
+      "candidateId": "osm:node/11438319546",
+      "verificationStatus": "unverified_staging",
+      "verifiedForLiveSeed": false,
+      "serviceKey": "hair",
+      "governorateKey": "cairo",
+      "iso3166_2": "EG-C",
+      "name": "A La Mode",
+      "nameAr": null,
+      "district": "Maadi",
+      "coordinates": {
+        "lat": 29.956725,
+        "lon": 31.272711
+      },
+      "osmTags": {
+        "shop": "hairdresser"
+      },
+      "packages": [],
+      "reviews": [],
+      "missingForLivePromotion": [
+        "packages (verified EGP pricing)",
+        "reviews (consented post-booking)",
+        "direct partner/listing confirmation"
+      ],
+      "provenance": {
+        "sourceType": "osm_odbl",
+        "sourceRef": "https://www.openstreetmap.org/node/11438319546",
+        "collectedAt": "2026-12-10",
+        "consentOrLicense": "ODbL-1.0 (OpenStreetMap contributors)"
+      },
+      "districtSource": "geoboundaries_adm2",
+      "adm2District": "Maadi",
+      "adm2ShapeID": "37247803B90563077233192"
+    }
+  ],
+  "_enrichedAt": "2026-12-10T05:30:12.887Z"
+}

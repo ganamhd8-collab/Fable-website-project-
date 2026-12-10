@@ -6,6 +6,8 @@
 // for every event). The 72 hand-written names keep the governorate they had
 // under the old 6-per-service layout (computed from their old pid); the rest
 // are generated from real districts + name templates, unique by construction.
+const fs = require('fs');
+const path = require('path');
 const { GOVS, govFor, areaFor, mapsUrl, NAME_TEMPLATES } = require('./govs');
 
 const EV = [
@@ -66,9 +68,171 @@ const REVIEWS = [
 ];
 const iso = n => new Date(n * 864e5).toISOString().slice(0, 10);
 
+const VALID_SERVICE_KEYS = new Set(SV.map(s => s[0]));
+const VALID_GOV_KEYS = new Set(GOVS.map(g => g[0]));
+const PROVENANCE_FIELDS = ['sourceType', 'sourceRef', 'collectedAt', 'consentOrLicense'];
+const ALLOWED_PROVIDER_SOURCE_TYPES = new Set([
+  'partner_submission',
+  'osm_odbl',
+  'official_registry',
+  'direct_consent',
+  'preliminary_benchmark'
+]);
+const ALLOWED_REVIEW_SOURCE_TYPES = new Set([
+  'verified_booking_review',
+  'partner_testimonial_consent',
+  'direct_consent',
+  'preliminary_sample'
+]);
+
+function isValidIsoDate(val) {
+  if (typeof val !== 'string' || !/^\d{4}-\d{2}-\d{2}/.test(val.trim())) return false;
+  const parsed = Date.parse(val.trim());
+  return Number.isFinite(parsed);
+}
+
+function readJsonArray(filePath, key) {
+  if (!fs.existsSync(filePath)) return [];
+  const raw = JSON.parse(fs.readFileSync(filePath, 'utf8'));
+  const arr = raw && Array.isArray(raw[key]) ? raw[key] : [];
+  return arr;
+}
+
+function loadRealDataset(baseDir = __dirname) {
+  const providersPath = path.join(baseDir, 'data', 'providers.real.json');
+  const reviewsPath = path.join(baseDir, 'data', 'reviews.real.json');
+  const rawProviders = readJsonArray(providersPath, 'providers');
+  if (!rawProviders.length) return null;
+
+  const rawReviews = readJsonArray(reviewsPath, 'reviews');
+  const seenPids = new Set();
+  const providers = rawProviders.map((entry, idx) => {
+    const serviceKey = String(entry.serviceKey || entry.service || '').trim();
+    const governorateKey = String(entry.governorateKey || entry.gov || '').trim();
+    const name = String(entry.name || '').trim();
+    const district = String(entry.district || entry.area || '').trim();
+
+    if (!VALID_SERVICE_KEYS.has(serviceKey)) {
+      throw new Error(`Invalid serviceKey "${serviceKey}" at providers[${idx}] in data/providers.real.json`);
+    }
+    if (!VALID_GOV_KEYS.has(governorateKey)) {
+      throw new Error(`Invalid governorateKey "${governorateKey}" at providers[${idx}] in data/providers.real.json`);
+    }
+    if (!name || name.startsWith('REPLACE_WITH_')) {
+      throw new Error(`Missing or placeholder provider name at providers[${idx}] in data/providers.real.json`);
+    }
+    if (!district) {
+      throw new Error(`Missing district/area at providers[${idx}] in data/providers.real.json`);
+    }
+    if (!Array.isArray(entry.packages) || !entry.packages.length) {
+      throw new Error(`Missing packages array at providers[${idx}] in data/providers.real.json`);
+    }
+    for (const field of PROVENANCE_FIELDS) {
+      const val = String((entry && entry[field]) || '').trim();
+      if (!val || val.includes('REPLACE_WITH_')) {
+        throw new Error(`Missing or placeholder provenance field "${field}" at providers[${idx}] in data/providers.real.json`);
+      }
+    }
+    if (!ALLOWED_PROVIDER_SOURCE_TYPES.has(String(entry.sourceType).trim())) {
+      throw new Error(`Invalid sourceType "${entry.sourceType}" at providers[${idx}] in data/providers.real.json`);
+    }
+    if (!isValidIsoDate(entry.collectedAt)) {
+      throw new Error(`Invalid collectedAt date "${entry.collectedAt}" at providers[${idx}] in data/providers.real.json`);
+    }
+
+    const pid = Number.isInteger(entry.pid) ? entry.pid : idx;
+    if (seenPids.has(pid)) {
+      throw new Error(`Duplicate provider pid ${pid} in data/providers.real.json`);
+    }
+    seenPids.add(pid);
+
+    const packages = entry.packages.map((pk, pIdx) => {
+      const label = String((pk && pk.label) || '').trim();
+      const price = Number(pk && pk.price);
+      if (!label || !Number.isFinite(price) || price < 0) {
+        throw new Error(`Invalid package[${pIdx}] for provider pid ${pid} in data/providers.real.json`);
+      }
+      return { label, price };
+    });
+
+    const photos = Array.isArray(entry.photos) && entry.photos.length
+      ? entry.photos.map(String)
+      : SERVICE_PHOTOS[serviceKey];
+
+    return {
+      pid,
+      service: serviceKey,
+      name,
+      gov: governorateKey,
+      area: district,
+      maps: entry.maps ? String(entry.maps) : mapsUrl(name, district, governorateKey),
+      rating: Number.isFinite(Number(entry.rating)) ? Number(entry.rating) : null,
+      reviewCount: Number.isFinite(Number(entry.reviewCount)) ? Number(entry.reviewCount) : null,
+      capacity: Number.isFinite(Number(entry.capacity)) && Number(entry.capacity) > 0 ? Number(entry.capacity) : 100,
+      packages,
+      blocked: Array.isArray(entry.blocked) ? entry.blocked.map(String) : [],
+      photos
+    };
+  });
+
+  const reviewsByPid = new Map();
+  const reviews = rawReviews.map((rev, idx) => {
+    const pid = Number(rev.pid);
+    const author = String(rev.author || '').trim();
+    const text = String(rev.text || '').trim();
+    const rating = Number(rev.rating);
+    if (!seenPids.has(pid)) {
+      throw new Error(`Review[${idx}] references unknown provider pid ${rev.pid} in data/reviews.real.json`);
+    }
+    if (!author || author.startsWith('REPLACE_WITH_') || !text || text.startsWith('REPLACE_WITH_') || !Number.isFinite(rating) || rating < 1 || rating > 5) {
+      throw new Error(`Invalid review[${idx}] in data/reviews.real.json`);
+    }
+    for (const field of PROVENANCE_FIELDS) {
+      const val = String((rev && rev[field]) || '').trim();
+      if (!val || val.includes('REPLACE_WITH_')) {
+        throw new Error(`Missing or placeholder provenance field "${field}" at reviews[${idx}] in data/reviews.real.json`);
+      }
+    }
+    if (!ALLOWED_REVIEW_SOURCE_TYPES.has(String(rev.sourceType).trim())) {
+      throw new Error(`Invalid sourceType "${rev.sourceType}" at reviews[${idx}] in data/reviews.real.json`);
+    }
+    if (!isValidIsoDate(rev.collectedAt)) {
+      throw new Error(`Invalid collectedAt date "${rev.collectedAt}" at reviews[${idx}] in data/reviews.real.json`);
+    }
+    const clean = { pid, author, text, rating: Math.round(rating) };
+    if (!reviewsByPid.has(pid)) reviewsByPid.set(pid, []);
+    reviewsByPid.get(pid).push(clean);
+    return clean;
+  });
+
+  providers.forEach(p => {
+    const linked = reviewsByPid.get(p.pid) || [];
+    if (p.reviewCount === null) p.reviewCount = linked.length;
+    if (p.rating === null) {
+      p.rating = linked.length
+        ? +(linked.reduce((sum, r) => sum + r.rating, 0) / linked.length).toFixed(1)
+        : 5.0;
+    }
+  });
+
+  return { providers, reviews };
+}
+
 // today: days since epoch (UTC). Blocked dates cover the next 120 days — the
 // default event date is today+75, so it is always inside the window.
 function buildCatalog(today) {
+  const baseCatalog = {
+    governorates: GOVS.map(([key, name, nameAr]) => ({ key, name, nameAr })),
+    events: EV.map(([key, name, s], order) => ({ key, name, order, services: s.split(','), image: EVENT_IMG[key] })),
+    services: SV.map(([key, name, unit, base, labels], order) => ({ key, name, order, unit, base, labels, image: SERVICE_PHOTOS[key][0] }))
+  };
+
+  if (process.env.USE_SYNTHETIC_SEED !== '1') {
+    const real = loadRealDataset();
+    if (real) {
+      return { ...baseCatalog, providers: real.providers, reviews: real.reviews, source: 'real' };
+    }
+  }
   // Hand-written names keep their governorate from the old layout (old pid).
   const handwritten = {};
   SV.forEach(([key, , , , , names], si) => names.forEach((name, j) => {
@@ -109,11 +273,23 @@ function buildCatalog(today) {
     });
   });
   return {
-    governorates: GOVS.map(([key, name, nameAr]) => ({ key, name, nameAr })),
-    events: EV.map(([key, name, s], order) => ({ key, name, order, services: s.split(','), image: EVENT_IMG[key] })),
-    services: SV.map(([key, name, unit, base, labels], order) => ({ key, name, order, unit, base, labels, image: SERVICE_PHOTOS[key][0] })),
-    providers, reviews
+    ...baseCatalog,
+    providers, reviews, source: 'synthetic'
   };
 }
 
-module.exports = { EV, SV, EVENT_IMG, SERVICE_PHOTOS, REVIEWS, buildCatalog };
+module.exports = {
+  EV,
+  SV,
+  EVENT_IMG,
+  SERVICE_PHOTOS,
+  REVIEWS,
+  VALID_SERVICE_KEYS,
+  VALID_GOV_KEYS,
+  PROVENANCE_FIELDS,
+  ALLOWED_PROVIDER_SOURCE_TYPES,
+  ALLOWED_REVIEW_SOURCE_TYPES,
+  isValidIsoDate,
+  buildCatalog,
+  loadRealDataset
+};
