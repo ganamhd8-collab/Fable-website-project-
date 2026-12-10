@@ -844,7 +844,7 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape'){closeLB();closeAuth(
 window.FABLE={ST,T,t,f,fm,esc,openAuth,R,EV:()=>EV,SV:()=>SV};
 if(ST.token){fetch('/api/v1/auth/me',{headers:{Authorization:'Bearer '+ST.token}}).then(r=>{if(r.status===401){ST.user=null;ST.token=null;saveUser();return null}return r.ok?r.json():null}).then(u=>{if(u&&u.email){ST.user={name:u.name,email:u.email,role:u.role||'user'};saveUser();fetchMyBookings()}if(Object.keys(EV).length)R(1)}).catch(()=>{})}
 $('#app').innerHTML=`<div class="ui-state is-loading" role="status"><span class="rm-spinner" aria-hidden="true"></span><span>${esc(t('rmLoadingCatalog'))}</span></div>`;
-fetch('/api/catalog').then(r=>{if(!r.ok)throw 0;return r.json()}).then(c=>{
+fetch('/api/catalog', { cache: 'no-store' }).then(r=>{if(!r.ok)throw 0;return r.json()}).then(c=>{
 c.services.forEach(v=>{SV[v.key]=[v.name,v.unit,0,v.labels,[]];IMG['sv-'+v.key]=v.image});
 c.events.forEach(e=>{EV[e.key]=[e.name,e.services.join(',')];IMG['ev-'+e.key]=e.image});
 P=c.providers;GOVS=c.governorates||[];P.forEach(p=>p.photos.forEach((u,i)=>{IMG['p-'+p.id+(i?'-'+i:'')]=u}));EN={ev:Object.fromEntries(c.events.map(e=>[e.key,e.name])),sv:Object.fromEntries(c.services.map(s=>[s.key,s.name])),lab:Object.fromEntries(c.services.map(s=>[s.key,s.labels])),pk:Object.fromEntries(c.providers.map(pp=>[pp.id,pp.pk.map(x=>x.l)]))};applyLang();

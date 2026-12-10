@@ -291,11 +291,18 @@ const requireRole = (...roles) => (req, res, next) => {
 // ---- Versioned API Router (mounted on /api/v1 and /api) ----
 const api = express.Router();
 
+const getMongoUri = () => (process.env.MONGODB_URI || process.env.MONGO_URI || '').trim();
+
 api.get('/health', (_req, res) => {
+  const datasetSource = serverMode === 'MongoDB'
+    ? 'mongodb'
+    : (store && store.source) || (process.env.USE_SYNTHETIC_SEED === '1' ? 'synthetic' : 'real');
   res.json({
     status: 'ok',
     service: 'FABLE',
     mode: serverMode,
+    datasetSource,
+    dbConfigured: Boolean(getMongoUri()),
     uptime: Math.round(process.uptime()),
     timestamp: new Date().toISOString()
   });
@@ -750,6 +757,10 @@ api.get('/admin/users', requireAuth, requireRole('admin'), async (_req, res, nex
   } catch (e) { next(e); }
 });
 
+app.use('/api', (_req, res, next) => {
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+  next();
+});
 app.use('/api', apiRateLimiter);
 app.use('/api', async (_req, _res, next) => {
   try { await ensureConnected(); next(); } catch (e) { next(e); }
@@ -784,16 +795,31 @@ async function ensureConnected() {
     serverMode = 'in-memory';
     return serverMode;
   }
+  const configuredUri = getMongoUri();
+  if (process.env.VERCEL && !configuredUri) {
+    if (store === mongoStore) {
+      console.warn('No MONGODB_URI or MONGO_URI set on Vercel; using bundled real dataset in-memory.');
+      store = createMemStore();
+    }
+    serverMode = 'in-memory';
+    return serverMode;
+  }
   if (mongoose.connection.readyState === 1) {
     store = mongoStore;
     serverMode = 'MongoDB';
     return serverMode;
   }
   if (!connectPromise) {
-    const uri = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/planora';
+    const uri = configuredUri || 'mongodb://127.0.0.1:27017/planora';
     const isAtlas = uri.startsWith('mongodb+srv://');
+    const isVercel = Boolean(process.env.VERCEL);
     const opts = isAtlas
-      ? { serverSelectionTimeoutMS: 30000, connectTimeoutMS: 20000, socketTimeoutMS: 45000, family: 4 }
+      ? {
+          serverSelectionTimeoutMS: isVercel ? 8000 : 30000,
+          connectTimeoutMS: isVercel ? 8000 : 20000,
+          socketTimeoutMS: isVercel ? 20000 : 45000,
+          family: 4
+        }
       : { serverSelectionTimeoutMS: 2000 };
     connectPromise = mongoose.connect(uri, opts)
       .then(() => {

@@ -713,7 +713,7 @@
     initStoryMotion();
 
     try {
-      const res = await fetch('/api/v1/catalog');
+      const res = await fetch('/api/v1/catalog', { cache: 'no-store' });
       if (!res.ok) throw new Error('Catalog load failed');
       catalog = await res.json();
       renderCatalogContent();

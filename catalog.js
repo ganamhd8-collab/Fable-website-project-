@@ -91,6 +91,9 @@ function isValidIsoDate(val) {
   return Number.isFinite(parsed);
 }
 
+const DEFAULT_PROVIDERS_PATH = path.join(__dirname, 'data', 'providers.real.json');
+const DEFAULT_REVIEWS_PATH = path.join(__dirname, 'data', 'reviews.real.json');
+
 function readJsonArray(filePath, key) {
   if (!fs.existsSync(filePath)) return [];
   const raw = JSON.parse(fs.readFileSync(filePath, 'utf8'));
@@ -98,13 +101,35 @@ function readJsonArray(filePath, key) {
   return arr;
 }
 
-function loadRealDataset(baseDir = __dirname) {
-  const providersPath = path.join(baseDir, 'data', 'providers.real.json');
-  const reviewsPath = path.join(baseDir, 'data', 'reviews.real.json');
-  const rawProviders = readJsonArray(providersPath, 'providers');
+function readBundledDefaultArray(filePath, key, requireFn) {
+  const fromDisk = readJsonArray(filePath, key);
+  if (fromDisk.length || fs.existsSync(filePath)) return fromDisk;
+  try {
+    const raw = requireFn();
+    return raw && Array.isArray(raw[key]) ? raw[key] : [];
+  } catch {
+    return [];
+  }
+}
+
+function loadRealDataset(baseDir) {
+  const useDefaultPaths = !baseDir;
+  const providersPath = useDefaultPaths
+    ? DEFAULT_PROVIDERS_PATH
+    : path.join(baseDir, 'data', 'providers.real.json');
+  const reviewsPath = useDefaultPaths
+    ? DEFAULT_REVIEWS_PATH
+    : path.join(baseDir, 'data', 'reviews.real.json');
+  // Static require() calls inside the fallback ensure serverless bundlers (e.g. Vercel @vercel/nft)
+  // always trace and include data/*.real.json in the deployment bundle.
+  const rawProviders = useDefaultPaths
+    ? readBundledDefaultArray(providersPath, 'providers', () => require('./data/providers.real.json'))
+    : readJsonArray(providersPath, 'providers');
   if (!rawProviders.length) return null;
 
-  const rawReviews = readJsonArray(reviewsPath, 'reviews');
+  const rawReviews = useDefaultPaths
+    ? readBundledDefaultArray(reviewsPath, 'reviews', () => require('./data/reviews.real.json'))
+    : readJsonArray(reviewsPath, 'reviews');
   const seenPids = new Set();
   const providers = rawProviders.map((entry, idx) => {
     const serviceKey = String(entry.serviceKey || entry.service || '').trim();
@@ -220,7 +245,7 @@ function loadRealDataset(baseDir = __dirname) {
 
 // today: days since epoch (UTC). Blocked dates cover the next 120 days — the
 // default event date is today+75, so it is always inside the window.
-function buildCatalog(today) {
+function buildCatalog(today, baseDir) {
   const baseCatalog = {
     governorates: GOVS.map(([key, name, nameAr]) => ({ key, name, nameAr })),
     events: EV.map(([key, name, s], order) => ({ key, name, order, services: s.split(','), image: EVENT_IMG[key] })),
@@ -228,10 +253,14 @@ function buildCatalog(today) {
   };
 
   if (process.env.USE_SYNTHETIC_SEED !== '1') {
-    const real = loadRealDataset();
-    if (real) {
-      return { ...baseCatalog, providers: real.providers, reviews: real.reviews, source: 'real' };
+    const real = loadRealDataset(baseDir);
+    if (!real) {
+      throw new Error(
+        'Real dataset (data/providers.real.json) is missing or empty. ' +
+        'Ensure data/*.real.json is bundled in deployment, or set USE_SYNTHETIC_SEED=1 explicitly.'
+      );
     }
+    return { ...baseCatalog, providers: real.providers, reviews: real.reviews, source: 'real' };
   }
   // Hand-written names keep their governorate from the old layout (old pid).
   const handwritten = {};

@@ -295,6 +295,7 @@ function createMemStore() {
   const feedbacks = buildSampleFeedback();
 
   return {
+    source: catalog.source || 'real',
     getCatalogData: async () => [events, services, providers, reviews],
     queryProviders: async params => queryListProviders(providers, params),
     findProvider: async pid => providers.find(p => p.pid === pid) || null,

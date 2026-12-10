@@ -11,7 +11,8 @@ const { auditRealDataset, formatAuditReport } = require('./scripts/audit-data');
   if (audit.activeMode === 'real' && audit.hasErrors) {
     throw new Error('Aborting seed: resolve validation errors in data/*.real.json before seeding MongoDB.');
   }
-  await mongoose.connect(process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/planora');
+  const mongoUri = (process.env.MONGODB_URI || process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/planora').trim();
+  await mongoose.connect(mongoUri);
   await Promise.all([Event, Service, Provider, Review].map(M => M.deleteMany({})));
   const today = Math.floor(Date.now() / 864e5);
   const catalog = buildCatalog(today);

@@ -157,4 +157,25 @@ describe('Real Dataset Provenance & Audit Checks', () => {
       else process.env.USE_SYNTHETIC_SEED = prev;
     }
   });
+
+  it('Does NOT silently fall back to 972 synthetic providers when real dataset is missing', () => {
+    const prev = process.env.USE_SYNTHETIC_SEED;
+    delete process.env.USE_SYNTHETIC_SEED;
+    try {
+      const realCat = buildCatalog(Math.floor(Date.now() / 864e5));
+      assert.equal(realCat.source, 'real');
+      assert.equal(realCat.providers.length, 43);
+      assert.equal(realCat.reviews.length, 10);
+
+      withTempDataset([], [], emptyDir => {
+        assert.throws(
+          () => buildCatalog(Math.floor(Date.now() / 864e5), emptyDir),
+          /Real dataset \(data\/providers\.real\.json\) is missing or empty/
+        );
+      });
+    } finally {
+      if (prev === undefined) delete process.env.USE_SYNTHETIC_SEED;
+      else process.env.USE_SYNTHETIC_SEED = prev;
+    }
+  });
 });
